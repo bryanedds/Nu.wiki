@@ -7,7 +7,7 @@ The current documentation for the Aml programming language is found here - https
 ## Here's the Roadmap that will finally get us to Nu's v1.0.0 release -
 
 * Implement culling systems.
-* Refactor to low-hanging ADTs.
+* Refactor to more ADTs.
 * Another pass over TODOs.
 * Fix all Github issues.
 * Depth buttons also changes depth of current selection?
