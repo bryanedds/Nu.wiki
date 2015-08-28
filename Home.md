@@ -12,7 +12,7 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 * Fix all Github issues (cut / copy / paste ASAP).
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
-* Depth buttons also changes depth of current selection? (also need way to deselect with that)
+* Depth buttons also changes depth of current selection? (and deselect with Esc key)
 * Implement entity freezing in NuEdit.
 * Implement the grayed-out NuEdit controls such as [New], et al.
 * Documentation TODOs.
