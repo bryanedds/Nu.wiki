@@ -11,6 +11,7 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 * Another pass over TODOs (quick pass ASAP).
 * Fix all Github issues (cut / copy / paste ASAP).
 * Rename Aml to Ample (A Meta-Programming Language, Even) (ASAP).
+* Rename Ample Language Modules to Meta-Modules (ASAP)
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
 * Depth buttons also changes depth of current selection? (and deselect with Esc key)
