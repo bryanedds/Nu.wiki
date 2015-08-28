@@ -14,4 +14,4 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 * Depth buttons also changes depth of current selection? (also need way to deselect with that)
 * Implement entity freezing in NuEdit.
 * Implement the grayed-out NuEdit controls such as [New], et al.
-* Do Documentation TODOs.
+* Documentation TODOs.
