@@ -10,7 +10,6 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 * Implement culling systems (ASAP).
 * Another pass over TODOs (quick pass ASAP).
 * Fix all Github issues (cut / copy / paste ASAP).
-* Rename A Modular Language with A Meta Language (ASAP).
 * Rename Aml Language Modules to Language Plugins (ASAP)
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
