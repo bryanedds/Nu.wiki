@@ -10,7 +10,8 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 * Implement culling systems (ASAP).
 * Another pass over TODOs (quick pass ASAP).
 * Fix all Github issues (cut / copy / paste ASAP).
-* Rename Aml Language Modules to Language Plugins (ASAP)
+* Rename Aml Language Modules to Language Plugins (ASAP).
+* Implemented and experiment Petrick-style repl development experience (ASAP).
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
 * Depth buttons also changes depth of current selection? (and deselect with Esc key)
