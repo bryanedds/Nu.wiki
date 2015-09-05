@@ -9,7 +9,6 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 
 * Implement and experiment with Petricek-style repl development experience (Including in NuEdit?) (ASAP).
 * Fix all Github issues (cut / copy / paste ASAP).
-* Rename Aml Language Modules to Language Plugins (ASAP).
 * Another pass over TODOs.
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
