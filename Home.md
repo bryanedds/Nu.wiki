@@ -8,8 +8,8 @@ https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Fu
 ## Here's the roadmap that will finally get us to Nu's v1.0.0 release -
 
 * Implement and experiment with Petricek-style repl development experience (Including in NuEdit?) (ASAP).
-* Fix all Github issues (cut / copy / paste ASAP).
 * Another pass over TODOs.
+* Fix all Github issues.
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
 * Depth buttons also changes depth of current selection? (and deselect with Esc key)
