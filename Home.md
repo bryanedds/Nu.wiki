@@ -5,9 +5,9 @@ The **current documentation for the Nu Game Engine** is found here - https://git
 There is additional documentation on **advanced Nu game programming techniques** in an 'experience report' found here -
 https://github.com/bryanedds/FPWorks/blob/master/Nu/Documentation/Iterative%20Functional%20Reactive%20Programming%20with%20the%20Nu%20Game%20Engine.pdf?raw=true
 
-## Here's the roadmap that will finally get us to Nu's v1.0.0 release -
+## Here's the roadmap that will finally get us to Nu's next major release -
 
-* Another pass over TODOs (ASAP).
+* Another pass over TODOs.
 * Fix all Github issues.
 * Make Chain monad tail-recursive.
 * Refactor to more ADTs.
