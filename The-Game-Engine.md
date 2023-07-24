@@ -1,16 +1,39 @@
+### The World
+
+This is the type that stores all of the program state and functionality, including the simulant state, the event system, the physics engines, the renderers, the audio player, and anything else you can think of. The World value along with its module is your main access point to Nu's complete API. Because Nu exposes a functional API (unless configured otherwise for speed), most operations on a world value produce a new, updated world value. This is what functional programmers often call a 'crank-the-world' style.
+
 ### The Simulation Hierarchy
 
-By looking at the initial examples, you might be able to make a vague inference of how Nu is used and structured. Let’s try to give you a clearer idea.
+By looking at the Nelmish and Elmario examples, you might be able to make inferences of how Nu simulations are defined and structured. Let’s make sure you have a clear idea.
 
-First and foremost, Nu was designed for games. This may seem an obvious statement, but it has some implications that vary it from other middleware technologies.
+First and foremost, Nu's simulation engine was designed for games. This may seem an obvious statement, but it has some implications that vary it from other middleware technologies.
 
-Nu comes with a family of simulation types out of the box, allowing you to house the various parts of your game inside of it. Here’s the overall structure of a game simulation as prescribed by Nu –
+Nu comes with a family of simulation types out of the box, allowing you to house the various parts of your game inside of it. Here’s the overall structure of a game simulation as provided by Nu –
 
 `Game` --> `[Screen]` --> `[Group]` --> `[Entity]` --> `[Facet]`
 
-In the above diagram, `X` --> `[Y]` denotes a one-to-many relationship, and `[X]` --> `[Y]` denotes that each X has a one-to-many relationship with Y. So for example, there is only one active Game in existence, but the Game can contain many Screens (such as a title screen and a credits screen), and each Screen may contain multiple Groups (such as a gui group and a scene group), where each Group may contain multiple Entities, and where each Entity that may contain multiple Facets. Facets are similar to Components in an engine like Unity, except they directly augment the properties and behavior of an Entity rather than hanging off of an entity as an ad-hoc, pseudo-extension. For Groups, the closest analogue in an engine like Unity is what it calls a Scene.
+In the above diagram, `X` --> `[Y]` denotes a one-to-many relationship, and `[X]` --> `[Y]` denotes that each X has a one-to-many relationship with Y. So for example, there is only one active Game in existence, but the Game can contain many Screens (such as a title screen and a credits screen), and each Screen may contain multiple Groups (such as a gui group and a scene group), where each Group may contain multiple Entities, and where each Entity that may contain multiple Facets. Facets are similar to Components in an engine like Unity, except they directly augment the properties and behavior of an Entity rather than hanging off of an entity as an ad-hoc, pseudo-extension. For Groups, the closest analogue in an engine like Unity is what it calls a Scene. In Nu, we might call a particular group a 'scene', but that's just a naming convention for a group where various entities that make up a level exist.
 
-Let’s break down what each of Nu’s most important types mean in detail.
+Let’s break down what each of Nu’s of these types represent in detail.
+
+### Game
+
+The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. By defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
+
+```
+        // here we define the game's properties and event handling
+        override this.Initialize (model, _) =
+            [Game.DesiredScreen :=
+                match model with
+                | Splash -> Desire Simulants.Splash
+                | Title -> Desire Simulants.Title
+                | Credits -> Desire Simulants.Credits
+                | Gameplay gameplay ->
+                    match gameplay with
+                    | Playing -> Desire Simulants.Gameplay
+                    | Quitting | Quit -> Desire Simulants.Title
+             ...]
+```
 
 ### Screens
 
@@ -23,10 +46,6 @@ Groups represent logical collections of entities that can be combined to make up
 ### Entities and Facets
 
 And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game. We’ve seen several already – a button, a tile map, and boxes. What differentiates a button entity from a box entity, though? Each entity picks up its unique attributes from its dispatcher. What is a dispatcher? Well, it’s a little complicated, so we’ll touch on that slightly later! Please be patient
-
-### The World
-
-We already know a bit about the World type. As you can see in the above diagram, it contains the simulation values starting with the Game. In addition to that, it contains facilities needed to execute a game such as various subsystems (such as a render context, an audio context, physics, and those defined by the user), a purely-functional event system (far more appropriate to a functional game than .NET’s or even F#’s mutable event systems), additional state values beyond the simulants shown above, and other types of dependencies. When you want something in your game to change, you operate on a World value to produce another World value.
 
 WIP BELOW -
 
