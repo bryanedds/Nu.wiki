@@ -16,7 +16,7 @@ In the above diagram, `X` --> `[Y]` denotes a one-to-many relationship, and `[X]
 
 Let’s break down what each of Nu’s of these types represent in detail.
 
-### Game
+### The Game
 
 The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. By defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
 
