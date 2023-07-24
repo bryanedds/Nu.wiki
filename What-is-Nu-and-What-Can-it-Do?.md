@@ -1,4 +1,4 @@
-### The Nu Game Engine is a Mature, Functional, 2D and 3D Game Engine written in F#
+### A Mature, Functional, 2D and 3D Game Engine written in F#
 
 Let me expand on each of those terms –
 
