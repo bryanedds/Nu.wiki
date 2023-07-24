@@ -1,0 +1,80 @@
+### The Simulation Hierarchy
+
+By looking at the initial examples, you might be able to make a vague inference of how Nu is used and structured. Let’s try to give you a clearer idea.
+
+First and foremost, Nu was designed for games. This may seem an obvious statement, but it has some implications that vary it from other middleware technologies.
+
+Nu comes with a family of simulation types out of the box, allowing you to house the various parts of your game inside of it. Here’s the overall structure of a game simulation as prescribed by Nu –
+
+`Game` --> `[Screen]` --> `[Group]` --> `[Entity]` --> `[Facet]`
+
+In the above diagram, `X` --> `[Y]` denotes a one-to-many relationship, and `[X]` --> `[Y]` denotes that each X has a one-to-many relationship with Y. So for example, there is only one active Game in existence, but the Game can contain many Screens (such as a title screen and a credits screen), and each Screen may contain multiple Groups (such as a gui group and a scene group), where each Group may contain multiple Entities, and where each Entity that may contain multiple Facets. Facets are similar to Components in an engine like Unity, except they directly augment the properties and behavior of an Entity rather than hanging off of an entity as an ad-hoc, pseudo-extension. For Groups, the closest analogue in an engine like Unity is what it calls a Scene.
+
+Let’s break down what each of Nu’s most important types mean in detail.
+
+### Screens
+
+Screens are precisely what they sound like – a way to implement a single ‘screen’ of interaction in your game. In Nu’s conceptual model, a game is nothing more than a series of interactive screens to be traversed like a graph. The main simulation occurs within a given screen, just like everything else. Familiar uses of 'screens' in games include splash screens, title screens, credits screens, and sim or gameplay screens - the screens where the bulk of gameplay interactions take place.
+
+### Groups
+
+Groups represent logical collections of entities that can be combined to make up a Screen. Each group has a Visible property that can be used to hide or show all of its entities.
+
+### Entities and Facets
+
+And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game. We’ve seen several already – a button, a tile map, and boxes. What differentiates a button entity from a box entity, though? Each entity picks up its unique attributes from its dispatcher. What is a dispatcher? Well, it’s a little complicated, so we’ll touch on that slightly later! Please be patient
+
+### The World
+
+We already know a bit about the World type. As you can see in the above diagram, it contains the simulation values starting with the Game. In addition to that, it contains facilities needed to execute a game such as various subsystems (such as a render context, an audio context, physics, and those defined by the user), a purely-functional event system (far more appropriate to a functional game than .NET’s or even F#’s mutable event systems), additional state values beyond the simulants shown above, and other types of dependencies. When you want something in your game to change, you operate on a World value to produce another World value.
+
+WIP BELOW -
+
+Game Engine Details
+Simulant Handles
+Simulants are not accessed and transformed directly, but rather through handle types such as Entity, Group, Screen, and Game. Simulant handles are created from addresses that uniquely identify a given simulant - EG, let entity = Entity entityAddress. We’ll elaborate more on addresses next.
+Addresses
+You may be wondering how the engine locates specific entities as created in Gaia and loaded from the saved *.nulyr file. All entities, and other simulants, are located by constructing an address that uniquely identifies where it exists in an internal map in the engine. Each entity has an address of the form ScreenName/GroupName/EntityName, where ScreenName is the name that is given to its containing screen, GroupName is the name given to its containing group, and EntityName is the name given to the entity (such as in the editor). Remember how we changed the Name property of the button object that we created to MyButton earlier in Gaia? That’s the EntityName portion of its address! The same structure applies to screen and group addresses, albeit with fewer names. Game addresses are actually empty since there is only ever one game per world, thus no unique identifying information is needed.
+Notice that addresses have a single type parameter that is used to make their intended usage more explicit. Addresses are used to both identify simulants as well as specify the events that take place upon them. You can tell the difference between simulant and event addresses by their type arguments, and even among different simulant and event types! Addresses used to locate simulants are typed according to the type of simulant they locate, and addresses that are used to specify events are typed according to the type of data their event carries. 
+For example, the Events.MouseMove has a generic type of MouseMoveData, and an EntityAddress has a generic type of Entity. Additionally, there are several operators and conversion functions used to combine addresses and manipulate their type appropriately in the Address.fs and SimulationOperators.fs files of the Nu project. With these functions, you can combine simulant addresses with the common event address value found in SimulationEvents.fs to specify event addresses as needed. This may all initially seem a little complicated, but please trust that this extra specificity it will save you from innumerable runtime errors.
+The Functional Event System
+Because the event system that F# provides out of the box is inherently mutating / impure, I had to invent a custom, purely-functional event system for Nu.
+Subscriptions are created by invoking the World.subscribe function, and destroyed using the World.unsubscribe function. Since subscriptions are to address rather than particular simulants, you can subscribe to any address regardless of whether there exists a simulant there or not!
+Additionally, there is a function that subscribes to events only for the lifetime of the subscriber. It is World.monitor. You will likely be using this more often than the other two functions as it more compactly provides the desired behavior.
+I won’t cover this in too much detail since, for the most part, you’ll be using the Elm-style bindings to wire up your events for you. If you need a child simulant to communicate with a parent simulant tho, you can build new events for the child to publish and the parent to listen to with the Elmish => and =|> operators.
+Xtensions
+Xtensions are a key enabling technology in Nu. Xtensions allow the Game, Screen, Group, and Entity types to be extended by the end-user in a purely-functional way. This extensibility mechanism is the key creating your own simulation types.
+Xtensions Under the Hood
+Perhaps the most efficient way to exemplify the usage of an Xtension is by discussing its unit tests. Be aware that in the following tests Xtensions are exercised in isolation, though of course the engine uses them by embedding them in a type as above. Let’s take a look a snippet from Prime’s Tests.fs file –
+    let [<Fact>] canAddProperty () =
+        let xtn = Xtension.empty
+        let xtn = xtn?TestProperty <- 5
+        let propertyValue = xtn?TestProperty
+        Assert.Equal (5, propertyValue)
+For the first test, you can see we’re using the Xtension type directly rather than embedding it in another type. This is not the intended usage pattern, but it does simplify things in the context of this unit test. The test here merely demonstrates that a property called TestProperty with a value of 5 can be added to an Xtension xtn.
+At the beginning of the test, xtn starts out life as an Xtension value with no properties (the ‘empty’ Xtension). By using the dynamic (?<-) operator as shown on the third line, xtn is augmented with a property named TestProperty that has a value of 5. The next line then utilizes the dynamic (?) operator to retrieve the value of the newly added property into the propertyValue variable. Note the surprising presence of strong typing on the propertyValue variable. Let’s get an explanation of why we capture such strong typing here, and where capturing the typing otherwise would require a type annotation. Consider the following where type information isn’t captured –
+    let typeInfoExample () =
+        let xtn = Xtension.empty
+        let xtn = xtn?TestProperty <- 5
+        let propertyValue = xtn?TestProperty
+        propertyValue
+The type of this function will be ‘a. This is likely not what we want since we know that the returned value is intended to be of type int. To address this shortcoming, a type annotation is required. There are multiple ways to achieve this, but in order to maximize clarity, I suggest putting the type annotation as near as possible to its target like so –
+    let typeInfoExample () =
+        let xtn = Xtension.empty
+        let xtn = xtn?TestProperty <- 5
+        let propertyValue = xtn?TestProperty : int
+        propertyValue
+An int annotation was added to the end of the fourth line, and the function’s type became unit -> int. This is the level of type information we typically want and expect from F# code.
+Creating a new Simulant Property with Xtensions
+Having seen the use of Xtensions in the narrow context of its unit tests, we need to understand how they’re actually used in Nu to expose new simulant properties when you want to store data outside of the simulant’s Elmish model type.
+First, note that the Xtension’s properties are not usually accessed directly, but only accessed through each containing types’ forwarding functions (as seen in the above Entity type definition). Further, in order to preserve the most stringent level of typing, user code doesn’t use even the forwarding operators directly, but rather type extension functions like these –
+    type Entity with
+
+        member this.GetDensity world : single = this.Get (nameof this.Density) world
+        member this.SetDensity (value : single) world = this.Set (nameof this.Density) value world
+        member this.Density = lens (nameof this.Density) this this.GetDensity this.SetDensity
+
+- which, when used in practice, looks like this –
+        let world = entity.SetDensity 1.0f world
+This is to allow user code to use the most stringent level of typing possible even though such properties are, in actuality, dynamic!
+You’ll also notice the member Density of type Lens. Each property should be accompanied by a related lens in order for it to participate in Nu’s Elmish / MVU programming model. The lens is used to specify the initial value of the property, construct change events, among other things. You can also use the new property in the Elmish API via the == and := operators: Entity.Density == 100.0f
