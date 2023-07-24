@@ -53,3 +53,29 @@ The `Model` part of MVU is exactly the same in MMCC.
 The `Update` part of MVU is split into two parts in MMCC; a `Message` function and `Command` function, each with their own algebraic types to specify the messages or commands each is to handle.
 
 The `View` part of MVU is similar to the `Content` function in MMCC. Unlike MVU `Views`, MMCC uses a more generalized `Content` function to represent all the active simulants in a game, not just the UI or things that appear on screen.
+
+### Defining your MMCC with Dispatchers
+
+Each type of simulant (`Game`, `Screen`, `Group`, `Entity`) has its own super-type of stateless dispatcher (`GameDispatcher`, `ScreenDispatcher`, `GroupDispatcher`, `EntityDispatcher`). MMCC behavior is defined by inheriting from some sort of existing dispatcher then overriding the relevant methods, such as those available from a `GameDispatcher<'model, 'message, 'command>` -
+
+```F#
+        /// Initialize the game's own content.
+        abstract Initialize : 'model * Game -> InitializerContent list
+
+        /// The message handler of the elmish / MMCC programming model.
+        abstract Message : 'model * 'message * Game * World -> Signal list * 'model
+
+        /// The command handler of the elmish / MMCC programming model.
+        abstract Command : 'model * 'command * Game * World -> Signal list * World
+
+        /// The content specifier of the elmish / MMCC programming model.
+        abstract Content : 'model * Game -> ScreenContent list
+
+        /// Describes how the game is to be viewed using the View API.
+        abstract View : 'model * Game * World -> View
+
+        /// Implements additional editing behavior for a game via the ImGui API.
+        abstract Edit : 'model * EditOperation * Game * World -> Signal list * 'model
+```
+
+Additionally, there are other dispatcher overloads available from the non-generic, non-MMCC `GameDispatcher` type. But to get started with MMCC in Nu, these are the ones you might need.
