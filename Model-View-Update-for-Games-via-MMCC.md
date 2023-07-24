@@ -48,4 +48,8 @@ If you need further clarification on MVU, you can explore the following introduc
 
 ### Contrasting MVU and MMCC
 
-The `Model` part of MVU is exactly the same in MMCC. The `Update` part of MVU is split into two parts in MMCC; a `Message` function and `Command` function, each with their own algebraic types to specify the messages or commands each is to handle. The `View` part of MVU is similar to the `Content` function in MMCC. Unlike MVU `Views`, MMCC uses a more generalized `Content` function to represent all the active simulants in a game, not just the UI or even things that appear on screen.
+The `Model` part of MVU is exactly the same in MMCC.
+
+The `Update` part of MVU is split into two parts in MMCC; a `Message` function and `Command` function, each with their own algebraic types to specify the messages or commands each is to handle.
+
+The `View` part of MVU is similar to the `Content` function in MMCC. Unlike MVU `Views`, MMCC uses a more generalized `Content` function to represent all the active simulants in a game, not just the UI or even things that appear on screen.
