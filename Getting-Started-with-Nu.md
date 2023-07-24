@@ -8,7 +8,7 @@
 
 4. Install an IDE such as Visual Studio 2022, Visual Studio Code, or JetBrains Rider. Make sure to opt-in to installing any components related to developing with F#.
 
-5. If you're on Linux, install the OS-level dependencies by running the `Configure.Linux.Development.sh` found in Nu's root folder.
+5. If you're on Linux, install the OS-level dependencies by running the `Configure.Linux.Development.sh` shell script found in Nu's root folder.
 
 6. Open up `Nu.sln` from the cloned repo with your chosen editor. In Visual Studio 2022, you'll see a view similar to this -
 
