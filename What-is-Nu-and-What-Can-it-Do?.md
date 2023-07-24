@@ -20,7 +20,7 @@ Nu is not a code library. It is a game software framework. Thus, it sets up a sp
 
 We know what F# is, so why use it? First, because of its cross-platform nature. Nu runs on .NET Core as well as on Mono for portability to Linux and other platforms. But more on why F#. F# is probably the best mainstream language available for writing a cross-platform functional game engine. Unlike Clojure, F#’s static type system makes the code easier to reason about and potentially more efficient. Unlike Scala, F# offers a simple and easy-to-use semantic model. Unlike Haskell, you get an intuitive and a well-tooled debugging experience, with no need babysit effects / monads / etc. Unlike JVM languages generally, F# allows us to code and debug with Visual Studio. Finally, I speculate that game developers have more familiarity with the .NET ecosystem than the JVM, so that leverage is at hand.
 
-### `Model-View-Update` via `MMCC`
+### Model-View-Update via `MMCC`
 
 I have said many times that Model-View-Update (or `MVU`) is the 'killer app' of functional programming. Until MVU came along, most arguments about the benefits of functional programming resided primarily in the space of the theoretical. But when Elm introduced the world to MVU with it's incredibly clean authoring form factor, the space of discussion changed forever.
 
