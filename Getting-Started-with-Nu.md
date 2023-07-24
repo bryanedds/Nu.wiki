@@ -48,3 +48,5 @@
 19. Save your newly edited group by hitting Ctrl+S, then navigating to the `Assets` folder, then the `Gameplay` folder, clicking `Scene.nugroup`, then clicking `Save` like so -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/8c896015-78a3-4941-b3a2-4db0c6191284)
+
+When you leave the Gameplay screen (or editor), the Entities in the Group will be as you left them.
