@@ -1,3 +1,5 @@
+Nu's high-level programmability API is based off a program structuring technique knows as Model-View-Update (or `MVU`).
+
 Nu has it's own implementation of MVU called Model-Message-Command-Content (or `MMCC`).
 
 `MMCC` is a generalization of MVU that affords it three additional capabilities important for game programming -
@@ -8,4 +10,42 @@ Nu has it's own implementation of MVU called Model-Message-Command-Content (or `
 
 3. It allows the MVU pattern to be used recursively in that each simulant (Game, Screen, Group, or Entity) can contain its own isolated internal MMCC structure.
 
-The `Model` part of MVU is exactly the same in MMCC. The `Update` part of MVU is split into two parts in MMCC; a `Message` function and `Command` function, each with their own algebraic types to specify the messages or commands each is to handle. The `View` part of MVU is similar to the `Content` function in MMCC. Unlike MVU `Views`, MMCC uses a more generalized Content function to represent all the active simulants in a game, not just the UI or even things that appear on screen.
+But for those unfamiliar with MVU to understand MMCC, let's first understand MVU.
+
+### Quick Overview of MVU
+
+Model-View-Update (MVU) is a design pattern used in user interface development. It provides a structured way to organize the components of a graphical user interface (GUI) and manage the state and behavior of the application. MVU is particularly popular in functional programming languages and frameworks.
+
+Let's break down the components of MVU:
+
+1. Model:
+The Model represents the application state, which includes all the data that the application needs to work with. It is like a snapshot of the current state of the user interface. The Model is typically an immutable data structure, such as a record or a data class, and it contains all the relevant information required to render the user interface and respond to user interactions.
+
+For example, in a simple to-do list application, the Model might contain an array or list of tasks, each with a description and a status (completed or not).
+
+2. View:
+The View is responsible for rendering the user interface based on the data in the Model. It doesn't contain any application logic; it simply displays the information provided by the Model. The View is a pure function that takes the current state (Model) as input and returns the graphical representation of the user interface.
+
+In our to-do list example, the View would take the list of tasks from the Model and display them on the screen, showing their descriptions and status.
+
+3. Update:
+The Update is the core of the MVU pattern. It represents the actions or events that can occur in the application that lead to changes in the Model. These actions are typically triggered by user interactions, such as button clicks or input changes. The Update is a pure function that takes the current Model and an action as input and returns a new updated Model.
+
+In the to-do list application, an Update function could handle actions like adding a new task, marking a task as completed, or deleting a task. When the user interacts with the application, an action is generated, and the Update function is called to produce a new Model reflecting the changes.
+
+The MVU pattern follows a unidirectional flow of data:
+
+View -> (User Interaction) -> Update -> Model -> View
+
+1. The View displays the current state of the Model to the user.
+2. When the user interacts with the View, an action is triggered.
+3. The Update function processes the action and produces a new updated Model.
+4. The updated Model is used to re-render the View, and the cycle continues.
+
+This unidirectional data flow makes it easier to reason about the application's behavior and manage its state, as there are no direct side effects or mutable state. Overall, MVU is a simple and predictable pattern for building user interfaces, especially in functional programming environments, as it relies on pure functions and immutable data structures.
+
+If you need further clarification on MVU, you can explore the following introductory material to via Elm MVU as found here - [https://guide.elm-lang.org/](https://guide.elm-lang.org/) or as used with other popular F# projects.
+
+### Contrasting MVU and MMCC
+
+The `Model` part of MVU is exactly the same in MMCC. The `Update` part of MVU is split into two parts in MMCC; a `Message` function and `Command` function, each with their own algebraic types to specify the messages or commands each is to handle. The `View` part of MVU is similar to the `Content` function in MMCC. Unlike MVU `Views`, MMCC uses a more generalized `Content` function to represent all the active simulants in a game, not just the UI or even things that appear on screen.
