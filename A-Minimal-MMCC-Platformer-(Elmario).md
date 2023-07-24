@@ -33,7 +33,7 @@ type ElmarioDispatcher () =
     override this.Initialize (_, _) =
         [Game.UpdateEvent => Update
          Game.KeyboardKeyDownEvent =|> fun evt ->
-             if evt.Data.KeyboardKey = KeyboardKey.Up &amp;&amp; not evt.Data.Repeated
+             if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
              then Jump
              else Nop]
 
