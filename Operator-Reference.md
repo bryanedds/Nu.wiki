@@ -61,9 +61,7 @@ These are the various operators used to conveniently compose new addresses. Gene
         if isNull (group :> obj) then Address.anonymize address else acatff address simulant.SimulantAddress
 ```
 
-### Operators for Constructing Simulant Handles
-
-The `-->` operator is a convenience overload for construct new addresses from simulants directly. You will use this when defining new types of events for your simulants like so -
+The `-->` operator also has a convenience overload for composing new addresses from simulant handles. You will use this when defining new types of events for your simulants like so -
 
 ```
     [<RequireQualifiedAccess>]
@@ -73,6 +71,8 @@ The `-->` operator is a convenience overload for construct new addresses from si
     type Entity with
         member this.ItemSelectEvent = Events.ItemSelect --> this
 ```
+
+### Operators for Constructing Simulant Handles
 
 ```
     static member (/) (simulant : #Simulant, childName) =
