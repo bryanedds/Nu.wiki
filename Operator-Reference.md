@@ -24,7 +24,7 @@ The `:=` operator will keep the property of a simulant synchronized with a chang
         EventSignalContent (Address.generalize eventAddress, signal)
 ```
 
-The `=>` operator will cause an event to produce a signal (either a Message or a Command) that can be consumed in an MMCC context.
+The `=>` operator will cause an event to produce a signal (either a Message or a Command) that will be consumed by an MMCC context.
 
 ```
     /// Define an event handler.
@@ -32,7 +32,7 @@ The `=>` operator will cause an event to produce a signal (either a Message or a
         EventHandlerContent (PartialEquatable.make (Address.generalize eventAddress) (fun (evt : Event) -> callback (Event.specialize evt) :> obj))
 ```
 
-The `=|>` operator will cause an event to produce a signal (either a Message or a Command) that can be consumed in an MMCC context. Additionally, it allows the `Event<'a, 's>` value or its data to be passed into the constructed signal.
+The `=|>` operator will cause an event to produce a signal (either a Message or a Command) that will be consumed by an MMCC context. Additionally, it allows the `Event<'a, 's>` value or its data to be passed into the constructed signal.
 
 ### Operators for Composing Addresses
 
