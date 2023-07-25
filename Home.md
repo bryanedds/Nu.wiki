@@ -1,4 +1,4 @@
-#Introductory Material, Starting from the Beginning:
+# Introductory Material, Starting from the Beginning:
 
 [What is Nu and What Can it Do?](https://github.com/bryanedds/Nu/wiki/What-is-Nu-and-What-Can-it-Do%3F)
 
