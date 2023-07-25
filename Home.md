@@ -1,4 +1,6 @@
-# Introductory Material, Starting from the Beginning:
+# Introductory Material
+
+The following material will help you get started making games with Nu -
 
 [What is Nu and What Can it Do?](https://github.com/bryanedds/Nu/wiki/What-is-Nu-and-What-Can-it-Do%3F)
 
