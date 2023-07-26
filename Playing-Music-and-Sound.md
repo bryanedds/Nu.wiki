@@ -52,3 +52,9 @@ However, you don't have to call the song playing functions manually if each scre
 The `Content.screen` function allows you to associate a particular song asset with the given screen such that it plays when that screen becomes actively, managing cross-fading and cross-screen song persistence for you.
 
 When you wish to control the music on a particular screen yourself, you can simply pass `None`, then in a command hooked to the screen's `Screen.IncomingStartEvent` event, call `World.playSong` yourself.
+
+Additionally, you can control the master volume via Nu's editor, Gaia, via the Audio Player tab like so -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/60b03a26-237e-44c0-8539-9ced91eb573b)
+
+Note that song volume is set to 0.0f in Gaia at start-up (to save developer sanity over a long project), so if you expect to hear your game's music in the editor but are not, check there first.
