@@ -2,7 +2,7 @@
 
 The following material will help you get started making games with Nu -
 
-[What is Nu and What it Can Do](https://github.com/bryanedds/Nu/wiki/What-is-Nu-and-What-it-Can-it-Do)
+[What is Nu and What it Can Do](https://github.com/bryanedds/Nu/wiki/What-is-Nu-and-What-it-Can-Do)
 
 [Getting Started with Nu](https://github.com/bryanedds/Nu/wiki/Getting-Started-with-Nu)
 
