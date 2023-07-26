@@ -26,4 +26,6 @@ The following material will help you get started making games with Nu -
 
 # Detailed Material
 
+[GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
+
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
