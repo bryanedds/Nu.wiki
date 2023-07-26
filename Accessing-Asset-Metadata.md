@@ -3,8 +3,13 @@
 Unlike most everything thing else in Nu, metadata is not accessed via the World API. Instead, it is accessed via the `Metadata` module, like so -
 
 ```F#
-    let textureSizeF = Metadata.tryGetTextureSizeF (entity.GetBorderImage world)
+        override this.GetQuickSize (entity, world) =
+            match Metadata.tryGetTextureSizeF (entity.GetBorderImage world) with
+            | Some size -> size.V3
+            | None -> Constants.Engine.EntitySize2dDefault
 ```
+
+(QuickSize behavior is often defined in terms of a particular entity's asset's texture size)
 
 For convenience and because it's effectively a static resource, metadata is globally available from the `Metadata` module.
 
