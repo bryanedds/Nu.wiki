@@ -1,6 +1,6 @@
 Unity has a means of exporting scenes (or portions of scenes) as .FBX files that Nu can import. Here's the method for exporting them:
 
-1. Have Unity's `FBX Exporter` package installed (https://github.com/Unity-Technologies/com.unity.formats.fbx/blob/d710ef456658271221e51a5bd2cd81aee28687bb/com.unity.formats.fbx/Documentation~/index.md).
+1. Have Unity's `FBX Exporter` package [installed](https://github.com/Unity-Technologies/com.unity.formats.fbx/blob/d710ef456658271221e51a5bd2cd81aee28687bb/com.unity.formats.fbx/Documentation~/index.md).
 2. Be in a PBR Unity Project.
 3. Put all desired objects in empty root GameObject.
 4. Export said root GameObject.
