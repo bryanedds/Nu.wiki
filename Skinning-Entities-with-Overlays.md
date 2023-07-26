@@ -50,6 +50,6 @@ The remaining list is the set of properties that will be overlaid and their over
 
 Overlays avoid significant duplication while allowing changes to them to automatically propagate to the entities to which they are applied. This sort of functionality is similar to Unity's Prefabs, but is a weaker form that doesn't deal with families of entities. Overlays are more like 'skins' or 'themes' for your game rather than a sophisticated form of entity composition like Unity provides, although a similarly sophisticated feature is [planned](https://github.com/bryanedds/Nu/issues/395).
 
-### Overlay Syntax
+### Overlay.nuol Syntax
 
 **WIP**
