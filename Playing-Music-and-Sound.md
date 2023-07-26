@@ -1,4 +1,4 @@
-Nu exposes a very simple audio API via the World type -
+Nu exposes a very simple audio API via the `World` module -
 
 ```F#
         /// Get the currently playing song, if any.
