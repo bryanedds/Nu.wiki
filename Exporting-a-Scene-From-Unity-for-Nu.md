@@ -8,4 +8,8 @@ Unity has a means of exporting scenes (or portions of scenes) as .FBX files that
 6. Copy over relevant Unity asset folder hierarchy to Nu Assets/{PackageName} folder.
 7. Create a `StaticModelHierarchyDispatcher` entity (or `RigidModelHierarchyDispatcher` if you want physics responses) and set the `StaticModel` property to the FBX asset.
 
-Unfortunately, not everything will come in to Nu exactly as exported, but this is a rough way to get scenes edited in Unity into Nu.
+If done properly, you'll end up with something like this -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/5805442d-9ce8-417d-9098-0854ab25f353)
+
+Unfortunately, not everything will come in to Nu exactly as exported, particularly certain light and light probe properties, but this is a rough way to get scenes create in Unity into Nu.
