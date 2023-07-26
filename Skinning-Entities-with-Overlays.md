@@ -1,6 +1,6 @@
 ### Overlays
 
-Overlays accomplish two extremely important functions in Nu. First, they reduce the amount of stuff written out to (and consequently read in from) simulant serialization files such as .nugroup files. Second, they provide the user with a way to abstract over property values that multiple entities hold in common. User-defined overlays, called `Overlay Route`s, are defined in a file that is included with every new Nu game project called `Overlayer.nuol`. Additionally, for every dispatcher and facet type that the engine discovers, an Overlay Route with a matching name is defined with values set to the type’s properties and default values.
+Overlays accomplish two extremely important functions in Nu. First, they reduce the amount of stuff written out to (and consequently read in from) simulant serialization files such as .nugroup files. Second, they provide the user with a way to abstract over property values that multiple entities hold in common. User-defined overlays, called `Overlay Routes`, are defined in a file that is included with every new Nu game project called `Overlayer.nuol`. Additionally, for every dispatcher and facet type that the engine discovers, an Overlay Route with a matching name is defined with values set to the type’s properties and default values.
 
 Let’s look at the OmniBlade project’s overlay definitions in [Overlayer.nuol](https://github.com/bryanedds/Nu/blob/master/Projects/OmniBlade/Overlayer.nuol) –
 
