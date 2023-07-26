@@ -47,7 +47,151 @@ In the editor, each group has a Visible property that can be used to hide or sho
 
 ### Entities and Facets
 
-And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game. We’ve seen several already – a button, a tile map, and boxes. What differentiates a button entity from a box entity, though? Each entity picks up its unique attributes from its dispatcher. What is a dispatcher? Well, it’s a little complicated, so we’ll touch on that slightly later! Please be patient
+And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game, such as user-interface buttons, tile maps, and physics boxes. What differentiates a button entity from a box entity, though? Well, each entity picks up its unique attributes from its dispatcher and facets. Let's understand in more detail first what dispatchers are, then facets.
+
+A Dispatcher is a stateless F# class that configures the base properties and behaviors of a simulant. You've already seen an example of a GameDispatcher. Let's look at an EntityDispatcher from the engine code, in particular, the LabelDispatcher -
+
+```F#
+[<AutoOpen>]
+module LabelDispatcherModule =
+
+    type Entity with
+        member this.GetLabelImage world : Image AssetTag = this.Get (nameof this.LabelImage) world
+        member this.SetLabelImage (value : Image AssetTag) world = this.Set (nameof this.LabelImage) value world
+        member this.LabelImage = lens (nameof this.LabelImage) this this.GetLabelImage this.SetLabelImage
+
+    /// Gives an entity the base behavior of a gui label.
+    type LabelDispatcher () =
+        inherit GuiDispatcher ()
+
+        static member Properties =
+            [define Entity.LabelImage Assets.Default.Label]
+
+        override this.Render (entity, world) =
+            let mutable transform = entity.GetTransform world
+            let mutable spriteTransform = Transform.makePerimeter transform.Perimeter transform.Offset transform.Elevation transform.Absolute transform.Centered
+            let spriteImage = entity.GetLabelImage world
+            World.enqueueLayeredOperation2d
+                { Elevation = spriteTransform.Elevation
+                  Horizon = spriteTransform.Horizon
+                  AssetTag = AssetTag.generalize spriteImage
+                  RenderOperation2d =
+                    RenderSprite
+                        { Transform = spriteTransform
+                          InsetOpt = ValueNone
+                          Image = spriteImage
+                          Color = if transform.Enabled then Color.One else entity.GetDisabledColor world
+                          Blend = Transparent
+                          Emission = Color.Zero
+                          Flip = FlipNone }}
+                world
+
+        override this.GetQuickSize (entity, world) =
+            match Metadata.tryGetTextureSizeF (entity.GetLabelImage world) with
+            | Some size -> size.V3
+            | None -> Constants.Engine.EntitySizeGuiDefault
+```
+
+Unlike the other dispatchers you've seen so far, this dispatcher is NOT MMCC-based, but rather a uses the Classic Nu API that existed before the MMCC API was added to the engine. All of Nu's pre-built dispatchers use the Classic Nu API. Classic-style entity dispatchers have a subset of the over-ridable functions available to their MMCC counterpart, which is as follows -
+
+```F#
+    /// Register an entity when adding it to a group.
+    abstract Register : Entity * World -> World
+
+    /// Unregister an entity when removing it from a group.
+    abstract Unregister : Entity * World -> World
+
+    /// Update an entity.
+    abstract Update : Entity * World -> World
+
+    /// Render an entity.
+    abstract Render : Entity * World -> World
+
+    /// Apply physics changes from a physics engine to an entity.
+    abstract ApplyPhysics : Vector3 * Quaternion * Vector3 * Vector3 * Entity * World -> World
+
+    /// Send a signal to an entity.
+    abstract Signal : obj * Entity * World -> World
+
+    /// Attempt to get the initial model value if the dispatcher defines one.
+    abstract TryGetInitialModelValue<'a> : World -> 'a option
+
+    /// Attempt to synchronize content of an entity.
+    abstract TrySynchronize : bool * Entity * World -> World
+
+    /// Get the default size of an entity.
+    abstract GetQuickSize : Entity * World -> Vector3
+
+    /// Attempt to pick an entity with a ray.
+    abstract RayCast : Ray3 * Entity * World -> single array
+
+    /// Attempt to get the highlight bounds of an entity.
+    abstract TryGetHighlightBounds : Entity * World -> Box3 option
+
+    /// Participate in defining additional editing behavior for an entity via the ImGui API.
+    abstract Edit : EditOperation * Entity * World -> World
+```
+
+Additionally, there are special static members that you can define to further specify the dispatcher -
+
+```F#
+    /// Configure the facets intrinsically used by an entity dispatcher.
+    static member Facets : Type list
+
+    /// Configure which properties a dispatcher attaches to a simulant and the default value of each property.
+    static member Properties : PropertyDefinition list
+```
+
+As seen in the example, you're able to use type extensions to define new property getters, property setters, and property lenses, like the label dispatcher does above -
+
+```F#
+    type Entity with
+        member this.GetLabelImage world : Image AssetTag = this.Get (nameof this.LabelImage) world
+        member this.SetLabelImage (value : Image AssetTag) world = this.Set (nameof this.LabelImage) value world
+        member this.LabelImage = lens (nameof this.LabelImage) this this.GetLabelImage this.SetLabelImage
+```
+
+Nu's definition of a lens is just a value that can get and optionally set the property of a simulant.
+
+User-defined lenses like the above `LabelImage` lens are what allow us to easily write synchronizers in MMCC like so -
+
+```F#
+    LabelImage := someVariableLabelImage
+```
+
+Here, the `define` function is used to indicate that an entity attaches the LabelImage property with the initial value of `Assets.Default.Label` -
+
+```F#
+        static member Properties =
+            [define Entity.LabelImage Assets.Default.Label]
+```
+
+But there are also alternative ways to attach properties, such as `nonPersistent`, `variable`, and `computed`. A property defined via `nonPersistent` tells the engine to avoid serializing any property with that name. An example from the engine -
+
+```F#
+        static member Properties =
+            [...
+             nonPersistent Entity.TmxMap (TmxMap.makeDefault ())
+             ...]
+```
+
+A property defined via `variable` is non-persistent and rather than having a pre-defined initial value, has its initial value computed via a callback when the property is attached to a specific entity. An example from the engine -
+
+```F#
+        static member Properties =
+            [...
+             variable Entity.EffectHistory (fun _ -> Deque<Effects.Slice> (inc Constants.Effects.EffectHistoryMaxDefault))
+             ...]
+```
+
+A property defined via `computed` is non-persistent and also computed via a getter and setter rather than having a value backing store. An example from the engine -
+
+```F#
+        static member Properties =
+            [...
+             computed Entity.BodyId (fun (entity : Entity) _ -> { BodySource = entity; BodyIndex = 0 }) None
+             ...]
+```
 
 WIP BELOW -
 
