@@ -1,0 +1,56 @@
+### Assets and the AssetGraph
+
+Nu has a special system for efficiently and conveniently handling assets called the Asset Graph. The Asset Graph is configured in whole by a file named AssetGraph.nuag. This file is included in every new Nu game project, and is placed in the same folder as the project’s Program.fs file.
+
+The first thing you might notice about assets in Nu is that they are not built like normal assets via Visual Studio. The Visual Studio projects themselves need to have no knowledge of a game’s assets. Instead, assets are built by a program called Nu.Pipe.exe. Nu.Pipe knows what assets to build by itself consulting the game’s Asset Graph. During the build process of a given Nu game project, Nu.Pipe is invoked from the build command line like so –
+
+`"$(ProjectDir)..\..\Nu\Nu.Pipe\bin\$(ConfigurationName)\Nu.Pipe.exe" "$(ProjectDir)\" "$(TargetDir)\" "$(ProjectDir)refinement" False`
+
+Nu.Pipe references the game’s Asset Graph to automatically copy all its asset files to the appropriate output directory. Note that for speed, Nu.Pipe copies only missing or recently altered assets.
+
+Let’s study the structure of the data found inside the new project’s AssetGraph.nuag file that ultimately defines a game’s Asset Graph –
+
+```
+[[Default
+  [[Asset Font "Assets/Default/FreeMonoBold.024.ttf" [Render2d] []]
+   [Assets Assets/Default [psd] [Render2d Render3d] [PsdToPng]]
+   [Assets Assets/Default [bmp png jpg jpeg tif tiff] [Render2d Render3d] []]
+   [Assets Assets/Default [cbm fbx obj mtl glsl] [Render3d] []]
+   [Assets Assets/Default [wav ogg] [Audio] []]
+   [Assets Assets/Default [nueffect nuscript csv] [Symbol] []]
+   [Assets Assets/Default [nugroup tsx tmx] [] []]]]
+ [Gui
+  [[Assets Assets/Gui [psd] [Render2d Render3d] [PsdToPng]]
+   [Assets Assets/Gui [bmp png jpg jpeg tif tiff] [Render2d Render3d] []]
+   [Assets Assets/Gui [cbm fbx obj mtl glsl] [Render3d] []]
+   [Assets Assets/Gui [wav ogg] [Audio] []]
+   [Assets Assets/Gui [nueffect nuscript csv] [Symbol] []]
+   [Assets Assets/Gui [nugroup tsx tmx] [] []]]]
+ [Gameplay
+  [[Assets Assets/Gameplay [psd] [Render2d Render3d] [PsdToPng]]
+   [Assets Assets/Gameplay [bmp png jpg jpeg tif tiff] [Render2d Render3d] []]
+   [Assets Assets/Gameplay [cbm fbx obj mtl glsl] [Render3d] []]
+   [Assets Assets/Gameplay [wav ogg] [Audio] []]
+   [Assets Assets/Gameplay [nueffect nuscript csv] [Symbol] []]
+   [Assets Assets/Gameplay [nugroup tsx tmx] [] []]]]]
+```
+
+This file uses Nu’s s-expression syntax. Why s-expression syntax? Because - https://vsyncronicity.com/2020/03/01/s-expression-the-ultimate-format/
+
+There is a single Package that holds multiple Asset descriptors. In Nu, a single asset will never be loaded by itself. Instead, a package of assets containing the desired asset is loaded (or unloaded) all at once. The Asset Graph allows you to conveniently group together related assets in a package so they can be loaded as a unit.
+
+Further, the use of the Asset Graph allows (well, forces) you to refer to assets by their asset and package name rather than their raw file name. Instead of setting a sprite image property to Assets/Default/Image.png (which absolutely will not work), you must instead set it to [Default Image] (assuming you want to load it from the Default package).
+
+You may notice that there is no need to manually specify which assets will be loaded in your game before using them. This is because when an asset is used by the render or audio system, it will automatically have its associated package loaded on-demand. This is convenient and works great in Gaia, but this is not always what you want during gameplay. For example, if the use of an asset triggers a package load in the middle of an action sequence, the game could very well stall during the IO operations, thus resulting in an undesirable pause. Whenever this happens, a note will be issued to the console that an asset package was loaded on-the-fly. Consider this a performance warning for your game.
+
+Fortunately, there is a simple way to alleviate the potential issue. When you know that the next section of your game will require a package of rendering assets, you can send a ‘package use hint’ to the renderer like so –
+
+```F#
+    let world = World.loadRenderPackage2d "MyPackageName" world
+```
+
+Currently, this will cause the 2D renderer to immediately load all the all the assets in the package named MyPackageName which are associated with the render system (which assets are associated with which system(s) is specified by the associations attribute of the Asset node in AssetGraph.nuag). Notice that this message is just a hint to the renderer, not an overt command. A future renderer may have different underlying behavior such as using asset streaming.
+
+Conversely, when you know that the assets in a loaded package won’t be used for a while, you can send a ‘package disuse message’ to unload them via the corresponding World.unloadRenderPackage2d/3d function.
+
+Finally, there is a nifty feature in Gaia where the game’s currently loaded assets can be rebuilt and reloaded at run-time. This is done by pressing the Reload Assets button found at the top-right of the window.
