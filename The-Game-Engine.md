@@ -20,7 +20,7 @@ Let’s break down what each of Nu’s of these types represent in detail.
 
 The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. By defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
 
-```
+```F#
         // here we define the game's properties and event handling
         override this.Initialize (model, _) =
             [Game.DesiredScreen :=
@@ -216,7 +216,7 @@ So what are facets? Well, as facet is very similar to a dispatcher, but instead 
 
 To make things more concrete, let's look at a simple facet from the engine, the StaticSpriteFacet -
 
-```
+```F#
 [<AutoOpen>]
 module StaticSpriteFacetModule =
 
