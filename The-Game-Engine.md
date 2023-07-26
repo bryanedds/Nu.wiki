@@ -49,6 +49,8 @@ In the editor, each group has a Visible property that can be used to hide or sho
 
 And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game, such as user-interface buttons, tile maps, and physics boxes. What differentiates a button entity from a box entity, though? Well, each entity picks up its unique attributes from its dispatcher and facets. Let's understand in more detail first what dispatchers are, then facets.
 
+### Dispatchers in Detail
+
 A Dispatcher is a stateless F# class that configures the base properties and behaviors of a simulant. You've already seen an example of a GameDispatcher. Let's look at an EntityDispatcher from the engine code, in particular, the LabelDispatcher -
 
 ```F#
@@ -153,13 +155,20 @@ As seen in the example, you're able to use type extensions to define new propert
 
 Nu's definition of a lens is just a value that can get and optionally set the property of a simulant.
 
-User-defined lenses like the above `LabelImage` lens are what allow us to easily write synchronizers in MMCC like so -
+User-defined lenses like the above `LabelImage` lens are what allow us to easily write new synchronizers in MMCC like so -
 
 ```F#
-    LabelImage := someVariableLabelImage
+    LabelImage := someChangingLabelImage
 ```
 
-Here, the `define` function is used to indicate that an entity attaches the LabelImage property with the initial value of `Assets.Default.Label` -
+...or access the property value from an entity handle like so -
+
+```F#
+    let oldLabelImage = someEntity.GetLabelImage world
+    let world = someEntity.SetLabelImage newLabelImage world
+```
+
+Here, we use the new lens and the `define` function to indicate that an entity attaches the LabelImage property with the initial value of `Assets.Default.Label` -
 
 ```F#
         static member Properties =
