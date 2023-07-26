@@ -314,6 +314,26 @@ Facets are a nice way to statically or dynamically compose entities while minimi
 
 ***
 
+### Simulant Handles
+
+By now, you've noticed that unlike in imperative game engines, we don't directly access or mutate simulant property values. As a functional engine, this makes intuitive sense, at least, the lack of mutation part. The actual backing store for property value for simulants is in one of two places - either in a (mostly encapsulated) pre-defined F# record (such as `GameState`, `ScreenState`, `GroupState`, or `EntityState`), or in an `Xtension` object contained by one of the aforementioned records. An `Xtension` object is just a property bag with constant-time look-up that allowed dispatchers and facets to dynamically attach properties to a simulant. And it's the above type extensions that defined property getters, setters, and lenses are what expose these user-defined properties via a type-safe interface.
+
+So because the state records and their Xtension objects are what hold the actual property values, they way you as a user identify a particular simulant is via an opaque handle that contains an Address value that the engine uses to look up the underlying state record when it wants to access or update information from it. This is a little more indirection than you might be used to, but it has massive benefits, such as keeping all values transformations in sync via a single world reference and automatically exposing `ChangeEvent`s for every single simulant property, even the ones you define yourself with the syntax above. In Unity, you can't really even reliably get a property change event, and if you try to get at least a partial one, you have to define it yourself, and the subscription is coupled to the lifetime of the publishing object. Nu gives you a more complete and decoupled property change event model where the event publishing code is all implemented for you.
+
+### Addresses
+
+So what is an `Address`?
+
+Simply, it's a series of names that uniquely identify either a simulant or an event in the simulation. Events have their own addresses, and those that involve an event originating from a simulant are appended with the simulant's address. Here are some examples of addresses -
+
+`MyScreen` = The address of the screen 'MyScreen'
+`MyScreen/MyGroup/MyButton` = The address of the entity 'MyButton' inside of a group 'MyGroup' inside of a screen 'MyScreen'
+`Mouse/Left/Down/Event` = The address of the global left mouse down event.
+`Click/Event/MyScreen/MyGroup/MyButton` = The address of the event when MyButton is clicked.
+Address.empty = The empty address. Also refers to the Game simulant.
+
+Because simulant events like `Click` use addresses, the subscriber does not need to care about whether the publishing simulant exists or not in order to subscribe to the event. If the publishing simulant goes away and comes back, the subscription will still be there until the subscriber unsubscribes.
+
 WIP BELOW -
 
 Game Engine Details
