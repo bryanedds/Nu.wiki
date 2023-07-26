@@ -214,6 +214,106 @@ So what are facets? Well, as facet is very similar to a dispatcher, but instead 
 
 ...rather than having to inefficiently look-up the MonoBehavior component (or binding the mutable component reference in the editor to another MonoBehavior's field...) and then calling one of its getters. Dynamically attached properties in Nu have a constant-time look-up, so they're efficient to use in a convenient manner. In that way, they're a little more like using mixins or non-diamond multiple-inheritance.
 
+To make things more concrete, let's look at a simple facet from the engine, the StaticSpriteFacet -
+
+```
+[<AutoOpen>]
+module StaticSpriteFacetModule =
+
+    type Entity with
+        member this.GetStaticImage world : Image AssetTag = this.Get (nameof this.StaticImage) world
+        member this.SetStaticImage (value : Image AssetTag) world = this.Set (nameof this.StaticImage) value world
+        member this.StaticImage = lens (nameof this.StaticImage) this this.GetStaticImage this.SetStaticImage
+        member this.GetInsetOpt world : Box2 option = this.Get (nameof this.InsetOpt) world
+        member this.SetInsetOpt (value : Box2 option) world = this.Set (nameof this.InsetOpt) value world
+        member this.InsetOpt = lens (nameof this.InsetOpt) this this.GetInsetOpt this.SetInsetOpt
+        member this.GetColor world : Color = this.Get (nameof this.Color) world
+        member this.SetColor (value : Color) world = this.Set (nameof this.Color) value world
+        member this.Color = lens (nameof this.Color) this this.GetColor this.SetColor
+        member this.GetBlend world : Blend = this.Get (nameof this.Blend) world
+        member this.SetBlend (value : Blend) world = this.Set (nameof this.Blend) value world
+        member this.Blend = lens (nameof this.Blend) this this.GetBlend this.SetBlend
+        member this.GetEmission world : Color = this.Get (nameof this.Emission) world
+        member this.SetEmission (value : Color) world = this.Set (nameof this.Emission) value world
+        member this.Emission = lens (nameof this.Emission) this this.GetEmission this.SetEmission
+        member this.GetFlip world : Flip = this.Get (nameof this.Flip) world
+        member this.SetFlip (value : Flip) world = this.Set (nameof this.Flip) value world
+        member this.Flip = lens (nameof this.Flip) this this.GetFlip this.SetFlip
+
+    /// Augments an entity with a static sprite.
+    type StaticSpriteFacet () =
+        inherit Facet (false)
+
+        static member Properties =
+            [define Entity.StaticImage Assets.Default.Box
+             define Entity.Color Color.One
+             define Entity.Blend Transparent
+             define Entity.Emission Color.Zero
+             define Entity.InsetOpt None
+             define Entity.Flip FlipNone]
+
+        override this.Render (entity, world) =
+            let mutable transform = entity.GetTransform world
+            let staticImage = entity.GetStaticImage world
+            let insetOpt = match entity.GetInsetOpt world with Some inset -> ValueSome inset | None -> ValueNone
+            let color = entity.GetColor world
+            let blend = entity.GetBlend world
+            let emission = entity.GetEmission world
+            let flip = entity.GetFlip world
+            World.renderLayeredSpriteFast (transform.Elevation, transform.Horizon, AssetTag.generalize staticImage, &transform, &insetOpt, staticImage, &color, blend, &emission, flip, world)
+
+        override this.GetQuickSize (entity, world) =
+            match Metadata.tryGetTextureSizeF (entity.GetStaticImage world) with
+            | Some size -> size.V3
+            | None -> Constants.Engine.EntitySize2dDefault
+```
+
+Here we see that properties are defined in the same way, and even the over-ridden functions have the same signatures as the ones in the Classic `EntityDispatcher`. Here are all of the facet functions available for overriding -
+
+```F#
+    /// Register a facet when adding it to an entity.
+    abstract Register : Entity * World -> World
+
+    /// Unregister a facet when removing it from an entity.
+    abstract Unregister : Entity * World -> World
+
+    /// Participate in the registration of an entity's physics with the physics subsystem.
+    abstract RegisterPhysics : Entity * World -> World
+
+    /// Participate in the unregistration of an entity's physics from the physics subsystem.
+    abstract UnregisterPhysics : Entity * World -> World
+
+    /// Update a facet.
+    abstract Update : Entity * World -> World
+
+    /// Render a facet.
+    abstract Render : Entity * World -> World
+
+    /// Participate in attempting to pick an entity with a ray.
+    abstract RayCast : Ray3 * Entity * World -> single array
+
+    /// Attempt to get the highlight bounds of a facet.
+    abstract TryGetHighlightBounds : Entity * World -> Box3 option
+
+    /// Participate in getting the default size of an entity.
+    abstract GetQuickSize : Entity * World -> Vector3
+
+    /// Participate in defining additional editing behavior for an entity via the ImGui API.
+    abstract Edit : EditOperation * Entity * World -> World
+```
+
+As you can see, the `Facet` API is very similar to the Classic `EntityDispatcher` API.
+
+Facets are very convenient in that they allow you to statically compose entities by defining the `Facets` static member in a dispatcher, or programmatically by calling `World.trySetEntityFacetNames`, or dynamically in the editor. If you open up Nu's editor, Gaia, you can create an EntityDispatcher2d and attach a StaticSpriteFacet to it like so -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/b6eb621d-3f34-4a3f-b139-be03330ad4e7)
+
+Try adding other facets like BasicStaticSpriteEmitterFacet and hitting F5...
+
+Facets are a nice way to statically or dynamically compose entities while minimizing code duplication. You can find many examples of facets in [WorldFacets.fs](https://github.com/bryanedds/Nu/blob/master/Nu/Nu/World/WorldFacets.fs)
+
+***
+
 WIP BELOW -
 
 Game Engine Details
