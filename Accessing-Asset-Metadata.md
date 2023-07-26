@@ -9,7 +9,7 @@ Unlike most everything thing else in Nu, metadata is not accessed via the World 
             | None -> Constants.Engine.EntitySize2dDefault
 ```
 
-(QuickSize behavior is often defined in terms of a particular entity's asset's texture size)
+_QuickSize behavior is often defined in terms of a particular entity's asset's texture size._
 
 For convenience and because it's effectively a static resource, metadata is globally available from the `Metadata` module.
 
