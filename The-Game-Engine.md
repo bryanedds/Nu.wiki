@@ -202,6 +202,18 @@ A property defined via `computed` is non-persistent and also computed via a gett
              ...]
 ```
 
+You can find many examples of pre-defined entity dispatchers in [WorldDispatchers.fs](https://github.com/bryanedds/Nu/blob/master/Nu/Nu/World/WorldDispatchers.fs).
+
+### Facets in Detail
+
+So what are facets? Well, as facet is very similar to a dispatcher, but instead of statically defining a base set of properties and behaviors for an entity, it dynamically augments an existing entity with additional properties and behaviors. These play a similar role as MonoBehaviors in Unity; they are added - sometimes at runtime - to an entity in order to give additional capabilities to an entity. However, unlike MonoBehaviors, only one instance of each type of facet can be added to a given entity at a time. You can't add multiple StaticSpriteFacets to a single entity, for example. However, because facets attach properties to an entity the same way a dispatcher does, you can simply and directly access facet-attaached properties using the normal property access API like so -
+
+```F#
+    someEntity.GetStaticSpriteImage world
+```
+
+...rather than having to inefficiently look-up the MonoBehavior component (or binding the mutable component reference in the editor to another MonoBehavior's field...) and then calling one of its getters. Dynamically attached properties in Nu have a constant-time look-up, so they're efficient to use in a convenient manner. In that way, they're a little more like using mixins or non-diamond multiple-inheritance.
+
 WIP BELOW -
 
 Game Engine Details
