@@ -18,4 +18,6 @@ The following material will help you get started making games with Nu -
 
 [Assets and the Asset Graph](https://github.com/bryanedds/Nu/wiki/Assets-and-the-Asset-Graph)
 
+[Accessing Asset Metadata](https://github.com/bryanedds/Nu/wiki/Accessing-Asset-Metadata)
+
 [Skinning Entities with Overlays](https://github.com/bryanedds/Nu/wiki/Skinning-Entities-with-Overlays)
