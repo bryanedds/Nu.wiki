@@ -10,9 +10,9 @@ First and foremost, Nu's simulation engine was designed for games. This may seem
 
 Nu comes with a family of simulation types out of the box, allowing you to house the various parts of your game inside of it. Here’s the overall structure of a game simulation as provided by Nu –
 
-`Game` --> `[Screen]` --> `[Group]` --> `[Entity]` --> `[Facet]`
+`Game` --> `[Screen]` --> `[Group]` --> `[Entity]`
 
-In the above diagram, `X` --> `[Y]` denotes a one-to-many relationship, and `[X]` --> `[Y]` denotes that each X has a one-to-many relationship with Y. So for example, there is only one active Game in existence, but the Game can contain many Screens (such as a title screen and a credits screen), and each Screen may contain multiple Groups (such as a gui group and a scene group), where each Group may contain multiple Entities, and where each Entity that may contain multiple Facets. Facets are similar to Components in an engine like Unity, except they directly augment the properties and behavior of an Entity rather than hanging off of an entity as an ad-hoc, pseudo-extension. For Groups, the closest analogue in an engine like Unity is what it calls a Scene. In Nu, we might call a particular group a 'scene', but that's just a naming convention for a group where various entities that make up a level exist.
+In the above diagram, `X` --> `[Y]` denotes a one-to-many relationship, and `[X]` --> `[Y]` denotes that each X has a one-to-many relationship with Y. So for example, there is only one active Game in existence, but the Game can contain many Screens (such as a title screen and a credits screen), and each Screen may contain multiple Groups (such as a gui group and a scene group), where each Group may contain multiple Entities that have some user-determined relationship to each other (such as all entities that implement the containing screen's gui).
 
 Let’s break down what each of Nu’s of these types represent in detail.
 
@@ -45,7 +45,7 @@ Groups represent collections of entities that are logically related in some way.
 
 In the editor, each group has a Visible property that can be used to hide or show all of its contained entities, and you can only click and drag entities that are in the editor's currently selected group.
 
-### Entities and Facets
+### Entities (and Facets)
 
 And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game, such as user-interface buttons, tile maps, and physics boxes. What differentiates a button entity from a box entity, though? Well, each entity picks up its unique attributes from its dispatcher and facets. Let's understand in more detail first what dispatchers are, then facets.
 
