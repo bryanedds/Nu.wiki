@@ -51,4 +51,4 @@ However, you don't have to call the song playing functions manually if each scre
 
 The `Content.screen` function allows you to associate a particular song asset with the given screen such that it plays when that screen becomes actively, managing cross-fading and cross-screen song persistence for you.
 
-When you wish to control the music on a particular screen yourself, you can simply pass `None`, then in a command hooked to the screen's `Screen.IncomingStartEvent`, call `World.playSong` yourself.
+When you wish to control the music on a particular screen yourself, you can simply pass `None`, then in a command hooked to the screen's `Screen.IncomingStartEvent` event, call `World.playSong` yourself.
