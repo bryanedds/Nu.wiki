@@ -17,3 +17,5 @@ The following material will help you get started making games with Nu -
 [The Game Engine](https://github.com/bryanedds/Nu/wiki/The-Game-Engine)
 
 [Assets and the Asset Graph](https://github.com/bryanedds/Nu/wiki/Assets-and-the-Asset-Graph)
+
+[Skinning Entities with Overlays](https://github.com/bryanedds/Nu/wiki/Skinning-Entities-with-Overlays)
