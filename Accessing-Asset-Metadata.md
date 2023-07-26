@@ -1,3 +1,5 @@
+### The Metadata Module
+
 Unlike most everything thing else in Nu, metadata is not accessed via the World API. Instead, it is accessed via the `Metadata` module, like so -
 
 ```F#
