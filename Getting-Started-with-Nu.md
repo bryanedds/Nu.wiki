@@ -20,15 +20,15 @@
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/ac470594-0417-4851-96bc-072ce050d4d2)
 
-9. Create a new Nu project that uses the default Nu project template by opening the Project dropdown menu then clicking New Project. You will see a project creation dialog like so -
+9. Create a new Nu project that uses the default Nu project template by opening the Project dropdown menu, and then clicking New Project. You will see a project creation dialog like so -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/965c0437-fd35-4c98-abf2-87dad2d0495d)
 
 10. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `MyGame`. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
-11. If using Visual Studio, you will be prompted to reload the solution with the newly-created project. Confirm this request to Reload.
+11. If using Visual Studio, you will be prompted to reload the solution with the newly-created project. Confirm this request.
 
-12. Expand the projects folder and you will see your new project in the IDE -
+12. Expand the Projects folder and you will see your new project in the IDE -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/e2e3b905-b19c-4718-bef1-b18dafb75144)
 
@@ -44,11 +44,11 @@
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/5430145d-6d79-4d8b-9de3-3bf7e6d257f2)
 
-16. On the left side, you will see the editable entity hierarchy. At the top, is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen is composed of Groups. In Nu, a group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. Click the Group selection dropdown like so and select the Scene group so we can edit its entities -
+16. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. You can use them to organize the entities in your screen as you see fit. Click the Group selection dropdown like so and select the Scene group so we can edit its entities -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/0440ca12-f9e8-4408-9909-8d7f63c0303c)
 
-17. Move around the blocks to make a flat surface in the game by clicking and dragging them. You can move the view around as needed by clicking and dragging the middle mouse button.
+17. Click and drag the blocks around to make a flat surface. You can move the view around as needed by clicking and dragging the middle mouse button.
 
 18. Now hit F5 in the editor to run the game like so -
 
