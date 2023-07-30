@@ -1,3 +1,7 @@
-NOTE: Be a good time to resolve https://github.com/bryanedds/Nu/issues/306 while writing this page.
+NOTE: Be a good time to resolve these issues while writing this page:
 
-NOTE: And this - https://github.com/bryanedds/Nu/issues/579
+https://github.com/bryanedds/Nu/issues/306
+
+https://github.com/bryanedds/Nu/issues/579
+
+https://github.com/bryanedds/Nu/issues/581
