@@ -12,4 +12,4 @@ If done properly, you'll end up with something like this -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/5805442d-9ce8-417d-9098-0854ab25f353)
 
-Unfortunately, not everything will come in to Nu exactly as exported, particularly certain light and light probe properties, but this is a rough way to get scenes create in Unity into Nu.
+Unfortunately, not everything will come in to Nu exactly as exported, particularly certain light and light probe properties, but this is a rough way to get scenes created in Unity into Nu.
