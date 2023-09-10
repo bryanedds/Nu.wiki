@@ -1,4 +1,4 @@
-Let’s start by looking at the `MMCC` (Model-Message-Command-Content) way to implement the canonical Elm UI example, Elmish. This example shows the code for a Nu game program that contains 4 very basic elements -
+Let’s start by looking at the `MMCC (Model-Message-Command-Content)` way to implement the canonical Elm UI example, Elmish. This example shows the code for a Nu game program that contains 4 very basic elements -
 
 1. A decrement `-` button that decreases a counter.
 
