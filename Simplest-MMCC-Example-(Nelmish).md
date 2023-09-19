@@ -31,7 +31,7 @@ type Message =
 
 // this is our Elm-style game dispatcher
 type NelmishDispatcher () =
-    inherit GameDispatcher&lt;Model, Message, Command> (0) // initial model value
+    inherit GameDispatcher<Model, Message, Command> (0) // initial model value
 
     // here we handle the Elm-style messages
     override this.Message (model, message, _, _) =
@@ -88,7 +88,7 @@ This is the `Message` type that represents all possible changes that the `Messag
 ```
 // this is our Elm-style game dispatcher
 type NelmishDispatcher () =
-    inherit GameDispatcher&lt;Model, Message, Command> (0) // initial model value
+    inherit GameDispatcher<Model, Message, Command> (0) // initial model value
 ```
 
 This code does three things -
