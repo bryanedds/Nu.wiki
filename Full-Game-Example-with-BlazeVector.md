@@ -1,0 +1,1 @@
+TODO: give an overview of the BlazeVector project to help people to understand how to piece together full games.
