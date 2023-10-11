@@ -100,7 +100,7 @@ and used here to specify any Die event from any entity from any section -
 
 ```
         override this.Initialize (_, _) =
-            [...snipped...
+            [...
              for i in 0 .. dec SectionCount do (Simulants.GameplaySectionEntities i).DieEvent => Score 100]
 ```
 
