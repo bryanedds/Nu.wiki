@@ -59,16 +59,16 @@ The `View` part of MVU is similar to the `Content` function in MMCC. Unlike MVU 
 Each type of simulant (`Game`, `Screen`, `Group`, `Entity`) has its own super-type of stateless dispatcher (`GameDispatcher`, `ScreenDispatcher`, `GroupDispatcher`, `EntityDispatcher`). MMCC behavior is defined by inheriting from some sort of existing dispatcher then overriding the relevant methods, such as those available from a `GameDispatcher<'model, 'message, 'command>` -
 
 ```F#
-        /// Initialize the game's own content.
+        /// Initialize the game's own properties.
         abstract Initialize : 'model * Game -> InitializerContent list
 
-        /// The message handler of the elmish / MMCC programming model.
+        /// The message handler of the MMCC programming model.
         abstract Message : 'model * 'message * Game * World -> Signal list * 'model
 
-        /// The command handler of the elmish / MMCC programming model.
+        /// The command handler of the MMCC programming model.
         abstract Command : 'model * 'command * Game * World -> Signal list * World
 
-        /// The content specifier of the elmish / MMCC programming model.
+        /// The content specifier of the MMCC programming model.
         abstract Content : 'model * Game -> ScreenContent list
 
         /// Describes how the game is to be viewed using the View API.
