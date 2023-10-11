@@ -88,3 +88,20 @@ module Simulants =
     let Scene = Screen / "Scene"
     let Player = Scene / "Player"
 ```
+
+You can also append a wlidcard '@' to specify any child simulant iff you only use that handle to specify events. Here's an example from BlazeVector -
+
+```
+    let GameplaySection i = Gameplay / ("Section" + string i)
+    let GameplaySectionEntities i = GameplaySection i / "@"
+```
+
+and used here to specify any Die event from any entity from any section -
+
+```
+        static let [<Literal>] SectionCount = 16
+
+        override this.Initialize (_, _) =
+            [...
+             for i in 0 .. dec SectionCount do (Simulants.GameplaySectionEntities i).DieEvent => Score 100]
+```
