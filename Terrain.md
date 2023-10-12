@@ -1,0 +1,48 @@
+Terrain is currently in-design. These are developer design artifacts for now.
+
+```F#
+// NOTE: doesn't use metalness for now in order to increase number of total materials per terrain.
+type TerrainLayer =
+    { AlbedoImage : Image Asset
+      RoughnessImage : Image Asset
+      AmbientOcclusionImage : Image Asset
+      NormalImage : Image Asset
+      // TODO: figure out the precise relationship between layer scale and tile size
+      // TODO: figure out if 'Scale' is the right nomenclature or if it should be 'Repeat' or 'Tile' or some other shit.
+      LayerScale : Vector2 }
+
+type SplatMap4 =
+    { R : single [][]
+      G : single [][]
+      B : single [][]
+      A : single [][] }
+
+type SplatMap1 =
+    { C : single [][] }
+
+type SplatMap =
+    | SplatMap4 of ColorMap : Image Asset * SplatMap4 : SplatMap4
+    | SplatMap1 of ColorMap : Image Asset * SplatMap1s : SplatMap1 list
+
+type SplatMaterial =
+    { SplatMap : SplatMap
+      TerrainLayers : TerrainLayer list }
+
+type FlatMaterial =
+    { ColorMap : Image Asset
+      NormalMap : Image Asset
+      RoughnessMap : Image Asset
+      MetalnessMap : Image Asset }
+
+type TerrainMaterial =
+    | SplatMaterial of SplatMaterial
+    | FlatMaterial of FlatMaterial
+
+type TerrainDispatcher =
+    { Bounds : Box3
+      Divisions : int
+      HeightImage : Image Asset
+      TerrainMaterial : TerrainMaterial }
+    member this.QuadSize =
+        v2 this.Bounds.Size.X this.Bounds.Size.Z / v2 this.HeightImage.Width this.HeightImage.Height
+```
