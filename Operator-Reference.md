@@ -84,7 +84,7 @@ The `/` operator overload makes it easy to construct hierarchies of simulant han
 ```
 [<RequireQualifiedAccess>]
 module Simulants =
-    let Gameplay = Screen "Screen"
+    let Gameplay = Screen "Gameplay"
     let Scene = Gameplay / "Scene"
     let Player = Scene / "Player"
 ```
