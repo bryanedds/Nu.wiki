@@ -5,3 +5,7 @@ TODO: basic content.
 ### Model-Driven Physics Behavior
 
 You can set the `ModelDriven` property of a rigid body to `True` to prevent changes to the entity's transformation properties from being automatically synchronized with the physics backend. However, enabling `ModelDriven` also means that whenever you need to change the physical transformation of a model-driven entity, you must do so via a function call such as `World.setBodyCenter` rather than from the model. Changing an entity's transformation via its transform property or its model will have no effect on its physical representation.
+
+Whether or not you want to use Model-Driven physics depends on what you want to do. For an action game, it's easier to just keep the transform out of the model unless you want to implement networking with model diffs. For a non-action game, it can be better to have the transform in the model, keeping it in sync with the physics via BodyTransformEvents.
+
+In BlazeVector, for example, the Player's transform information are entirely simulation-driven and not reflected in its model. In OmniBlade, the Avatar's transform information is model-driven and its transform in reflected in its model.
