@@ -47,3 +47,34 @@ type TerrainDispatcher =
     member this.QuadSize =
         v2 this.Bounds.Size.X this.Bounds.Size.Z / v2 this.HeightImage.Width this.HeightImage.Height
 ```
+
+Generated reference C++ code for loading the height map texture via Assimp -
+
+```C++
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
+#include <assimp/postprocess.h>
+
+int main() {
+    Assimp::Importer importer;
+    const aiScene* scene = importer.ReadFile("texture_file.png", aiProcessPreset_TargetRealtime_MaxQuality);
+
+    if (scene) {
+        // The 'scene' object now contains the loaded texture data.
+        // You can access texture information here.
+
+        // For example, you can access the texture width and height:
+        unsigned int textureWidth = scene->mTextures[0]->mWidth;
+        unsigned int textureHeight = scene->mTextures[0]->mHeight;
+
+        // You can also access texture data directly.
+        unsigned char* textureData = scene->mTextures[0]->pcData;
+
+        // Other operations with the texture data...
+    } else {
+        // Handle the case where loading the texture failed.
+    }
+
+    return 0;
+}
+```
