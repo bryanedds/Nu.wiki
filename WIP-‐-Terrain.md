@@ -48,7 +48,7 @@ type TerrainDispatcher =
         v2 this.Bounds.Size.X this.Bounds.Size.Z / v2 this.HeightImage.Width this.HeightImage.Height
 ```
 
-Generated reference C++ code for loading the height map texture via Assimp -
+Generated reference C++ code for loading the height map texture via Assimp if we can confirm that SDL2 isn't able to load 32-bit color channel images -
 
 ```C++
 #include <assimp/Importer.hpp>
