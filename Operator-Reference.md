@@ -88,20 +88,3 @@ module Simulants =
     let Scene = Gameplay / "Scene"
     let Player = Scene / "Player"
 ```
-
-You can also append a wildcard (`@`) to a simulant handle to specify an event coming from any child simulant. Here's an example from BlazeVector -
-
-```
-    let GameplaySection i = Gameplay / ("Section" + string i)
-    let GameplaySectionEntities i = GameplaySection i / "@"
-```
-
-and used here to specify any Die event from any entity from any section -
-
-```
-        override this.Initialize (_, _) =
-            [...
-             for i in 0 .. dec SectionCount do (Simulants.GameplaySectionEntities i).DieEvent => Score 100]
-```
-
-However, note that you can't access simulant properties using a wildcard'd simulant handle as it will raise an exception by looking for a simulant with an invalid name `@`. Wildcard'd simulant handles are only for specifying wildcard event addresses.
