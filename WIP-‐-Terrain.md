@@ -57,7 +57,7 @@ Generated reference C++ code for loading the height map texture via Assimp -
 
 int main() {
     Assimp::Importer importer;
-    const aiScene* scene = importer.ReadFile("texture_file.png", aiProcessPreset_TargetRealtime_MaxQuality);
+    const aiScene* scene = importer.ReadFile("HeightMap.png", aiProcessPreset_TargetRealtime_MaxQuality);
 
     if (scene) {
         // The 'scene' object now contains the loaded texture data.
