@@ -38,6 +38,7 @@ type TerrainMaterial =
     | SplatMaterial of SplatMaterial
     | FlatMaterial of FlatMaterial
 
+// NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
 type TerrainDispatcher =
     { Bounds : Box3
       Divisions : int
