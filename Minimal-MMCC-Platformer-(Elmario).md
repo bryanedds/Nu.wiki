@@ -6,7 +6,6 @@ The code here is a bit more involved. It demonstrates how Nu’s uses its scalab
 namespace Elmario
 open Prime
 open Nu
-open Nu.Declarative
 
 // this module provides global handles to the game's key simulants.
 // having a Simulants module for your game is optional, but can be nice to avoid duplicating string literals across
@@ -14,7 +13,6 @@ open Nu.Declarative
 [<RequireQualifiedAccess>]
 module Simulants =
 
-    let Game = Game.Handle
     let Screen = Game / "Screen"
     let Group = Screen / "Group"
     let Elmario = Group / "Elmario"
@@ -91,7 +89,6 @@ First we see something new - an explicit simulant reference for our main entity,
 [<RequireQualifiedAccess>]
 module Simulants =
 
-    let Game = Game.Handle
     let Screen = Game / "Screen"
     let Group = Screen / "Group"
     let Elmario = Group / "Elmario"
