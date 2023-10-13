@@ -144,12 +144,13 @@ Good question! Strictly speaking, the Message functions return both a new `Model
 Here we have the `Content` function. The `Content` function is mostly equivalent to the `View` function in Elm. Here the `Content` function defines the game’s automatically-created (and destroyed as is needed) simulants. Studying this structure, we can see that we have a simulant structure like this -
 
 ```
-Screen/
+Game/
+  Screen/
     Group/
-        Decrement
-        Increment
-        Counter
-        Reset
+      Decrement
+      Increment
+      Counter
+      Reset
 ```
 
 The `Content` function declares that the above hierarchy is instantiated at run-time. Each `Content` clause can also define its respective simulant’s properties and event handlers in a declarative way.
