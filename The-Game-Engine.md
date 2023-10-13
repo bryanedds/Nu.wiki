@@ -328,14 +328,14 @@ So we know that simulant handles are constructed from addresses (most convenient
 
 Simply, it's a series of names that uniquely identify either a simulant or an event in the simulation. Events have their own addresses, and those that involve an event originating from a simulant are appended with the simulant's address. Here are some examples of addresses -
 
-`MyScreen` = The address of the screen 'MyScreen'
+`Game` = The address of the Game simulant, consisting of a single name, "Game". The address of the Game simulant is always the same and can never change. Constructing a Game simulant with any other address will fail.
 
-`MyScreen/MyGroup/MyButton` = The address of the entity 'MyButton' inside of a group 'MyGroup' inside of a screen 'MyScreen'
+`Game/MyScreen` = The address of the screen 'MyScreen'
 
-`Mouse/Left/Down/Event` = The address of the global left mouse down event.
+`Game/MyScreen/MyGroup/MyButton` = The address of the entity 'MyButton' inside of a group 'MyGroup' inside of a screen 'MyScreen'
 
-`Click/Event/MyScreen/MyGroup/MyButton` = The address of the event when MyButton is clicked.
+`Mouse/Left/Down/Event` = The address of the left mouse down event.
 
-Address.empty = The empty address. Also refers to the Game simulant.
+`Click/Event/Game/MyScreen/MyGroup/MyButton` = The address of the event when MyButton is clicked.
 
 Because simulant events like `Click` use addresses, the subscriber does not need to care about whether the publishing simulant exists in order to subscribe to the event. If the publishing simulant goes away and comes back, the subscription will still be there until the subscriber unsubscribes.
