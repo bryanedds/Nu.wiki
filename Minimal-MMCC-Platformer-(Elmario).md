@@ -14,7 +14,8 @@ open Nu.Declarative
 [<RequireQualifiedAccess>]
 module Simulants =
 
-    let Screen = Nu.Screen "Screen"
+    let Game = Game.Handle
+    let Screen = Game / "Screen"
     let Group = Screen / "Group"
     let Elmario = Group / "Elmario"
 
@@ -90,7 +91,8 @@ First we see something new - an explicit simulant reference for our main entity,
 [<RequireQualifiedAccess>]
 module Simulants =
 
-    let Screen = Nu.Screen "Screen"
+    let Game = Game.Handle
+    let Screen = Game / "Screen"
     let Group = Screen / "Group"
     let Elmario = Group / "Elmario"
 ```
