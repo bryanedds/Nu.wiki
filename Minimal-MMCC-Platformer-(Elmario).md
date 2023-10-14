@@ -4,7 +4,6 @@ The code here is a bit more involved. It demonstrates how Nu’s uses its scalab
 
 ```F#
 namespace Elmario
-open Prime
 open Nu
 
 // this module provides global handles to the game's key simulants.
@@ -17,14 +16,14 @@ module Simulants =
     let Group = Screen / "Group"
     let Elmario = Group / "Elmario"
 
-// this is our Elm-style command type
+// this is our MMCC command type
 type Command =
     | Update
     | Jump
     | Nop
     interface Nu.Command
 
-// this is our Elm-style game dispatcher
+// this is our MMCC game dispatcher
 type ElmarioDispatcher () =
     inherit GameDispatcher<unit, Message, Command> (())
 
@@ -36,7 +35,7 @@ type ElmarioDispatcher () =
              then Jump
              else Nop]
 
-    // here we handle the Elm-style commands
+    // here we handle the MMCC commands
     override this.Command (_, command, _, world) =
         match command with
         | Update ->
@@ -96,10 +95,10 @@ module Simulants =
 
 This simply allows us to refer to our simulants from multiple places in the code without duplicating their address names.
 
-Also new here is the use of our game physics system. Because the physics here update the engine state (yet still in a purely functional manner), Elm-style commands are used rather than messages.
+Also new here is the use of our game physics system. Because the physics here update the engine state (yet still in a purely functional manner), MMCC commands are used rather than messages.
 
 ```F#
-// this is our Elm-style command type
+// this is our MMCC command type
 type Command =
     | Update
     | Jump
@@ -110,7 +109,7 @@ type Command =
 Here we have three commands, one to update the character for left and right movement, one to make him jump, and `Nop`, which is a command that doesn’t do any operations but does allow us to make bindings that may or may not result in a command (as we’ll see below).
 
 ```F#
-// this is our Elm-style game dispatcher
+// this is our MMCC game dispatcher
 type ElmarioDispatcher () =
     inherit GameDispatcher<unit, Message, Command> (())
 ```
@@ -149,7 +148,7 @@ The second initializer creates either a `Jump` or `Nop` command depending on the
 Let's take an overview of the `this.Command` function that handles these commands (with some code snipped for brevity) -
 
 ```F#
-// here we handle the Elm-style commands
+// here we handle the MMCC commands
 override this.Command (_, command, _, world) =
     match command with
     | Update -> // snipped here...
@@ -199,7 +198,7 @@ Having already studied the code for previous example, Nelmish, the rest of the c
 
 ### Zooming Out
 
-So that wraps up the introductory explanations, but let’s zoom out to add some interesting conceptual detail. In Nu, unlike Elm, this approach is fractal. Each simulant, be it a `Game`, a `Screen`, a `Group`, or an `Entity`, is its own self-contained Elm-style, MMCC program. In this way, Nu is perhaps more sophisticated than Elm — it’s more like a hierarchy of dynamically-configured Elm programs where each program can be individually loaded by as needed, and interactively constructed by external programs such as Gaia (Nu's the real-time game editor). This gives Nu its additional level of pluggability and dynamism that is required for game development.
+So that wraps up the introductory explanations, but let’s zoom out to add some interesting conceptual detail. In Nu, unlike Elm, this approach is fractal. Each simulant, be it a `Game`, a `Screen`, a `Group`, or an `Entity`, is its own self-contained MMCC program. In this way, Nu is perhaps more sophisticated than Elm — it’s more like a hierarchy of dynamically-configured Elm programs where each program can be individually loaded by as needed, and interactively constructed by external programs such as Gaia (Nu's the real-time game editor). This gives Nu its additional level of pluggability and dynamism that is required for game development.
 
 As you can see, Nu's MMCC API is a declarative way to build games. However, the API's declarative nature might raise questions about performance. Fortunately, Nu's MMCC implementation is so fast that it really should handle about anything you throw at it. Even bullets in a bullet hell shooter should be workable within the declarative MMCC API. So whatever you write in Nu should be with the MMCC API by default. The exceptions really only includes things that require scalability levels sufficient to require implementing in some sort of data-oriented fashion, such as in Nu's ECS (yes, we have one!) This is great because you get simplicity-by-default while being able to opt-in to additional scalability where you need it. And that’s what functional programming is all about!
 
