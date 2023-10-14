@@ -141,16 +141,15 @@ Good question! Strictly speaking, the Message functions return both a new `Model
                         Entity.ClickEvent => Reset]]]]
 ```
 
-Here we have the `Content` function. The `Content` function is mostly equivalent to the `View` function in Elm. Here the `Content` function defines the game’s automatically-created (and destroyed as is needed) simulants. Studying this structure, we can see that we have a simulant structure like this -
+Here we have the `Content` function. The `Content` function is mostly equivalent to the `View` function in Elm. Here the `Content` function defines the game’s automatically-created (and destroyed as is needed) simulants. Studying this structure, we can see that it describes a simulant structure like this -
 
 ```
-Game/
-  Screen/
-    Group/
-      Decrement
-      Increment
-      Counter
-      Reset
+Screen/
+  Group/
+    Decrement
+    Increment
+    Counter
+    Reset
 ```
 
 The `Content` function declares that the above hierarchy is instantiated at run-time. Each `Content` clause can also define its respective simulant’s properties and event handlers in a declarative way.
