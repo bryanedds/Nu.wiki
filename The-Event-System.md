@@ -1,1 +1,0 @@
-TODO: talk about events and addresses in more detail.
