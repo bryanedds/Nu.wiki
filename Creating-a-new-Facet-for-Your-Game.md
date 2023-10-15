@@ -1,7 +1,48 @@
-TODO: motivation - why would you want to create a new facet type?
+Once you have one or more dispatchers that you've created working as intended, you might notice that they share some common behavior you would like to factor out so it can be reused elsewhere. This is what Nu's Facet type is for. Because Facets exist to augment common behavior across entities, they do not use the MMCC programming model but rather the Classic Nu programming model. Some example facets that come with the game engine are here -
 
-Once you have a dispatcher you've created working as intended, you might notice that there are multiple dispatchers that would like to share behavior without copying code between them.
+https://github.com/bryanedds/Nu/blob/master/Nu/Nu/World/WorldFacets.fs
 
-TODO: refer to facets in WorldFacets.fs.
+If you would like to create a new Facet type, you can start by copy-pasting the following template.
 
-TODO: sample template to copy and paste for sample facet.
+### Facet Template
+
+1) Replace `Namespace` with your project's name.
+2) Replace `Template` with the name of your facet capitalized.
+3) Replace `Xyz` with the name of your facet's property, if any.
+4) Create additional facet properties as needed following the example of the previous property.
+
+namespace Namespace
+open System
+open Prime
+open Nu
+
+[<AutoOpen>]
+module TemplateFacet =
+
+    type Entity with
+        member this.GetXyz world : single = this.Get (nameof this.Xyz) world
+        member this.SetXyz (value : single) world = this.Set (nameof this.Xyz) value world
+        member this.Xyz = lens (nameof this.Xyz) this this.GetXyz this.SetXyz
+        // TODO: optional implement more custom properties.
+
+    type TemplateFacet () =
+        inherit Facet (false)
+
+        static member Properties =
+            [define Entity.Xyz 0.0f]
+
+        override this.Register (entity, world) =
+            // TODO: optionally implement registration behavior for the faceted entity.
+            world
+
+        override this.Unregister (entity, world) =
+            // TODO: optionally implement unregistration behavior for the faceted entity.
+            world
+
+        override this.Update (entity, world) =
+            // TODO: optionally implement update code for the faceted entity.
+            world
+
+        override this.Render (entity, world) =
+            // TODO: optionally implement rendering code for the faceted entity.
+            world
