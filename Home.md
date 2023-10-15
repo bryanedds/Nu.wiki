@@ -30,8 +30,6 @@ The following material will help you get started making games with Nu -
 
 [Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
 
-[The Event System](https://github.com/bryanedds/Nu/wiki/The-Event-System)
-
 [Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
 
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
