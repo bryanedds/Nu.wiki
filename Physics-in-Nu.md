@@ -4,7 +4,7 @@ TODO: basic content.
 
 ### Fast Imperative Physics Behind a Purely Functional API?
 
-This might seem impossible, but with a technique I developed, it is actually entirely possible to wrap any imperative representation behind a purely functional API so long as it can support certain operations -
+This might seem impossible, but with a technique we developed, it is actually entirely possible to wrap any imperative representation behind a purely functional API so long as it can support certain operations -
 
 TODO: more detail.
 
