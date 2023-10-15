@@ -66,7 +66,7 @@ The `-->` operator also has a convenience overload for composing new addresses f
         member this.ItemSelectEvent = Events.ItemSelect --> this
 ```
 
-### Operators for Constructing Simulant Handles
+### Operator for Constructing Simulant Handles
 
 ```
     static member (/) (simulant : #Simulant, childName) =
