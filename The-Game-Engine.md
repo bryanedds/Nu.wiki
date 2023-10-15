@@ -2,6 +2,8 @@
 
 This is the type that stores all of the program state and functionality, including the simulant state, the event system, the physics engines, the renderers, the audio player, and anything else you can think of. The World value along with its module is your main access point to Nu's complete API. Because Nu exposes a functional API (unless configured otherwise for speed), most operations on a world value produce a new, updated world value. This is what functional programmers often call a 'crank-the-world' style.
 
+TODO: more explicitly talk about the World type and how its transformations are effects rather than side-effects.
+
 ### The Simulation Hierarchy
 
 By looking at the Nelmish and Elmario examples, you might be able to make inferences of how Nu simulations are defined and structured. Let’s make sure you have a clear idea.
