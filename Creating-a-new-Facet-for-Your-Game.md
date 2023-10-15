@@ -8,7 +8,7 @@ If you would like to create a new Facet type, you can start by copy-pasting the 
 
 1) Replace `Namespace` with your project's name.
 2) Replace `Template` with the name of your facet capitalized.
-3) Replace `Xyz` with the name of your facet's property, if any, and `single` with the type of that property, and `1234.5f` with its default value.
+3) Replace `Value` with the name of your facet's property, if any, and `single` with the type of that property, and `1234.5f` with its default value.
 4) Create additional facet properties as needed following the example of the previous property.
 
 ```F#
@@ -21,16 +21,16 @@ open Nu
 module TemplateFacet =
 
     type Entity with
-        member this.GetXyz world : single = this.Get (nameof this.Xyz) world
-        member this.SetXyz (value : single) world = this.Set (nameof this.Xyz) value world
-        member this.Xyz = lens (nameof this.Xyz) this this.GetXyz this.SetXyz
+        member this.GetValue world : single = this.Get (nameof this.Value) world
+        member this.SetValue (value : single) world = this.Set (nameof this.Value) value world
+        member this.Value = lens (nameof this.Value) this this.GetValue this.SetValue
         // TODO: optional implement more custom properties.
 
     type TemplateFacet () =
         inherit Facet (false)
 
         static member Properties =
-            [define Entity.Xyz 1234.5f]
+            [define Entity.Value 1234.5f]
 
         override this.Register (entity, world) =
             // TODO: optionally implement registration behavior for the faceted entity.
