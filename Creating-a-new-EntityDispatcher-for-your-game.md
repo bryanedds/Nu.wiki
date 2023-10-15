@@ -8,7 +8,7 @@ Here we've provided F# code templates that you can copy and paste to create the 
 
 ### EntityDispatcher2d Template
 
-1) Replace `Namespace` with your project's names.
+1) Replace `Namespace` with your project's name.
 2) Replace `Template` with the name of your entity capitalized.
 3) Replace `template` with the name of your entity uncapitalized.
 
@@ -61,7 +61,7 @@ module TemplateDispatcher2d =
 
 ### EntityDispatcher3d Template
 
-1) Replace `Namespace` with your project's names.
+1) Replace `Namespace` with your project's name.
 2) Replace `Template` with the name of your entity capitalized.
 3) Replace `template` with the name of your entity uncapitalized.
 
