@@ -1,8 +1,17 @@
-TODO: refer to dispatchers in WorldDispatchers.fs.
+There are four basic types of entity dispatchers in Nu -
 
-TODO: sample template to copy and paste for sample entity dispatcher.
+`EntityDispatcher2d` - for 2d simulation entities such as animated sprites. 
+`EntityDispatcher3d` - for 3d simulation entities such as static models.
+`GuiDispatcher` - for 2d graphical user interface controls such as buttons.
+`VuiDispatcher` - for 3d graphical user interface controls (there aren't any of these yet).
 
-EntityDispatcher2d template (replace `Namespace` with your project's names, `Template` with the name of your entity capitalized, and `template` with the name of your entity uncapitalized`):
+Here we've provided F# code templates that you can copy and paste to create the desired type of entity dispatcher -
+
+### EntityDispatcher2d Template
+
+1) Replace `Namespace` with your project's names.
+2) Replace `Template` with the name of your entity capitalized.
+3) Replace `template` with the name of your entity lower cased.
 
 ```F#
 namespace Namespace
