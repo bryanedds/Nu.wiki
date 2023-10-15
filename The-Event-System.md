@@ -1,1 +1,1 @@
-TODO: talk about events and addresses and wildcards and ellipsis.
+TODO: talk about events and addresses in more detail.
