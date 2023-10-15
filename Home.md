@@ -26,6 +26,10 @@ The following material will help you get started making games with Nu -
 
 # Detailed Material
 
+[Creating a new EntityDispatcher](https://github.com/bryanedds/Nu/wiki/Creating-a-new-EntityDispatcher-for-your-game)
+
+[Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
+
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
 
 [The Event System](https://github.com/bryanedds/Nu/wiki/The-Event-System)
