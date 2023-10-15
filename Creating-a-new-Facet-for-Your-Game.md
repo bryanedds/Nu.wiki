@@ -8,7 +8,7 @@ If you would like to create a new Facet type, you can start by copy-pasting the 
 
 1) Replace `Namespace` with your project's name.
 2) Replace `Template` with the name of your facet capitalized.
-3) Replace `Xyz` with the name of your facet's property, if any.
+3) Replace `Xyz` with the name of your facet's property, if any, and `single` with the type of that property.
 4) Create additional facet properties as needed following the example of the previous property.
 
 ```F#
