@@ -59,3 +59,56 @@ module TemplateDispatcher2d =
         override this.Content (model, entity) =
             [] // TODO: optionally add child entities here.
 ```
+
+### EntityDispatcher2d Template
+
+1) Replace `Namespace` with your project's names.
+2) Replace `Template` with the name of your entity capitalized.
+3) Replace `template` with the name of your entity lower cased.
+
+```F#
+namespace Namespace
+open System
+open Prime
+open Nu
+
+[<AutoOpen>]
+module TemplateDispatcher3d =
+
+    type TemplateModel =
+        { StaticModel : StaticModel AssetTag }
+
+    type TemplateMessage =
+        | Update
+        interface Message
+
+    type TemplateCommand =
+        | Unregistering
+        interface Command
+
+    type TemplateDispatcher3d () =
+        inherit EntityDispatcher3d<TemplateModel, TemplateMessage, TemplateCommand> (false, { StaticModel = Assets.Default.StaticModel })
+
+        static member Facets =
+            [typeof<StaticModelFacet>]
+
+        override this.Initialize (template, entity) =
+            [Entity.StaticModel := template.StaticModel
+             Entity.UpdateEvent => Update
+             Entity.UnregisteringEvent => Unregistering]
+
+        override this.Message (template, message, entity, world) =
+            match message with
+            | Update ->
+                // TODO: optionally add code to update your model every tick here.
+                just template
+
+        override this.Command (template, command, entity, world) =
+            match command with
+            | Unregistering ->
+                // TODO: optionally add code to handle unregistering the entity here.
+                just world
+
+        override this.Content (model, entity) =
+            [] // TODO: optionally add child entities here.
+```
