@@ -70,7 +70,7 @@ The `-->` operator also has a convenience overload for composing new addresses f
 
 ```
     static member (/) (simulant : #Simulant, childName) =
-        Simulant (atoa<Group, Entity> group.GroupAddress --> ntoa entityName)
+        ...
 ```
 
 The `/` operator overload makes it easy to construct hierarchies of simulant handles like so -
