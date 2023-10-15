@@ -60,7 +60,7 @@ module TemplateDispatcher2d =
             [] // TODO: optionally add child entities here.
 ```
 
-### EntityDispatcher2d Template
+### EntityDispatcher3d Template
 
 1) Replace `Namespace` with your project's names.
 2) Replace `Template` with the name of your entity capitalized.
