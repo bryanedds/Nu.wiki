@@ -11,6 +11,7 @@ If you would like to create a new Facet type, you can start by copy-pasting the 
 3) Replace `Xyz` with the name of your facet's property, if any.
 4) Create additional facet properties as needed following the example of the previous property.
 
+```F#
 namespace Namespace
 open System
 open Prime
@@ -46,3 +47,4 @@ module TemplateFacet =
         override this.Render (entity, world) =
             // TODO: optionally implement rendering code for the faceted entity.
             world
+```
