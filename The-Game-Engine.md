@@ -341,3 +341,11 @@ Simply, it's a series of names that uniquely identify either a simulant or an ev
 `Click/Event/Game/MyScreen/MyGroup/MyButton` = The address of the event when MyButton is clicked.
 
 Because simulant events like `Click` use addresses, the subscriber does not need to care about whether the publishing simulant exists in order to subscribe to the event. If the publishing simulant goes away and comes back, the subscription will still be there until the subscriber unsubscribes.
+
+Additionally, you can use wildcards and ellipsis to specify multiple event sources like so -
+
+`Click/Event/Game/MyScreen/MyGroup/*` - specify any click event from any top-level entity in MyGroup.
+
+`Click/Event/Game/MyScreen/...` - specify any click event from any entity in MyScreen.
+
+Note that you cannot use both the wildcard and the ellipsis together since that would have to large of a performance impact. Additionally, you cannot use wildcard or ellipses in property change events for the same reason.
