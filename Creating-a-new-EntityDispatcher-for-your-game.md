@@ -1,12 +1,8 @@
 There are four basic types of entity dispatchers in Nu -
-
-`EntityDispatcher2d` - for 2d simulation entities such as animated sprites. 
-
-`EntityDispatcher3d` - for 3d simulation entities such as static models.
-
-`GuiDispatcher` - for 2d graphical user interface controls such as buttons.
-
-`VuiDispatcher` - for 3d graphical user interface controls (there aren't any of these yet).
+* `EntityDispatcher2d` - for 2d simulation entities such as animated sprites. 
+* `EntityDispatcher3d` - for 3d simulation entities such as static models.
+* `GuiDispatcher` - for 2d graphical user interface controls such as buttons.
+* `VuiDispatcher` - for 3d graphical user interface controls (there aren't any of these yet).
 
 Here we've provided F# code templates that you can copy and paste to create the desired type of entity dispatcher -
 
