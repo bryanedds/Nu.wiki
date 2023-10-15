@@ -80,4 +80,4 @@ Each type of simulant (`Game`, `Screen`, `Group`, `Entity`) has its own super-ty
 
 Additionally, there are other dispatcher overloads available from the non-generic, non-MMCC `GameDispatcher` type. But to get started with MMCC in Nu, these are the ones you'll need to be aware of.
 
-TODO: give an explanation of the difference between Message and Command in terms of their types and what they can transform.
+TODO: give an explanation of the difference between Message and Command methods in terms of their types and what they can transform (either the model or the world).
