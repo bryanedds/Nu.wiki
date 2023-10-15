@@ -4,7 +4,7 @@ TODO: sample template to copy and paste for sample entity dispatcher.
 
 EntityDispatcher2d template (replace `Namespace` with your project's names, `Template` with the name of your entity capitalized, and `template` with the name of your entity uncapitalized`):
 
-```
+```F#
 namespace Namespace
 open System
 open Prime
