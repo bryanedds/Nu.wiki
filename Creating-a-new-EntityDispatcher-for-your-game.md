@@ -10,7 +10,7 @@ Here we've provided F# code templates that you can copy and paste to create the 
 
 1) Replace `Namespace` with your project's names.
 2) Replace `Template` with the name of your entity capitalized.
-3) Replace `template` with the name of your entity lower cased.
+3) Replace `template` with the name of your entity uncapitalized.
 
 ```F#
 namespace Namespace
@@ -63,7 +63,7 @@ module TemplateDispatcher2d =
 
 1) Replace `Namespace` with your project's names.
 2) Replace `Template` with the name of your entity capitalized.
-3) Replace `template` with the name of your entity lower cased.
+3) Replace `template` with the name of your entity uncapitalized.
 
 ```F#
 namespace Namespace
