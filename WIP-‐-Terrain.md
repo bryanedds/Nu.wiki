@@ -31,9 +31,10 @@ type TerrainLayer =
       LayerScale : Vector2 }
 
 type SplatChannel =
-    { SplatWeights : single array array }
+    { SplatChannelImage : Image AssetTag
+      SplatChannelIndex : int (* 0 - 3 for R, G, B, A *) }
 
-// NOTE: we'll import RGBA as splat map with 4 channels.
+/// Blend-weighted map for a 3d terrain.
 type SplatMap =
     { SplatChannels : SplatChannel array }
 
