@@ -30,10 +30,6 @@ type TerrainLayer =
       // TODO: figure out if 'Scale' is the right nomenclature or if it should be 'Repeat' or 'Tile' or something else.
       LayerScale : Vector2 }
 
-type SplatChannel =
-    { SplatChannelImage : Image AssetTag
-      SplatChannelIndex : int (* 0 - 3 for R, G, B, A *) }
-
 type SplatMap =
     | RgbaMap of Image AssetTag
     | RedsMap of Image AssetTag array
