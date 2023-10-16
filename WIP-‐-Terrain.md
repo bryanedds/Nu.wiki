@@ -55,7 +55,7 @@ type TerrainMaterial =
 // NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
 type TerrainDispatcher =
     { HeightMap : HeightMap
-      Divisions : int
+      Divisions : Vector2i
       TerrainBounds : Box3
       TerrainMaterial : TerrainMaterial }
 ```
