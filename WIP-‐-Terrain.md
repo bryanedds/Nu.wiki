@@ -34,20 +34,20 @@ type SplatMap =
     | RgbaMap of Image AssetTag
     | RedsMap of Image AssetTag array
 
-type SplatMaterial =
-    { SplatMap : SplatMap
-      TerrainLayers : TerrainLayer array
-      AlbedoImage : Image Asset }
-
 type FlatMaterial =
     { AlbedoImage : Image AssetTag
       RoughnessImage : Image AssetTag
       AmbientOcclusionImage : Image AssetTag
       NormalImage : Image AssetTag }
 
+type SplatMaterial =
+    { SplatMap : SplatMap
+      TerrainLayers : TerrainLayer array
+      AlbedoImage : Image Asset }
+
 type TerrainMaterial =
-    | SplatMaterial of SplatMaterial
     | FlatMaterial of FlatMaterial
+    | SplatMaterial of SplatMaterial
 
 // NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
 type TerrainDescriptor =
