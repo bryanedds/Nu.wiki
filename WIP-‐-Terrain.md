@@ -12,9 +12,9 @@ type BitDepth =
 
 type RawHeightMap =
     { ByteOrder : ByteOrder
-        BitDepth : BitDepth
-        Resolution : Vector2i
-        RawAsset : Raw AssetTag }
+      BitDepth : BitDepth
+      Resolution : Vector2i
+      RawAsset : Raw AssetTag }
 
 type HeightMap =
     | RawHeightMap of RawHeightMap
@@ -23,12 +23,12 @@ type HeightMap =
 // NOTE: doesn't use metalness for now in order to increase number of total materials per terrain.
 type TerrainLayer =
     { AlbedoImage : Image Asset
-        RoughnessImage : Image Asset
-        AmbientOcclusionImage : Image Asset
-        NormalImage : Image Asset
-        // TODO: figure out the precise relationship between layer scale and tile size
-        // TODO: figure out if 'Scale' is the right nomenclature or if it should be 'Repeat' or 'Tile' or something else.
-        LayerScale : Vector2 }
+      RoughnessImage : Image Asset
+      AmbientOcclusionImage : Image Asset
+      NormalImage : Image Asset
+      // TODO: figure out the precise relationship between layer scale and tile size
+      // TODO: figure out if 'Scale' is the right nomenclature or if it should be 'Repeat' or 'Tile' or something else.
+      LayerScale : Vector2 }
 
 type SplatChannel =
     { SplatWeights : single array array }
@@ -39,14 +39,14 @@ type SplatMap =
 
 type SplatMaterial =
     { AlbedoMap : Image Asset
-        SplatMap : SplatMap
-        TerrainLayers : TerrainLayer array }
+      SplatMap : SplatMap
+      TerrainLayers : TerrainLayer array }
 
 type FlatMaterial =
     { AlbedoMap : Image Asset
-        NormalMap : Image Asset
-        RoughnessMap : Image Asset
-        MetalnessMap : Image Asset }
+      NormalMap : Image Asset
+      RoughnessMap : Image Asset
+      MetalnessMap : Image Asset }
 
 type TerrainMaterial =
     | SplatMaterial of SplatMaterial
@@ -55,7 +55,7 @@ type TerrainMaterial =
 // NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
 type TerrainDispatcher =
     { HeightMap : HeightMap
-        Divisions : int
-        TerrainBounds : Box3
-        TerrainMaterial : TerrainMaterial }
+      Divisions : int
+      TerrainBounds : Box3
+      TerrainMaterial : TerrainMaterial }
 ```
