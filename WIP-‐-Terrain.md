@@ -38,14 +38,34 @@ type TerrainMaterial =
     | SplatMaterial of SplatMaterial
     | FlatMaterial of FlatMaterial
 
+type BitDepth =
+    { BitDepth8
+      BitDepth16
+      BitDepth32 }
+
+type RawHeightMap =
+    { ByteOrder : ByteOrder
+      BitDepth : BitDepth
+      Resolution : Vector2i
+      RawAsset : Raw Asset (* in my clone, I've created a new Raw asset type. *) }
+
+type HeightMap =
+    | ImageHeightMap of Image Asset // only supports 8-bit depth on R channel
+    | RawHeightMap of RawHeightMap
+
 // NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
 type TerrainDispatcher =
     { Bounds : Box3
       Divisions : int
-      HeightImage : Image Asset
+      HeightMap : HeightMap
       TerrainMaterial : TerrainMaterial }
+    member this.Resolution =
+        match this.HeightMap with
+        | ImageHeightMap image -> Metadata.getTextureSize image
+        | RawHeightMap map -> map.Resolution
     member this.QuadSize =
-        v2 this.Bounds.Size.X this.Bounds.Size.Z / v2 this.HeightImage.Width this.HeightImage.Height
+        let resolution = this.Resolution
+        v2 this.Bounds.Size.X this.Bounds.Size.Z / v2 (single resolution.X) (single resolution.Y)
 ```
 
 Generated reference C++ code for loading the height map texture via Assimp if we can confirm that SDL2 isn't able to load 32-bit color channel images -
