@@ -45,10 +45,10 @@ type SplatMaterial =
       AlbedoImage : Image Asset }
 
 type FlatMaterial =
-    { AlbedoMap : Image AssetTag
-      RoughnessMap : Image AssetTag
-      AmbientOcclusionMap : Image AssetTag
-      NormalMap : Image AssetTag }
+    { AlbedoImage : Image AssetTag
+      RoughnessImage : Image AssetTag
+      AmbientOcclusionImage : Image AssetTag
+      NormalImage : Image AssetTag }
 
 type TerrainMaterial =
     | SplatMaterial of SplatMaterial
