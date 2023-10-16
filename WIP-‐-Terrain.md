@@ -41,9 +41,9 @@ type FlatMaterial =
       NormalImage : Image AssetTag }
 
 type SplatMaterial =
-    { SplatMap : SplatMap
+    { AlbedoImage : Image Asset
       TerrainLayers : TerrainLayer array
-      AlbedoImage : Image Asset }
+      SplatMap : SplatMap }
 
 type TerrainMaterial =
     | FlatMaterial of FlatMaterial
