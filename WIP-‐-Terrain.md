@@ -38,10 +38,11 @@ type SplatChannel =
 type SplatMap =
     { SplatChannels : SplatChannel array }
 
+/// Blend-weighted material for a 3d terrain.
 type SplatMaterial =
-    { AlbedoMap : Image AssetTag
-      SplatMap : SplatMap
-      TerrainLayers : TerrainLayer array }
+    { SplatMap : SplatMap
+      TerrainLayers : TerrainLayer array
+      AlbedoImage : Image Asset }
 
 type FlatMaterial =
     { AlbedoMap : Image AssetTag
