@@ -59,3 +59,7 @@ type TerrainDispatcher =
       TerrainBounds : Box3
       TerrainMaterial : TerrainMaterial }
 ```
+
+WIP branch is here -
+
+https://github.com/bryanedds/Nu/compare/terrain?expand=1
