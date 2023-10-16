@@ -22,10 +22,10 @@ type HeightMap =
 
 // NOTE: doesn't use metalness for now in order to increase number of total materials per terrain.
 type TerrainLayer =
-    { AlbedoImage : Image Asset
-      RoughnessImage : Image Asset
-      AmbientOcclusionImage : Image Asset
-      NormalImage : Image Asset
+    { AlbedoImage : Image AssetTag
+      RoughnessImage : Image AssetTag
+      AmbientOcclusionImage : Image AssetTag
+      NormalImage : Image AssetTag
       // TODO: figure out the precise relationship between layer scale and tile size
       // TODO: figure out if 'Scale' is the right nomenclature or if it should be 'Repeat' or 'Tile' or something else.
       LayerScale : Vector2 }
@@ -38,15 +38,15 @@ type SplatMap =
     { SplatChannels : SplatChannel array }
 
 type SplatMaterial =
-    { AlbedoMap : Image Asset
+    { AlbedoMap : Image AssetTag
       SplatMap : SplatMap
       TerrainLayers : TerrainLayer array }
 
 type FlatMaterial =
-    { AlbedoMap : Image Asset
-      NormalMap : Image Asset
-      RoughnessMap : Image Asset
-      MetalnessMap : Image Asset }
+    { AlbedoMap : Image AssetTag
+      RoughnessMap : Image AssetTag
+      AmbientOcclusionMap : Image AssetTag
+      NormalMap : Image AssetTag }
 
 type TerrainMaterial =
     | SplatMaterial of SplatMaterial
