@@ -34,7 +34,7 @@ type SplatChannel =
     { SplatChannelImage : Image AssetTag
       SplatChannelIndex : int (* 0 - 3 for R, G, B, A *) }
 
-type [<StructuralEquality; NoComparison>] SplatMap =
+type SplatMap =
     | RgbaMap of Image AssetTag
     | RedsMap of Image AssetTag array
 
