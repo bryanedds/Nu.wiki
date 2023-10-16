@@ -34,11 +34,10 @@ type SplatChannel =
     { SplatChannelImage : Image AssetTag
       SplatChannelIndex : int (* 0 - 3 for R, G, B, A *) }
 
-/// Blend-weighted map for a 3d terrain.
-type SplatMap =
-    { SplatChannels : SplatChannel array }
+type [<StructuralEquality; NoComparison>] SplatMap =
+    | RgbaMap of Image AssetTag
+    | RedsMap of Image AssetTag array
 
-/// Blend-weighted material for a 3d terrain.
 type SplatMaterial =
     { SplatMap : SplatMap
       TerrainLayers : TerrainLayer array
