@@ -53,11 +53,11 @@ type TerrainMaterial =
     | FlatMaterial of FlatMaterial
 
 // NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
-type TerrainDispatcher =
-    { HeightMap : HeightMap
-      Segments : Vector2i
-      TerrainBounds : Box3
-      TerrainMaterial : TerrainMaterial }
+type TerrainDescriptor =
+    { Segments : Vector2i
+      HeightMap : HeightMap
+      Bounds : Box3
+      Material : TerrainMaterial }
 ```
 
 WIP branch is here -
