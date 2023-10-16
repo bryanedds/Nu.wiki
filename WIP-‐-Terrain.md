@@ -51,9 +51,9 @@ type TerrainMaterial =
 
 // NOTE: we're not supporting auto-normalization, so no need to represent normalized min and max heights.
 type TerrainDescriptor =
-    { Segments : Vector2i
+    { Bounds : Box3
+      Segments : Vector2i
       HeightMap : HeightMap
-      Bounds : Box3
       Material : TerrainMaterial }
 ```
 
