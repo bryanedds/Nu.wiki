@@ -1,19 +1,19 @@
 Terrain is currently in-design. These are developer design artifacts for now.
 
 ```F#
-type ByteOrder =
+type Endianness =
     | LittleEndian
     | BigEndian
 
-type BitDepth =
-    | BitDepth8
-    | BitDepth16
-    | BitDepth32
+type RawFormat =
+    | RawUInt8 of Endianness
+    | RawUInt16 of Endianness
+    | RawUInt32 of Endianness
+    | RawSingle of Endianness
 
 type RawHeightMap =
-    { ByteOrder : ByteOrder
-      BitDepth : BitDepth
-      Resolution : Vector2i
+    { Resolution : Vector2i
+      RawFormat : RawFormat
       RawAsset : Raw AssetTag }
 
 type HeightMap =
