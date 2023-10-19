@@ -1,7 +1,6 @@
 Current algebra for design -
 
-```F#
-type CubismModel =
+```F#type CubismModel =
     private { __ : unit }
 
 type CubismParameterInfo =
@@ -18,15 +17,15 @@ type CubismModelMetadata =
       ModelPoseDefault : CubismModelPose
       ModelPoses : Map<string, CubismModelPose> }
 
-type CubismModelHandle =
+type CubismModelContext =
     { ModelContainerMemoryPtr : voidptr
       ModelMemoryPtr : voidptr
       ModelContainerPtr : nativeint
       ModelPtr : nativeint }
 
 type CubismContext =
-    { CubismModelHandles : Map<CubismModel AssetTag, CubismModelHandle>
-      CubismModelMetadatas : Map<CubismModel AssetTag, CubismModelMetadata> }
+    { CubismModelContexts : Map<CubismModel AssetTag, CubismModelContext>
+      CubismModelMetadata : Map<CubismModel AssetTag, CubismModelMetadata> }
 
 type CubismModelDescriptor =
     { ModelParameters : Map<string, single> (* low-level user-facing algebra *)
