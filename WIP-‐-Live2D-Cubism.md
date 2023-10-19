@@ -1,21 +1,17 @@
 Current algebra for design -
 
 ```F#
-type CubismModel = private { __ : unit }
-type UniqueString = unit
-type KnobId = UniqueString
-type KnobFriendlyName = string
-type KnobSetting = single
-type CubismPoseId = UniqueString
+type CubismModel =
+    private { __ : unit }
 
-type KnobMetadata =
-    { Min : single
-      Max : single
-      Default : Map<KnobId, KnobSetting>
-      KnobFriendlyName : KnobFriendlyName }
+type CubismParamData =
+    { ValueMin : single
+      ValueMax : single
+      ValueDefault : single
+      FriendlyName : string }
 
 type CubismPose =
-    { KnobSettings : Map<KnobId, KnobSetting> }
+    Map<string, single>
 
 type CubismModelInstance =
     { ModelContainerMemoryPtr : voidptr
@@ -23,20 +19,23 @@ type CubismModelInstance =
       ModelContainerPtr : nativeint
       ModelPtr : nativeint }
 
-type CubismInstance =
-    { CubismModelInstances : Map<CubismModel AssetTag, CubismModelInstance> }
+type CubismModelMetadata =
+    { ParamData : Map<string, CubismParamData>
+      PoseDefault : CubismPose
+      Poses : Map<string, CubismPose> }
 
 type CubismContext =
-    { CubismInstance : CubismInstance
-      KnobDefaultses : Map<CubismModel AssetTag, Map<KnobId, KnobSetting>> // TODO: consider making all map<id,settings> poses.
-      KnobMetadatases : Map<CubismModel AssetTag, Map<KnobId, KnobMetadata>>
-      CubismPoses : Map<CubismModel AssetTag, Map<CubismPoseId, CubismPose>> }
+    { CubismModelInstances : Map<CubismModel AssetTag, CubismModelInstance>
+      CubismModelMetadata : Map<CubismModel AssetTag, Map<string, CubismModelMetadata>> }
 
 type CubismModelDescriptor =
-    { KnobSettings : Map<KnobId, KnobSetting> (* low-level algebra *)
-      CubismPoseOpt : Choice<unit, CubismPoseId, single * CubismPoseId * CubismPoseId> (* high-level algebra *) }
+    { CubismParams : Map<string, single> (* low-level algebra *)
+      CubismPoseOpt : Choice<unit, string, single * string * string> (* high-level algebra *) }
 
-type CubismModelMetadata =
-    { KnobDefaults : Map<KnobId, KnobSetting>
-      KnobMetadatas : Map<KnobId, KnobMetadata> }
+type RenderOperation2d =
+    | ExistingCases
+    | RenderCubismModel of CubismModelDescriptor
+
+module Metadata =
+    let tryGetCubismModelMetadata (_ : CubismModel AssetTag) : CubismModelMetadata option = Unchecked.defaultof<_>
 ```
