@@ -26,7 +26,7 @@ type CubismModelMetadata =
 
 type CubismContext =
     { CubismModelInstances : Map<CubismModel AssetTag, CubismModelInstance>
-      CubismModelMetadata : Map<CubismModel AssetTag, Map<string, CubismModelMetadata>> }
+      CubismModelMetadata : Map<CubismModel AssetTag, CubismModelMetadata> }
 
 type CubismModelDescriptor =
     { CubismParams : Map<string, single> (* low-level algebra *)
