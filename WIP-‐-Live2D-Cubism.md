@@ -1,6 +1,7 @@
 Current algebra for design -
 
-```F#type CubismModel =
+```F#
+type CubismModel =
     private { __ : unit }
 
 type CubismParameterInfo =
