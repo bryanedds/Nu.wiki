@@ -1,6 +1,6 @@
 Current algebra for design -
 
-```
+```F#
 type CubismModel = private { __ : unit }
 type UniqueString = unit
 type KnobId = UniqueString
