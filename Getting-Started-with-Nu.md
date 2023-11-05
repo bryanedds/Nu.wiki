@@ -18,7 +18,7 @@
 
 8. On Linux, you might also run into the following issue when running Nu - `Unhandled exception. System.TypeInitializationException: The type initializer for 'OpenGL.Egl' threw an exception. Unable to load shared library 'dl' or one of its dependencies`. There is a known solution for most Linux systems here - https://github.com/bryanedds/Nu/issues/590
 
-9. Build and Run the Nu.Gaia project, such as by hitting the F5 key in Visual Studio. You will see a screen like this -
+9. Build and Run the Nu.Gaia project, such as by hitting the F5 key in Visual Studio. If it gets stuck on building in Visual Studio, you may have to restart Visual Studio to get it to build the first time due to a bug in its build infrastructure (F# tooling isn't yet completely mature just yet, but otherwise pretty good). You will see a screen like this -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/ac470594-0417-4851-96bc-072ce050d4d2)
 
