@@ -16,8 +16,8 @@ With no specific configuration, `GameTime` in Nu will always use the `UpdateTime
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <add key="VirtualScalar" value="2" />
     <add key="DesiredFrameRate" value="[StaticFrameRate 30]"/>
+    <add key="VirtualScalar" value="2" />
   </appSettings>
 </configuration>
 ```
@@ -32,8 +32,8 @@ If you want your game to operate at a variable frame rate, you can instead confi
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <add key="VirtualScalar" value="2" />
     <add key="DesiredFrameRate" value="[DynamicFrameRate 300]"/>
+    <add key="VirtualScalar" value="2" />
   </appSettings>
 </configuration>
 ```
