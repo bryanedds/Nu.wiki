@@ -1,4 +1,4 @@
-### Follow these steps to create your own Nu project from the default 2D platformer template -
+### Follow these steps to create your own Nu project from the (mostly) empty project template -
 
 1. Install git - [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
@@ -20,11 +20,11 @@
 
 9. Build and Run the Nu.Gaia project, such as by hitting the F5 key in Visual Studio. If it gets stuck on building in Visual Studio, you may have to restart Visual Studio to get it to build the first time due to a bug in its build infrastructure (F# tooling isn't yet completely mature just yet, but otherwise pretty good). You will see a screen like this -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/ac470594-0417-4851-96bc-072ce050d4d2)
+![image](https://github.com/bryanedds/Nu/assets/1625560/6dc0c606-1479-40f7-9ef3-c1c8fa284665)
 
 10. Create a new Nu project that uses the default Nu project template by opening the Project dropdown menu, and then clicking New Project. You will see a project creation dialog like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/965c0437-fd35-4c98-abf2-87dad2d0495d)
+![image](https://github.com/bryanedds/Nu/assets/1625560/fb78c0aa-cc1f-4d6f-b02b-93e618c15af9)
 
 11. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `MyGame`. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
@@ -36,30 +36,32 @@
 
 14. Build and Run again, such as by hitting F5 in Visual Studio. You will see the new game opened for editing in Nu.Gaia -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/0129e74f-5e07-465b-a04a-69191cdeb63e)
+![image](https://github.com/bryanedds/Nu/assets/1625560/33bdd1b0-023d-45ed-b79b-579132bdf538)
 
 15. By clicking the Mode dropdown on the menu, you can select which part of the game to edit -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/879bd0e3-6642-40dc-8f88-4ca4947bee65)
+![image](https://github.com/bryanedds/Nu/assets/1625560/270d651e-2bbe-4252-a474-84f032442a71)
 
 16. Let's click on Gameplay to edit the demo gameplay level. You will see the following -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/5430145d-6d79-4d8b-9de3-3bf7e6d257f2)
+![image](https://github.com/bryanedds/Nu/assets/1625560/3ca8734b-8d1a-449b-8fa6-23ed26f954f5)
 
-17. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. You can use them to organize the entities in your screen as you see fit. Click the Group selection dropdown like so and select the Scene group so we can edit its entities -
+17. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen, such as this Gameplay screen, is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. You can use Groups to organize the entities in your screen as you see fit. Click the Group selection dropdown like so and you can see the other Group available for editing, Gui. For now, let's keep editing the Scene tho!
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/0440ca12-f9e8-4408-9909-8d7f63c0303c)
+![image](https://github.com/bryanedds/Nu/assets/1625560/57db1ce9-8a8f-4435-bfb8-423d8e331ade)
 
-18. Click and drag the blocks around to make a flat surface. You can move the view around as needed by clicking and dragging the middle mouse button.
+18. Here you see a mostly empty 3D scene with a single gui element - a Quit button. Click to select objects and drag them to change their position. You can move the view around as needed with WASD and arrow keys.
 
 19. Now hit F5 in the editor to run the game like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/8d19f25d-f976-41bf-a503-cdf36530cbfa)
+![image](https://github.com/bryanedds/Nu/assets/1625560/6621c701-d4d2-47fa-83b5-ac206ec87983)
 
-20. Use the arrow keys to navigate Elmario, then hit Ctrl+Z to undo the gameplay.
+20. The only thing you'll see happening is the Gameplay model's timer ticking up. Again, this is mostly an empty project.
 
-21. Save your newly edited group by hitting Ctrl+S, then navigating to the `Assets` folder, then the `Gameplay` folder, clicking `Scene.nugroup`, then clicking `Save` like so -
+21. If you edited the Scene in any way, you can save it by hitting Ctrl+S, then navigating to the `Assets` folder, then the `Gameplay` folder, clicking `Scene.nugroup`, then clicking `Save` like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/8c896015-78a3-4941-b3a2-4db0c6191284)
+![image](https://github.com/bryanedds/Nu/assets/1625560/eb8a351e-5caf-42b2-9087-67e5598ac357)
 
-When you leave the Gameplay screen (or editor), the Entities in the Group will be as you left them.
+When you leave the Gameplay screen (or editor), the entities in that group will be as you left them.
+
+To learn more about how to actually start building a game in Nu, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Elmario`, `Twenty48`, `BlazeVector`, then our real commercial project demo, `OmniBlade`! Tho the latter is a large project, so you should only look at that if you want significant real-world detail!
