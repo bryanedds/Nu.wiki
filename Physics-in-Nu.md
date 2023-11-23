@@ -14,15 +14,15 @@ This might seem impossible, but with a technique we developed, it is actually en
 
 TODO: more detail.
 
-### Beware of Collision Message Filtering by BodyIndex!
+### Collision Message Filtering by BodyIndex
 
-Bodies that are created with BodyIndex = -1 (Constants.Physics.InternalIndex) will NOT produce physics messages / event when collided with another body with BodyIndex = -1. This is an optimization. So if you need to build a new dispatcher that needs custom physics behavior, be sure to define its BodyIndex property like -
+Bodies that are created with BodyIndex = -1 (Constants.Physics.InternalIndex) will NOT produce physics messages / event when collided with another body with BodyIndex = -1. This is an optimization and is true by default for all of the out-of-the-box physics entities. So if you need to build a new dispatcher that needs custom physics behavior, be sure to define its BodyIndex property like -
 
 `computed Entity.BodyId (fun (entity : Entity) _ -> { BodySource = entity; BodyIndex = 0 }) None`
 
 where BodyIndex is 0 or higher.
 
-HOWEVER, if you use a BodyIndex <> -1, then you will also need to handle physics transform events yourself, as the engine must assume that it cannot do so itself.
+HOWEVER, when you use a BodyIndex <> -1, then you will also need to handle physics transform events yourself, as the engine must assume that it cannot do so itself.
 
 ### Model-Driven Physics Behavior
 
