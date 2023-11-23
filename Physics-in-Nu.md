@@ -14,6 +14,14 @@ This might seem impossible, but with a technique we developed, it is actually en
 
 TODO: more detail.
 
+### Beware of Collision Message Filter by BodyIndex!
+
+Bodies that are created with BodyIndex = -1 (Constants.Physics.InternalIndex) will NOT produce physics messages / event when collided with another body with BodyIndex = -1. This is an optimization. So if you need to build a new dispatcher that needs custom physics behavior, be sure to define its BodyIndex property like -
+
+`computed Entity.BodyId (fun (entity : Entity) _ -> { BodySource = entity; BodyIndex = 0 }) None`
+
+where BodyIndex is 0 or higher.
+
 ### Model-Driven Physics Behavior
 
 You can set the `ModelDriven` property of a rigid body to `True` to prevent changes to the entity's transformation properties from being automatically synchronized with the physics backend. However, enabling `ModelDriven` also means that whenever you need to change the physical transformation of a model-driven entity, you must do so via a function call such as `World.setBodyCenter` rather than from the model. Changing an entity's transformation via its transform property or its model will have no effect on its physical representation.
