@@ -14,7 +14,7 @@ This might seem impossible, but with a technique we developed, it is actually en
 
 TODO: more detail.
 
-### Beware of Collision Message Filter by BodyIndex!
+### Beware of Collision Message Filtering by BodyIndex!
 
 Bodies that are created with BodyIndex = -1 (Constants.Physics.InternalIndex) will NOT produce physics messages / event when collided with another body with BodyIndex = -1. This is an optimization. So if you need to build a new dispatcher that needs custom physics behavior, be sure to define its BodyIndex property like -
 
