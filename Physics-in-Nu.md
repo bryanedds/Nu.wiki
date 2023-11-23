@@ -2,6 +2,12 @@ NOTE: mention how center of mass offsets are non-existent in Nu's 3D due to this
 
 TODO: basic content.
 
+Nu has two physics engines, AetherPhysics for 2D and Bullet Physics for 3D.
+
+The most recent manual for Bullet Physics I've found is here -
+
+https://github.com/bulletphysics/bullet3/blob/master/docs/Bullet_User_Manual.pdf
+
 ### Fast Imperative Physics Behind a Purely Functional API?
 
 This might seem impossible, but with a technique we developed, it is actually entirely possible to wrap any imperative representation behind a purely functional API so long as it can support certain operations -
