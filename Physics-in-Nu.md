@@ -35,3 +35,5 @@ In BlazeVector, for example, the Player's transform information are entirely sim
 ### HANDLE_PHYSICS_MESSAGES_IMMEDIATE
 
 You can define this in the Nu.fsproj in order to make physics messages to the physics engine be handled as soon as they are sent. This may make it so that physics body queries are done in a more timely way instead of waiting a frame.
+
+NOTE TO SELF: it might make sense to turn this on by default.
