@@ -6,7 +6,7 @@ type Endianness =
     | BigEndian
 
 type RawFormat =
-    | RawUInt8 of Endianness
+    | RawUInt8
     | RawUInt16 of Endianness
     | RawUInt32 of Endianness
     | RawSingle of Endianness
