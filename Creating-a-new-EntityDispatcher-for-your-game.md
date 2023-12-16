@@ -1,12 +1,12 @@
 There are four basic types of entity dispatchers in Nu -
-* `EntityDispatcher2d` - for 2d simulation entities such as sprites.
-* `EntityDispatcher3d` - for 3d simulation entities such as models.
+* `Entity2dDispatcher` - for 2d simulation entities such as sprites.
+* `Entity3dDispatcher` - for 3d simulation entities such as models.
 * `GuiDispatcher` - for 2d graphical user interface controls such as buttons.
 * `VuiDispatcher` - for 3d graphical user interface controls (there aren't any of these yet).
 
 Here we've provided F# code templates that you can copy and paste to create the desired type of entity dispatcher -
 
-### EntityDispatcher2d Template
+### Entity2dDispatcher Template
 
 1) Replace `Namespace` with your project's name.
 2) Replace `Template` with the name of your entity capitalized.
@@ -19,7 +19,7 @@ open Prime
 open Nu
 
 [<AutoOpen>]
-module TemplateDispatcher2d =
+module Template2dDispatcher =
 
     type TemplateModel =
         { StaticImage : Image AssetTag }
@@ -32,8 +32,8 @@ module TemplateDispatcher2d =
         | Unregistering
         interface Command
 
-    type TemplateDispatcher2d () =
-        inherit EntityDispatcher2d<TemplateModel, TemplateMessage, TemplateCommand> (false, { StaticImage = Assets.Default.Image })
+    type Template2dDispatcher () =
+        inherit Entity2dDispatcher<TemplateModel, TemplateMessage, TemplateCommand> (false, { StaticImage = Assets.Default.Image })
 
         static member Facets =
             [typeof<StaticSpriteFacet>]
@@ -59,7 +59,7 @@ module TemplateDispatcher2d =
             [] // TODO: optionally add child entities here.
 ```
 
-### EntityDispatcher3d Template
+### Entity3dDispatcher Template
 
 1) Replace `Namespace` with your project's name.
 2) Replace `Template` with the name of your entity capitalized.
@@ -72,7 +72,7 @@ open Prime
 open Nu
 
 [<AutoOpen>]
-module TemplateDispatcher3d =
+module Template3dDispatcher =
 
     type TemplateModel =
         { StaticModel : StaticModel AssetTag }
@@ -85,8 +85,8 @@ module TemplateDispatcher3d =
         | Unregistering
         interface Command
 
-    type TemplateDispatcher3d () =
-        inherit EntityDispatcher3d<TemplateModel, TemplateMessage, TemplateCommand> (false, { StaticModel = Assets.Default.StaticModel })
+    type Template3dDispatcher () =
+        inherit Entity3dDispatcher<TemplateModel, TemplateMessage, TemplateCommand> (false, { StaticModel = Assets.Default.StaticModel })
 
         static member Facets =
             [typeof<StaticModelFacet>]
