@@ -47,4 +47,7 @@ type StaticModelGenerator =
 type FoliageGenerator =
     | OrientedBillboardGenerator of OrientedBillboardGenerator
     | StaticModelGenerator of StaticModelGenerator
+
+type RenderDetail =
+    { DetailGenerator : DetailGenerator }
 ```
