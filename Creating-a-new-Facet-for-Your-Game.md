@@ -46,5 +46,5 @@ module TemplateFacet =
 
         override this.Render (entity, world) =
             // TODO: optionally implement rendering code for the faceted entity.
-            world
+            ()
 ```
