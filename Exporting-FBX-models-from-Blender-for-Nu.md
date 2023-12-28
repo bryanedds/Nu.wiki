@@ -1,10 +1,10 @@
-### Exporting static fbx models
+### Exporting static FBX models
 
 Set up your exporter like so -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/ba5dcba2-917c-491e-adba-0f1acbbf76cc)
 
-### Exporting animated fbx models
+### Exporting animated FBX models
 
 Set up your exporter like so -
 
