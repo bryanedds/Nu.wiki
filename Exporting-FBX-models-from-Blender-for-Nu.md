@@ -8,6 +8,6 @@ Set up your exporter like so -
 
 Set up your exporter like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/88a73df2-2189-4029-a600-6f1877e83b51)
+![image](https://github.com/bryanedds/Nu/assets/1625560/36a648a8-93f1-4f8f-8165-2426991f081d)
 
-You may need to rotate the animated model 90 degrees by changing the `Forward` and `Up` drop downs, but I need to confirm this.
+Note that setting `Forward` to +Z is needed only if you model your characters facing the camera like Mixamo models have been.
