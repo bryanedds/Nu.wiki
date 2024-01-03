@@ -8,6 +8,6 @@ Set up your exporter like so -
 
 Set up your exporter like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/36a648a8-93f1-4f8f-8165-2426991f081d)
+![image](https://github.com/bryanedds/Nu/assets/1625560/429a813e-2d77-487a-b844-047d14bcd98e)
 
 Note that setting `Forward` to +Z is needed only if you model your characters facing the camera like Mixamo models have been.
