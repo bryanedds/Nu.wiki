@@ -34,6 +34,6 @@ The following material will help you get started making games with Nu -
 
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
 
-[Updating Project Assets on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-Project-Assets-on-Engine-Updates)
+[Updating User‐Created Project Assets on Engine \ Default Asset Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Project-Assets-on-Engine-%5C-Default-Asset-Updates)
 
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
