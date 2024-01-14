@@ -71,8 +71,8 @@ Each type of simulant (`Game`, `Screen`, `Group`, `Entity`) has its own super-ty
         /// The content specifier of the MMCC programming model.
         abstract Content : 'model * Game -> ScreenContent list
 
-        /// Describes how the game is to be viewed using the View API.
-        abstract View : 'model * Game * World -> View
+        /// Render the game using the given model.
+        abstract Render : 'model * RenderPass * Game * World -> unit
 
         /// Implements additional editing behavior for a game via the ImGui API.
         abstract Edit : 'model * EditOperation * Game * World -> Signal list * 'model
