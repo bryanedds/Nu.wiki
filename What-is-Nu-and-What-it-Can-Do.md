@@ -32,4 +32,10 @@ Nu's generalization of `MVU` via `MMCC` does have some trade-offs in terms of th
 
 Still, Nu ideally would give roughly equal support to each authoring approach so it can strive to be best in class in all cases, so there is a road-map to seeing how well we can support visual composition with the Overlay system here - https://github.com/bryanedds/Nu/issues/574
 
+### Nu's Value Systems
+
+In this talk [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/36266083-7f5d-4d2b-96ef-1e9023efc13c)
+
 DEV NOTE: Nu on Windows currently uses `SDL2-2.28.5-win32-x64`, `SDL2_image-2.8.2-win32-x64`, `SDL2_ttf-2.22.0-win32-x64`, and `SDL2_mixer-2.8.0-win32-x64`.
