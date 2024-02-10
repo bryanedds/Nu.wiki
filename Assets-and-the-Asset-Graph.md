@@ -35,7 +35,7 @@ Let’s study the structure of the data found inside the new project’s AssetGr
    [Assets Assets/Gameplay [nugroup tsx tmx] [] []]]]]
 ```
 
-This file uses Nu’s s-expression syntax. Why s-expression syntax? Because - https://vsyncronicity.com/2020/03/01/s-expression-the-ultimate-format/
+This file uses Nu’s s-expression syntax. Why s-expression syntax? Because - https://vsynchronicity.com/2020/03/01/s-expression-the-ultimate-format/
 
 You can edit the file directly, or you can edit it in the `Asset Graph` tab in Nu's editor, Gaia, like so -
 
