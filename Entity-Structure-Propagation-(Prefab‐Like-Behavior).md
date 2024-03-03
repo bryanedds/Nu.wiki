@@ -60,4 +60,12 @@ Now when we click the `Push` button again, and you'll see that child block be pr
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/f9d9036a-83cb-4f18-b647-cf77a4141a14)
 
-As you can see, it's not just properties that propagate, but also child entities and their properties. This is why this is structural propagation.
+As you can see, it's not just properties that propagate, but also child entities and their properties. This is why this is called 'structural propagation'.
+
+If you want to save the propagation source entity to a file to use it elsewhere, say in other projects, you can select it and use the Save Entity feature -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/e96bc1c2-c792-4a49-ab92-627f60e5738c)
+
+Then load it in other projects via the Open Entity feature.
+
+As you can imagine, you can mix and match this feature use across entity hierarchies, recursively building up propagation sources with significant complexity. There are trade-offs to this way of doing structural propagation as opposed to, say, Unity Prefabs. Unlike Unity Prefabs
