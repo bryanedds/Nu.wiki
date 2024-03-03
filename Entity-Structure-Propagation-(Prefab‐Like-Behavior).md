@@ -74,3 +74,11 @@ While the manual interaction required a bit of a downside, if you've used the Pr
 
 This set of techniques can be a good way to 'block-out' various scenes, adding detail as you go along -
 ![image](https://github.com/bryanedds/Nu/assets/1625560/6820f46d-178c-4069-9058-dfc58881897e)
+
+Because structural propagation works recursively, you can reparent the buildings under the ground block, then duplicate the block like so -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/ba4456e8-eeb2-4bf5-8e02-329468d2b723)
+
+And if you change a building in the original area, you can click `Push` on the ground block to propagate those changes like so -
+
+![image](https://github.com/bryanedds/Nu/assets/1625560/a1da3eff-765f-41e0-b231-2550e0e7e595)
