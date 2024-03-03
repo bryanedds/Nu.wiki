@@ -24,6 +24,8 @@ The following material will help you get started making games with Nu -
 
 [Playing Music and Sound](https://github.com/bryanedds/Nu/wiki/Playing-Music-and-Sound)
 
+[Entity Structure Propagation (Prefab‐Like Behavior)](https://github.com/bryanedds/Nu/wiki/Entity-Structure-Propagation-(Prefab%E2%80%90Like-Behavior))
+
 # Detailed Material
 
 [Creating a new EntityDispatcher](https://github.com/bryanedds/Nu/wiki/Creating-a-new-EntityDispatcher-for-your-game)
