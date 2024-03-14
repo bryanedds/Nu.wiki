@@ -1,4 +1,4 @@
-# The Four+One Horsemen
+# The Four Horsemen
 
 Vulkan rendering incorporates four foundational components, here tentatively titled the Four Horsemen:
 
@@ -18,7 +18,7 @@ All of the information needed to tell Vulkan what to draw and how to draw it is 
 
 Once the pipelines' output is merged into the final image, presentation is the process of sending it to the screen. These consecutive images are placed in a queue called the swap chain, where they await delivery to an object called the surface, which represents the screen or window via SDL. How the swap chain is set up determines correct synchronization with Nu's framerate, vsync and latency. It is crucial to get this right, but should be simple enough to get out of the way pretty quickly. There should be at least three swap chain images (i.e. places in queue) to prevent delays in writing to the swap chain (Sellers, p. 144).
 
-## Custom Validation System(s)
+# Custom Validation
 
 TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
