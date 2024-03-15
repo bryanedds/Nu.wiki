@@ -22,6 +22,10 @@ Once the pipelines' output is merged into the final image, presentation is the p
 
 TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
+# General Notes
+
+* For buffers, and presumably for images, the sharingMode should, for performance reasons, default to VK_SHARING_MODE_EXCLUSIVE (Sellers, p. 44).
+
 # References
 
 * Sellers, Graham, *Vulkan Programming Guide: The Official Guide to Learning Vulkan*, Addison-Wesley, 2017.
