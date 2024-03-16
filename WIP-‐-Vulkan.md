@@ -26,6 +26,10 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
 * For buffers, and presumably for images, the sharingMode should, for performance reasons, default to VK_SHARING_MODE_EXCLUSIVE (Sellers, p. 44).
 
+* Variables specified in uniform buffers must adhere to memory alignment requirements, see https://vulkan-tutorial.com/Uniform_buffers/Descriptor_pool_and_sets#page_Alignment-requirements.
+
 # References
 
 * Sellers, Graham, *Vulkan Programming Guide: The Official Guide to Learning Vulkan*, Addison-Wesley, 2017.
+
+* https://vulkan-tutorial.com/.
