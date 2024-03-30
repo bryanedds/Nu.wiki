@@ -2,7 +2,7 @@ There are two general patterns of MMCC usage that we have discovered so far - Pu
 
 # Pure MMCC
 
-Pure MMCC is a pattern of MMCC usage where most every interactive entity in a game has its life time and transform controlled completely by MMCC.
+`Pure MMCC` is a pattern of MMCC usage where most every interactive entity in a game has its life time and transform controlled completely by MMCC.
 
 An example of this style is the tiles in the Twenty48 project -
 
