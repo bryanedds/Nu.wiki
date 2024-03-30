@@ -32,8 +32,21 @@ The events these MMCC dispatcher produce are handled by the gameplay screen to u
 
 https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/BlazeVector/Gameplay.fs#L45-L50
 
-What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene group (Scene.nugroup) file via the editor. The ability to create and place your game's interactive entities with the editor is one of the reasons you might want to use the Split MMCC pattern instead. To achieve this in Pure MMCC, you have to instead put in entity place holders in the .nugroup (or another file format), then upon entering the scene in game, transform the model so it contains the data items corresponding to those manually loaded from said file format (this is how Props are inserted in OmniBlade from Tiled tile map objects). But this isn't the biggest determining factor on which approach to use since you have decent options either way. The real reason to opt out of Pure MMCC is for gameplay entities that need to utilize the integrated physics systems. While it is possible to configure entities with PhysicsMotion.ManualMotion and update your model based on physics events, it's not a great approach for action games for a couple of reasons -
+What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene group (Scene.nugroup) file via the editor. The ability to easily create and place your game's interactive entities with the editor is one of the reasons you might want to use the Split MMCC pattern instead.
 
-1) Handling one or more physics events per frame per entity will result in a lot of large MMCC model transformations, which can make MMCC performance-sensitive. It is intended for MMCC performance never become a bottleneck in your game. Large MMCC models containing maps of child models can cause the MMCC diff'ing and propagation processes to become performance-sensitive. However, if you feel it is appropriate to go this route anyways, instead of handling individual physics events and therefore causing lots of large individual model transformations per frame, you can handle all the frame's physics messages via the monolithic Game.IntegrationEvent instead. Still, the code will be a bit more complicated (EDIT: and as of this writing, I'm not sure if this will include the implicit separation events you'll need anyways).
+To achieve this in Pure MMCC, you have to instead put in entity place holders in the .nugroup (or another file format), then upon entering the scene in game, transform the model so it contains the data items corresponding to those manually loaded from said file format (this is how Props are inserted in OmniBlade from Tiled tile map objects like so -
 
-2) The bigger reason is that 
+https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/OmniBlade/Core/RandMap.fs#L416-L449
+
+Another example is from TerraFirma and its MMCC CharacterDispatcher -
+
+https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/TerraFirma/Character.fs#L34-L47
+
+https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/TerraFirma/CharacterDispatcher.fs
+
+Instead of having a heavy MMCC model for the screen that drives the life time and transform of dynamic entities, we just push down most of the MMCC implementation into the individual entity dispatchers.
+
+
+But this isn't the biggest determining factor on which approach to use since you have decent options either way. The real reason to opt out of Pure MMCC is for gameplay entities that need to utilize the integrated physics systems. While it is possible to configure entities with PhysicsMotion.ManualMotion and update your model based on physics events, doing so has some non-trivial trade-offs. Handling one or more physics events per frame per entity will result in a lot of large MMCC model transformations, which can make MMCC performance-sensitive. It is intended for MMCC performance never become a bottleneck in your game. Large MMCC models containing maps of child models can cause the MMCC diff'ing and propagation processes to become performance-sensitive. However, if you feel it is appropriate to go this route anyways, instead of handling individual physics events and therefore causing lots of large individual model transformations per frame, you can handle all the frame's physics messages via the monolithic Game.IntegrationEvent instead. Still, the code will be a bit more complicated (EDIT: and as of this writing, I'm not sure if this will include the implicit separation events you'll need anyways).
+
+None of these issues should literally stop you from making Pure MMCC work for even a physics-driven action game, but taken together, we don't feel that they provide the best affordances for developing these types of games, and so recommend the approach used in BlazeVector and TerraFirma
