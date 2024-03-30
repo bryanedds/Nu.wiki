@@ -26,6 +26,8 @@ The following material will help you get started making games with Nu -
 
 [Entity Structure Propagation (Prefab‐Like Behavior)](https://github.com/bryanedds/Nu/wiki/Entity-Structure-Propagation-(Prefab%E2%80%90Like-Behavior))
 
+[Pure MMCC vs. Split MMCC](https://github.com/bryanedds/Nu/wiki/Pure-MMCC-vs.-Split-MMCC)
+
 # Detailed Material
 
 [Creating a new EntityDispatcher](https://github.com/bryanedds/Nu/wiki/Creating-a-new-EntityDispatcher-for-your-game)
@@ -39,5 +41,3 @@ The following material will help you get started making games with Nu -
 [Updating User‐Created Project Assets on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Project-Assets-on-Engine-Updates)
 
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
-
-[Pure MMCC vs. Split MMCC](https://github.com/bryanedds/Nu/wiki/Pure-MMCC-vs.-Split-MMCC)
