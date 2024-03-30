@@ -18,21 +18,21 @@ https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Pr
 
 Where individual interactive entities like tiles, props, characters have their lifetimes and transforms dictated completely by MMCC model data, this is what we term Pure MMCC. The exception would include static elements like Gui groups or Scene groups that have basically nothing but static entities. A pure MMCC game can and should still utilize these types of elements since they are easier to click together in the editor.
 
-Pure MMCC is really great for non-action games like puzzle games, strategy RPGs, shmups, fighting games, point-and-click adventure game, interactive novels, UI-driven RPGs like OmniBlade, and generally any game without a ton of complex physics-driven action. In fact, you can use Pure MMCC with physics-based game, so long as the physics are completely implemented in the MMCC model. But it's not the best not for every game.
+Pure MMCC is really great for non-action games like puzzle games, strategy RPGs, shmups, fighting games, point-and-click adventure game, interactive novels, UI-driven RPGs like OmniBlade, and generally any game without a ton of complex physics-driven action. In fact, you can use Pure MMCC with physics-based game, so long as the physics are completely implemented in the MMCC model. It's particularly good for games whose content is also procedurally-generated. But it's not the best not for every game.
 
 # Split MMCC
 
 For games with heavily physics-driven gameplay that need to use the integrated physics behavior provided by Aether Physics or Bullet Physics, such as action adventure games, first-person shooters, 3D racing game, VR games (tho Nu itself doesn't support VR yet), you will want to utilize a different usage pattern. This pattern pushes much of the MMCC usage down into individual entities and then relying on those entities producing events for consumption by the controller screen simulant to coordinate gameplay behavior.
 
-Examples include the EnemyDispatcher and PlayerDispatcher in Blaze Vector -
+Examples include the EnemyDispatcher in Blaze Vector -
 
 https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Projects/BlazeVector/Enemy.fs
-
-https://github.com/bryanedds/Nu/blob/master/Projects/BlazeVector/Player.fs
 
 The events these MMCC dispatcher produce are handled by the gameplay screen to update its MMCC model here -
 
 https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/BlazeVector/Gameplay.fs#L45-L50
+
+What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene group (Scene.nugroup) file via the editor. The ability to create and place your game's interactive entities with the editor is one of the reasons you might want to use the Split MMCC pattern instead. To achieve this in Pure MMCC, you have to instead put in entity place holders in the .nugroup (or another file format), then upon entering the scene in game, transform the model so it contains the data items corresponding to those manually loaded from said file format (this is how Props are inserted in OmniBlade from Tiled tile map objects). But this isn't the biggest determining factor on which approach to use since you have decent options either way. The real reason to opt out of Pure MMCC is for gameplay entities that need to utilize the integrated physics systems. While it is possible to configure entities with PhysicsMotion.ManualMotion and update your model based on physics events, it's not a great approach for action games for a couple of reasons -
 
 
 
