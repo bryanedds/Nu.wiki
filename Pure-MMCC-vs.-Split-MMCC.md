@@ -36,7 +36,7 @@ What you'll notice about BlazeVector is that the interactive enemy entities are 
 
 To achieve this in Pure MMCC, you have to instead put in entity place holders in the .nugroup (or another file format), then upon entering the scene in-game, transform the model so it contains the data items corresponding to those manually loaded from said file format (this is how Props are inserted in OmniBlade from Tiled tile map objects).
 
-Another example is from TerraFirma and its MMCC CharacterDispatcher -
+Another example is from TerraFirma and its MMCC Character / CharacterDispatcher -
 
 https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/TerraFirma/Character.fs#L34-L47
 
