@@ -12,7 +12,7 @@ Notice how the board and all of its tiles have their existence and positioning d
 
 https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Projects/OmniBlade/Field/FieldDispatcher.fs#L617-L620
 
-- and its battles characters and their UI -
+...and its battles characters and their UI -
 
 https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Projects/OmniBlade/Battle/BattleDispatcher.fs#L389-L440
 
