@@ -8,7 +8,7 @@ An example of this style is the tiles in the Twenty48 project -
 
 https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Projects/Twenty48/GameplayDispatcher.fs#L112-L130
 
-Notice how the board and all of its tiles have their existence and positioning dictated via MMCC model data. The tiles do not come from a scene authored in Gaia - they're just placed there by the virtue of the Gameplay model's data and algorithms. Another example is OmniBlade's props -
+Notice how the board and all of its tiles have their existence and positioning dictated via MMCC model data. The tiles do not come from a scene authored in the editor - they're just placed there by the virtue of the Gameplay model's data and algorithms. Another example is OmniBlade's props -
 
 https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Projects/OmniBlade/Field/FieldDispatcher.fs#L617-L620
 
@@ -32,7 +32,7 @@ The events these MMCC dispatcher produce are handled by the gameplay screen to u
 
 https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/BlazeVector/Gameplay.fs#L45-L50
 
-What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene group (Scene.nugroup) file via the editor. The ability to easily create and place your game's interactive entities with the editor is one of the reasons you might want to use the Split MMCC pattern instead.
+What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene's section group files (Section0.nugroup, Section1.nugroup, etc.) via the editor. The ability to easily create and place your game's interactive entities with the editor is one of the reasons you might want to use the Split MMCC pattern instead.
 
 To achieve this in Pure MMCC, you have to instead put in entity place holders in the .nugroup (or another file format), then upon entering the scene in game, transform the model so it contains the data items corresponding to those manually loaded from said file format (this is how Props are inserted in OmniBlade from Tiled tile map objects like so -
 
