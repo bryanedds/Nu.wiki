@@ -18,7 +18,7 @@ https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Pr
 
 Where individual interactive entities like tiles, props, characters have their lifetimes and transforms dictated completely by MMCC model data, this is what we term Pure MMCC. The exception would include static elements like Gui groups or Scene groups that have basically nothing but static entities. A pure MMCC game can and should still utilize these types of elements since they are easier to click together in the editor.
 
-Pure MMCC is really great for non-action games like puzzle games, strategy RPGs, shmups, fighting games, point-and-click adventure game, interactive novels, UI-driven RPGs like OmniBlade, and generally any game without a ton of complex physics-driven action. In fact, you can use Pure MMCC with physics-based game, so long as the physics are completely implemented in the MMCC model. It's particularly good for games whose content is also procedurally-generated. But it's not the best not for every game.
+Pure MMCC is really great for games like puzzle games, strategy RPGs, shmups, fighting games, point-and-click adventure game, interactive novels, UI-driven RPGs like OmniBlade, and generally any game without a ton of complex physics-driven action. In fact, you can use Pure MMCC with heavily physics-based games so long as the physics are completely implemented in the MMCC model. Pure MMCC is particularly good for games whose content is also procedurally-generated since that lends toward direct representation in an MMCC model. However, Pure MMCC is not the best approach for every game.
 
 # Split MMCC
 
