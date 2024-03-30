@@ -22,4 +22,19 @@ Pure MMCC is really great for non-action games like puzzle games, strategy RPGs,
 
 # Split MMCC
 
-For games with heavily physics-driven gameplay like action adventure games, first-person shooters, 
+For games with heavily physics-driven gameplay that need to use the integrated physics behavior provided by Aether Physics or Bullet Physics, such as action adventure games, first-person shooters, 3D racing game, VR games (tho Nu itself doesn't support VR yet), you will want to utilize a different usage pattern. This pattern pushes much of the MMCC usage down into individual entities and then relying on those entities producing events for consumption by the controller screen simulant to coordinate gameplay behavior.
+
+Examples include the EnemyDispatcher and PlayerDispatcher in Blaze Vector -
+
+https://github.com/bryanedds/Nu/blob/b63eda89903da8aed7b1d321a957af0a0a7feffc/Projects/BlazeVector/Enemy.fs
+
+https://github.com/bryanedds/Nu/blob/master/Projects/BlazeVector/Player.fs
+
+The events these MMCC dispatcher produce are handled by the gameplay screen to update its MMCC model here -
+
+https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/BlazeVector/Gameplay.fs#L45-L50
+
+
+
+
+
