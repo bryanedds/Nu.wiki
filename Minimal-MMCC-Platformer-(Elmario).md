@@ -11,7 +11,6 @@ open Nu
 // the code base.
 [<RequireQualifiedAccess>]
 module Simulants =
-
     let Screen = Game / "Screen"
     let Group = Screen / "Group"
     let Elmario = Group / "Elmario"
@@ -31,33 +30,33 @@ type ElmarioDispatcher () =
     override this.Initialize (_, _) =
         [Game.UpdateEvent => Update
          Game.KeyboardKeyDownEvent =|> fun evt ->
-             if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
-             then Jump
-             else Nop]
+            if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
+            then Jump
+            else Nop]
 
     // here we handle the MMCC commands
     override this.Command (_, command, _, world) =
         match command with
         | Update ->
-            let physicsId = Simulants.Elmario.GetPhysicsId world
+            let bodyId = Simulants.Elmario.GetBodyId world
             if World.isKeyboardKeyDown KeyboardKey.Left world then
                 let world =
-                    if World.isBodyOnGround physicsId world
-                    then World.applyBodyForce (v3 -2500.0f 0.0f 0.0f) physicsId world
-                    else World.applyBodyForce (v3 -750.0f 0.0f 0.0f) physicsId world
+                    if World.getBodyGrounded bodyId world
+                    then World.applyBodyForce (v3 -800.0f 0.0f 0.0f) v3Zero bodyId world
+                    else World.applyBodyForce (v3 -200.0f 0.0f 0.0f) v3Zero bodyId world
                 just world
             elif World.isKeyboardKeyDown KeyboardKey.Right world then
                 let world =
-                    if World.isBodyOnGround physicsId world
-                    then World.applyBodyForce (v3 2500.0f 0.0f 0.0f) physicsId world
-                    else World.applyBodyForce (v3 750.0f 0.0f 0.0f) physicsId world
+                    if World.getBodyGrounded bodyId world
+                    then World.applyBodyForce (v3 800.0f 0.0f 0.0f) v3Zero bodyId world
+                    else World.applyBodyForce (v3 200.0f 0.0f 0.0f) v3Zero bodyId world
                 just world
             else just world
         | Jump ->
-            let physicsId = Simulants.Elmario.GetPhysicsId world
-            if World.getAdvancing world && World.isBodyOnGround physicsId world then
+            let bodyId = Simulants.Elmario.GetBodyId world
+            if world.Advancing && World.getBodyGrounded bodyId world then
                 let world = World.playSound Constants.Audio.SoundVolumeDefault (asset "Gameplay" "Jump") world
-                let world = World.applyBodyForce (v3 0.0f 140000.0f 0.0f) physicsId world
+                let world = World.applyBodyLinearImpulse (v3 0.0f 800.0f 0.0f) v3Zero bodyId world
                 just world
             else just world
         | Nop -> just world
@@ -66,16 +65,16 @@ type ElmarioDispatcher () =
     override this.Content (_, _) =
         [Content.screen Simulants.Screen.Name Vanilla []
             [Content.group Simulants.Group.Name []
-                [Content.sideViewCharacter Simulants.Elmario.Name
-                    [Entity.Position == v3 0.0f 54.0f 0.0f
-                     Entity.Size == v3 108.0f 108.0f 0.0f]
+                [Content.character2d Simulants.Elmario.Name
+                    [Entity.Position == v3 0.0f 32.0f 0.0f
+                     Entity.Size == v3 56.0f 56.0f 0.0f]
                  Content.block2d "Ground"
-                    [Entity.Position == v3 0.0f -224.0f 0.0f
-                     Entity.Size == v3 768.0f 64.0f 0.0f
+                    [Entity.Position == v3 0.0f -128.0f 0.0f
+                     Entity.Size == v3 384.0f 32.0f 0.0f
                      Entity.StaticImage == asset "Gameplay" "TreeTop"]
                  Content.block2d "Rock"
-                    [Entity.Position == v3 352.0f -160.0f 0.0f
-                     Entity.Size == v3 64.0f 64.0f 0.0f
+                    [Entity.Position == v3 176.0f -96.0f 0.0f
+                     Entity.Size == v3 32.0f 32.0f 0.0f
                      Entity.StaticImage == asset "Gameplay" "Rock"]]]]
 ```
 
@@ -161,21 +160,21 @@ override this.Command (_, command, _, world) =
 Anyways, let's look in detail at the `Update` case -
 
 ```F#
-    | Update ->
-        let physicsId = Simulants.Elmario.GetPhysicsId world
-        if World.isKeyboardKeyDown KeyboardKey.Left world then
-            let world =
-                if World.isBodyOnGround physicsId world
-                then World.applyBodyForce (v3 -2500.0f 0.0f 0.0f) physicsId world
-                else World.applyBodyForce (v3 -750.0f 0.0f 0.0f) physicsId world
-            just world
-        elif World.isKeyboardKeyDown KeyboardKey.Right world then
-            let world =
-                if World.isBodyOnGround physicsId world
-                then World.applyBodyForce (v3 2500.0f 0.0f 0.0f) physicsId world
-                else World.applyBodyForce (v3 750.0f 0.0f 0.0f) physicsId world
-            just world
-        else just world
+        | Update ->
+            let bodyId = Simulants.Elmario.GetBodyId world
+            if World.isKeyboardKeyDown KeyboardKey.Left world then
+                let world =
+                    if World.getBodyGrounded bodyId world
+                    then World.applyBodyForce (v3 -800.0f 0.0f 0.0f) v3Zero bodyId world
+                    else World.applyBodyForce (v3 -200.0f 0.0f 0.0f) v3Zero bodyId world
+                just world
+            elif World.isKeyboardKeyDown KeyboardKey.Right world then
+                let world =
+                    if World.getBodyGrounded bodyId world
+                    then World.applyBodyForce (v3 800.0f 0.0f 0.0f) v3Zero bodyId world
+                    else World.applyBodyForce (v3 200.0f 0.0f 0.0f) v3Zero bodyId world
+                just world
+            else just world
 ```
 
 All this code does is look at the state of the keyboard and determine whether or not to apply a linear force to the physics body correlated with the entity from which the `PhysicsId` is found, as well as how much force depending on whether the physics body is on the ground or in the air. It is necessary to put this type of code inside of `Command` because the application of physical force is a 'side-effect' on the World.
@@ -184,10 +183,10 @@ Additionally, note that when dealing with physics-driven entities, we usually pr
 
 ```F#
         | Jump ->
-            let physicsId = Simulants.Elmario.GetPhysicsId world
-            if World.getAdvancing world && World.getBodyGrounded physicsId world then
+            let bodyId = Simulants.Elmario.GetBodyId world
+            if world.Advancing && World.getBodyGrounded bodyId world then
                 let world = World.playSound Constants.Audio.SoundVolumeDefault (asset "Gameplay" "Jump") world
-                let world = World.applyBodyForce (v3 0.0f 140000.0f 0.0f) physicsId world
+                let world = World.applyBodyLinearImpulse (v3 0.0f 800.0f 0.0f) v3Zero bodyId world
                 just world
             else just world
 ```
