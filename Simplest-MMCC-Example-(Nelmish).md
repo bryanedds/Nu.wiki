@@ -46,11 +46,11 @@ type NelmishDispatcher () =
         [Content.screen "Screen" Vanilla []
             [Content.group "Group" []
                 [Content.button "Decrement"
-                    [Entity.Position == v3 -128.0f 96.0f 0.0f
+                    [Entity.Position == v3 -88.0f 64.0f 0.0f
                      Entity.Text == "-"
                      Entity.ClickEvent => Decrement]
                  Content.button "Increment"
-                    [Entity.Position == v3 128.0f 96.0f 0.0f
+                    [Entity.Position == v3 88.0f 64.0f 0.0f
                      Entity.Text == "+"
                      Entity.ClickEvent => Increment]
                  Content.text "Counter"
@@ -59,7 +59,7 @@ type NelmishDispatcher () =
                      Entity.Justification == Justified (JustifyCenter, JustifyMiddle)]
                  if model <> 0 then
                     Content.button "Reset"
-                       [Entity.Position == v3 0.0f -96.0f 0.0f
+                       [Entity.Position == v3 0.0f -64.0f 0.0f
                         Entity.Text == "Reset"
                         Entity.ClickEvent => Reset]]]]
 ```
@@ -123,11 +123,11 @@ Good question! Strictly speaking, the Message functions return both a new `Model
         [Content.screen "Screen" Vanilla []
             [Content.group "Group" []
                 [Content.button "Decrement"
-                    [Entity.Position == v3 -128.0f 96.0f 0.0f
+                    [Entity.Position == v3 -88.0f 64.0f 0.0f
                      Entity.Text == "-"
                      Entity.ClickEvent => Decrement]
                  Content.button "Increment"
-                    [Entity.Position == v3 128.0f 96.0f 0.0f
+                    [Entity.Position == v3 88.0f 64.0f 0.0f
                      Entity.Text == "+"
                      Entity.ClickEvent => Increment]
                  Content.text "Counter"
@@ -136,7 +136,7 @@ Good question! Strictly speaking, the Message functions return both a new `Model
                      Entity.Justification == Justified (JustifyCenter, JustifyMiddle)]
                  if model <> 0 then
                     Content.button "Reset"
-                       [Entity.Position == v3 0.0f -96.0f 0.0f
+                       [Entity.Position == v3 0.0f -64.0f 0.0f
                         Entity.Text == "Reset"
                         Entity.ClickEvent => Reset]]]]
 ```
@@ -156,7 +156,7 @@ The `Content` function declares that the above hierarchy is instantiated at run-
 
 ```
                 [Content.button "Decrement"
-                    [Entity.Position == v3 -128.0f 96.0f 0.0f
+                    [Entity.Position == v3 -88.0f 64.0f 0.0f
                      Entity.Text == "-"
                      Entity.ClickEvent ==> Decrement]
 ```
@@ -165,7 +165,7 @@ Here we have the `Decrement` button’s `Text` property defined as “-”, its 
 
 ```
                  Content.button "Increment"
-                    [Entity.Position == v3 128.0f 96.0f 0.0f
+                    [Entity.Position == v3 88.0f 64.0f 0.0f
                      Entity.Text == "+"
                      Entity.ClickEvent ==> Increment]
 ```
@@ -184,7 +184,7 @@ Here we see first use of the `:=` operator. This tells the Text property to sets
 ```
                  if model <> 0 then
                     Content.button "Reset"
-                       [Entity.Position == v3 0.0f -96.0f 0.0f
+                       [Entity.Position == v3 0.0f -64.0f 0.0f
                         Entity.Text == "Reset"
                         Entity.ClickEvent => Reset]]]]
 ```
