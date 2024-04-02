@@ -26,8 +26,8 @@ type Command =
 type ElmarioDispatcher () =
     inherit GameDispatcher<unit, Message, Command> (())
 
-    // here we define the game's properties and event handling
-    override this.Initialize (_, _) =
+    // here we define the game's property values and event handling
+    override this.Definitions (_, _) =
         [Game.UpdateEvent => Update
          Game.KeyboardKeyDownEvent =|> fun evt ->
             if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
@@ -118,8 +118,8 @@ Since we don’t need a model this time, we simply pass unit for the first type 
 Next up, we will use Nu's ability to define properties explicitly instead of from simulant property lists -
 
 ```F#
-    // here we define the game's properties and event handling
-    override this.Initialize (_, _) =
+    // here we define the game's property value and event handling
+    override this.Definitions (_, _) =
         [Game.UpdateEvent => Update
          Game.KeyboardKeyDownEvent =|> fun evt ->
              if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
@@ -133,7 +133,7 @@ Let's break each part down -
         [Game.UpdateEvent => Update
 ```
 
-The first initializer creates an `Update` command every frame (when the Game simulant itself is updated).
+The first definition creates an `Update` command every frame (when the Game simulant itself is updated).
 
 ```F#
          Game.KeyboardKeyDownEvent =|> fun evt ->
@@ -142,7 +142,7 @@ The first initializer creates an `Update` command every frame (when the Game sim
              else Nop
 ```
 
-The second initializer creates either a `Jump` or `Nop` command depending on the state of the keyboard keys as described by its lambda expression.
+The second definition creates either a `Jump` or `Nop` command depending on the state of the keyboard keys as described by its lambda expression.
 
 Let's take an overview of the `this.Command` function that handles these commands (with some code snipped for brevity) -
 
