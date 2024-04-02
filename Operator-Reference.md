@@ -3,24 +3,24 @@ Sometimes people find custom operators to be a stumbling block when using new F#
 ### Operators for MMCC
 
 ```
-    /// Define a property initializer.
-    let (==) (lens : Lens<'a, 's>) (value : 'a) : InitializerContent =
+    /// Define a static property equality.
+    let (==) (lens : Lens<'a, 's>) (value : 'a) : DefinitionContent =
         PropertyContent (PropertyContent.make true lens value)
 ```
 
-The `==` operator will initialize the property of a simulant with some unchanging value in an MMCC context.
+The `==` operator will define the property of a simulant as some unchanging value in an MMCC context.
 
 ```
-    /// Define a property synchronizer.
-    let (:=) (lens : Lens<'a, 's>) (value : 'a) : InitializerContent =
+    /// Define a synchronized property equalit.
+    let (:=) (lens : Lens<'a, 's>) (value : 'a) : DefinitionContent =
         PropertyContent (PropertyContent.make false lens value)
 ```
 
-The `:=` operator will keep the property of a simulant synchronized with a changing value in an MMCC context. You might think of it like a data binding if you're familiar with MVC terminology.
+The `:=` operator will keep the property of a simulant synchronized with a changing value in an MMCC context. You might think of it like a data binding if you're familiar with MVC or MVVM terminology.
 
 ```
     /// Define an event signal.
-    let (=>) (eventAddress : 'a Address) (signal : Signal) : InitializerContent =
+    let (=>) (eventAddress : 'a Address) (signal : Signal) : DefinitionContent =
         EventSignalContent (Address.generalize eventAddress, signal)
 ```
 
@@ -28,7 +28,7 @@ The `=>` operator will cause an event to produce a signal (either a Message or a
 
 ```
     /// Define an event handler.
-    let (=|>) (eventAddress : 'a Address) (callback : Event<'a, 's> -> Signal) : InitializerContent =
+    let (=|>) (eventAddress : 'a Address) (callback : Event<'a, 's> -> Signal) : DefinitionContent =
         EventHandlerContent (PartialEquatable.make (Address.generalize eventAddress) (fun (evt : Event) -> callback (Event.specialize evt) :> obj))
 ```
 
