@@ -4,7 +4,7 @@ Vulkan rendering incorporates four foundational components, here tentatively tit
 
 ## Memory Management
 
-Memory management should be relatively simple because little, if any, dynamic allocation is required. Vulkan encourages allocating device memory (VRAM) in bulk, with a limit of at least 4096 allocations available (Sellers, p. 76). Because Nu loads assets on demand in discreet packages, these are the logical units of division. When loading a package, we can determine the total size requirement, allocate a single memory pool, and populate it with the assets as buffers and images. An important consequence of this allocation scheme is that it places a (generous) limit on the number of packages that can be loaded.
+Vulkan provides access to device memory via allocation objects, with an upper limit of at least 4096 such objects (Sellers, p. 76). The number of allocations in use has performance consequences (Sellers, p. 19), so they should be kept as low as reasonably possible. Therefore, it is not appropriate to couple allocation objects with the arbitrary number of packages in which Nu loads assets on demand. They should be stored in, and hence coupled with, the renderer objects, alongside the buffers and images that are bound to them. In theory, the optimal allocation strategy differs between a game in isolation, in which the total number of assets is fixed, and Gaia, in which it can change arbitrarily.
 
 ## Command System
 
