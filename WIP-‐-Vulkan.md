@@ -28,6 +28,8 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
 * Variables specified in uniform buffers must adhere to memory alignment requirements, see https://vulkan-tutorial.com/Uniform_buffers/Descriptor_pool_and_sets#page_Alignment-requirements.
 
+* "The specification document still recommends that you enable validation layers at device level as well for compatibility, which is required by some implementations." (https://vulkan-tutorial.com/Drawing_a_triangle/Setup/Validation_layers#page_What-are-validation-layers) Also, be sure to review this chapter, especially https://vulkan-tutorial.com/Drawing_a_triangle/Setup/Validation_layers#page_Message-callback.
+
 * Some commentary about validation layers (including a blind spot) at https://vulkan-tutorial.com/Texture_mapping/Combined_image_sampler#page_Updating-the-descriptors.
 
 # References
