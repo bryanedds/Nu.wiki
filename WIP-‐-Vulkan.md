@@ -39,3 +39,7 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 * Sellers, Graham, *Vulkan Programming Guide: The Official Guide to Learning Vulkan*, Addison-Wesley, 2017.
 
 * https://vulkan-tutorial.com/.
+
+* https://docs.vulkan.org/guide/latest/index.html. An official source of general info about Vulkan.
+
+* https://vulkan.lunarg.com/doc/sdk/1.3.280.0/windows/getting_started.html. Official documentation on Vulkan SDK; includes an explanation of its versioning.
