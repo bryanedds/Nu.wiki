@@ -47,3 +47,9 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 * https://registry.khronos.org/vulkan/specs/1.3-extensions/html/chap46.html. Contains specification on versioning and compatibility.
 
 * https://vulkan.lunarg.com/doc/sdk/1.3.280.0/windows/getting_started.html. Official documentation on Vulkan SDK; includes an explanation of its versioning.
+
+* https://source.android.com/docs/core/graphics/implement-vulkan#versions. Official source on Android Vulkan support.
+
+* https://vulkan.gpuinfo.org/displaydevicelimit.php?platform=android&name=maxPerStageDescriptorSampledImages. Data on device texture limits.
+
+* https://community.khronos.org/t/bindless-textures/103941. Useful discussion about how the concept of 'bindless textures' applies to Vulkan.
