@@ -24,7 +24,7 @@ We know what F# is, so why use it? First, because of its cross-platform nature. 
 
 I have said many times that Model-View-Update (or `MVU`) is the 'killer app' of functional programming. Until MVU came along, most arguments about the benefits of functional programming resided primarily in the space of the theoretical. But when Elm introduced the world to MVU with its incredibly clean authoring form factor, the space of discussion changed forever.
 
-With Nu's generalization of `MVU` via `MMCC` (Model-Message-Command-Content), it is the first and still only practical game engine positioned to bring the killer benefits of this incredible declarative development form factor to game developers.
+With Nu's generalization of `MVU` via `MMCC` (Model-Message-Command-Content), it is the first and still only practical game engine positioned to bring the killer benefits of this declarative development form factor to game developers.
 
 ### Nu's Value Systems
 
