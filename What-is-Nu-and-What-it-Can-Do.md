@@ -26,12 +26,6 @@ I have said many times that Model-View-Update (or `MVU`) is the 'killer app' of 
 
 With Nu's generalization of `MVU` via `MMCC` (Model-Message-Command-Content), it is the first and still only practical game engine positioned to bring the killer benefits of this incredible declarative development form factor to game developers.
 
-### Visual Composition vs. Algorithmic Composition
-
-Nu's generalization of `MVU` via `MMCC` does have some trade-offs in terms of the authoring style it advantages. Whereas in an engine like Godot where visual scene composition is the primary mode of game authoring, Nu's use of `MMCC` biases development in it toward algorithmic composition. Instead of visually building up node graphs like Godot, `MMCC` allows for declarative form of algorithmic simulant composition. While you might create a scene in Godot that contains some hand-configured nodes that can be reused recursively, you would instead write a declarative entity dispatcher built out of child entities and facets as needed. For many classes of games, such as RPGs, puzzle games, sports games, strategy / simulation games, visual novels, and shmups, Nu's algorithmic approach to game composition aims to make your life far easier than any other general purpose game engine. For other classes of games such as first-person shooters, action games, adventure games, cinematic games, and the like, Nu should still make your life easier in the long run, but it will take some more effort up front such as using Nu's language-oriented facilities for building your own higher-level, genre-specific authoring tooling as needed.
-
-Still, Nu ideally would give roughly equal support to each authoring approach so it can strive to be best in class in all cases, so there is a road-map to seeing how well we can support visual composition with the Overlay system here - https://github.com/bryanedds/Nu/issues/574
-
 ### Nu's Value Systems
 
 In this talk [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
