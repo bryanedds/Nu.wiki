@@ -40,7 +40,6 @@ The following material will help you get started making games with Nu -
 
 [Suggested MMCC Naming Conventions](https://github.com/bryanedds/Nu/wiki/Suggested-MMCC-Naming-Conventions)
 
-
 [Updating User‐Created Project Assets on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Project-Assets-on-Engine-Updates)
 
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
