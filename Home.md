@@ -38,6 +38,8 @@ The following material will help you get started making games with Nu -
 
 [Pure MMCC vs. Split MMCC](https://github.com/bryanedds/Nu/wiki/Pure-MMCC-vs.-Split-MMCC)
 
+[Defining MMCC Model Types Effectively](https://github.com/bryanedds/Nu/wiki/Defining-MMCC-Model-Types-Effectively)
+
 [Suggested MMCC Naming Conventions](https://github.com/bryanedds/Nu/wiki/Suggested-MMCC-Naming-Conventions)
 
 [Updating User‐Created Project Assets on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Project-Assets-on-Engine-Updates)
