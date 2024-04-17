@@ -1,6 +1,6 @@
 # Efficient MMCC Model Equality Checks
 
-Because model values often require frequent equality checks in an MMCC system (to determine whether the Content function needs to be run), you will want to make sure that they are fast enough for your use case. If your model type is relatively small and only contains small collections, you can disregard any of this advice. But when they grow to many fields or larger collections, you may want to make sure your model type's equality checks are as cheap as possible, particularly when small or no changes happen.
+Because model values often require frequent equality checks in an MMCC system (to determine whether the Content function needs to be run), you will want to make sure that they are fast enough for your use case. If your model type is relatively small and only contains small collections, you can disregard any of this advice because it's simply not going to matter. But when they grow to many fields or larger collections, you may want to make sure your model type's equality checks are as cheap as possible, particularly when small or no changes happen.
 
 The first approach you can take is to just define your model's equality type as `reference equality`. You can do this by decorating your model's type definition with the [<ReferenceEquality>] attribute like so -
 
