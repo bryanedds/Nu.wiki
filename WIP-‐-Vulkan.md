@@ -50,6 +50,8 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
 * https://vulkan.lunarg.com/doc/sdk/1.3.280.0/windows/getting_started.html. Official documentation on Vulkan SDK; includes an explanation of its versioning.
 
+* https://wiki.libsdl.org/SDL2/SDL_Vulkan_LoadLibrary. Documentation on loading Vulkan from SDL.
+
 * https://source.android.com/docs/core/graphics/implement-vulkan#versions. Official source on Android Vulkan support.
 
 * https://vulkan.gpuinfo.org/displaydevicelimit.php?platform=android&name=maxPerStageDescriptorSampledImages. Data on device texture limits.
