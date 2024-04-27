@@ -4,7 +4,7 @@ Let's expand on each of those terms –
 
 `Mature`
 
-Nu is mature and exposes multiple levels of programmability depending on your performance needs. For high-level programming, there’s the MVU-like MMCC programming API. At the lower level, there's the classic Nu API where everything down to the finest-grained draw calls are available to the user.
+Nu is mature and exposes multiple levels of programmability depending on your performance needs. For high-level programming, there’s the MVU-like MMCC programming API. At the lower level, there's the classic Nu API where everything down manual world and entity transformation and fine-grained draw calls are available directly.
 
 There is a 2D tile map system that utilizes `Tiled#`, 2D physics via `Aether Physics`, and 3D physics via `Bullet` (and `BulletSharpPInvoke`). Both 2D and Physically-Based 3D rendering are done with cross-platform `OpenGL 4.1`. Audio and other IO systems are handled in a cross-platform way with `SDL2` / `SDL2#`. There is also an asset management system via `AssetGraph` to make sure your game can run on memory-constrained devices such as mobile. There is a declarative special effects system called, appropriately enough, `EffectSystem`, as well as an efficient `ParticleSystem`. On top of all that, there is a built-in WYSIWYG editor called Gaia.
 
