@@ -80,4 +80,4 @@ Each type of simulant (`Game`, `Screen`, `Group`, `Entity`) has its own super-ty
 
 Additionally, there are other dispatcher overloads available from the non-generic, non-MMCC `GameDispatcher` type. But to get started with MMCC in Nu, these are the ones you'll need to be aware of.
 
-TODO: give an explanation of the difference between Message and Command methods in terms of their types and what they can transform (either the model or the world).
+So what is the difference between a Message and a Command? A Message is a subtype of Signal that can result in a transformed Model. It allows users to sepcify functions that take a Model value and produce a different Model value. A Command is another subtype of Signal but rather than resulting in a transform Model value, it allows a transformation of the entire World value. For the most part, most of your Signals will be Messages since they only result in Model changes. But when you need to do something more effectful - such as play a sound, start a song, or have a transformative effect on the world value, you'll issue a Command instead.
