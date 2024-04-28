@@ -57,3 +57,5 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 * https://vulkan.gpuinfo.org/displaydevicelimit.php?platform=android&name=maxPerStageDescriptorSampledImages. Data on device texture limits.
 
 * https://community.khronos.org/t/bindless-textures/103941. Useful discussion about how the concept of 'bindless textures' applies to Vulkan.
+
+* https://www.reddit.com/r/vulkan/comments/d4jbss/vulkan_and_c_where_is_it/. Somewhat obnoxious discussion of .Net Vulkan bindings.
