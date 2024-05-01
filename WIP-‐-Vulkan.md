@@ -42,6 +42,8 @@ TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
 * https://vulkan-tutorial.com/.
 
+* https://zeux.io/2020/02/27/writing-an-efficient-vulkan-renderer/. Must read article on efficient Vulkan programming.
+
 * https://docs.vulkan.org/guide/latest/index.html. An official source of general info (logistics) about Vulkan.
 
 * https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderInterfaceArchitecture.md. Key source on the Vulkan Loader; also good source on the Vulkan environment generally. This sort of useful discussion extends into https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderApplicationInterface.md.
