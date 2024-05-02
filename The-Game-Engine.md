@@ -30,10 +30,7 @@ The Game is a one-of-a-kind simulant that is used to describe how your game's va
                 | Splash -> Desire Simulants.Splash
                 | Title -> Desire Simulants.Title
                 | Credits -> Desire Simulants.Credits
-                | Gameplay gameplay ->
-                    match gameplay with
-                    | Playing -> Desire Simulants.Gameplay
-                    | Quitting | Quit -> Desire Simulants.Title
+                | Gameplay -> Desire Simulants.Gameplay
              ...]
 ```
 
