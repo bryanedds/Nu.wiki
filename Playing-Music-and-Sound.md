@@ -38,9 +38,7 @@ Nu exposes a very simple audio API via the `World` module -
         static member stopSong world = ...
 ```
 
-Since these functions are all side-effecting on the world, you will typically call them from your dispatcher's `Command` override.
-
-However, you don't have to call the song playing functions manually if each screen has its own associated song (here, Assets.Gameplay.DeadBlazeSong) like BlazeVector does -
+You don't have to call the song playing functions manually if each screen has its own associated song (here, Assets.Gameplay.DeadBlazeSong) like BlazeVector does -
 
 ```F#
         override this.Content (_, _) =
@@ -56,5 +54,3 @@ When you wish to control the music on a particular screen yourself, you can simp
 Additionally, you can control the master volume via Nu's editor, Gaia, via the Audio Player tab like so -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/60b03a26-237e-44c0-8539-9ced91eb573b)
-
-Note that song volume is set to 0.0f in Gaia at start-up (to save developer sanity over a long project), so if you expect to hear your game's music in the editor but are not, check there first.
