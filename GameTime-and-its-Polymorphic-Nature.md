@@ -1,6 +1,6 @@
 ### Polymorphic GameTime
 
-Out of the box, Nu is intended to run at 60 frames per second. While this has been the gold standard for games for a long time, newer games are taking advantages of higher refresh rates and even variable refresh rates on modern display devices. This is exactly why the `GameTime` type in Nu has a polymorphic definition -
+Out of the box, Nu is intended to run at 60 frames per second. While this has been the gold standard for games for a long time, newer games are taking advantage of higher refresh rates and even variable refresh rates on modern display devices. This is exactly why the `GameTime` type in Nu has a polymorphic definition -
 
 ```F#
 /// Provide a variable representation of time based on whether the engine is configured to use a static or a dynamic
