@@ -1,4 +1,4 @@
-You're going to end up with a lot of model functions, so you're going to need some conventions on how to name them if you want to stay out of the weeds. This is the nomenclature that Nu developers are discussing as our recommendations -
+You're going to end up with a lot of model functions, so you're going to need some conventions on how to name them if you want to stay out of the weeds. This is the nomenclature that Nu developers recommendation to users -
 
 * `eval_` - computes output from a model based on some parameters, often w/ in-depth calculations, EG, `evalAttack`.
 * `apply_` - takes a set of parameters and a model and produces a transformed model, EG, `applyDamage`.
