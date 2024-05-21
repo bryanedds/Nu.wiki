@@ -2,7 +2,7 @@ You're going to end up with a lot of model functions, so you're going to need so
 
 * `eval_` - computes output from a model based on some parameters, often w/ in-depth calculations, EG, `evalAttack`.
 * `apply_` - takes a set of parameters and a model and produces a transformed model, EG, `applyDamage`.
-* `set_` - transforms a specific portion of the model in a functional way, EG, `setHitPoints` or `withHitPoints`.
+* `set_` - transforms a specific portion of the model in a functional way, EG, `setHitPoints`.
 * `map_` - like `set_` but a higher order function with a `mapper` parameter, EG, `mapAnimationState`.
 * `update_` - transforms model through time, EG, `updateAnimation`
 
