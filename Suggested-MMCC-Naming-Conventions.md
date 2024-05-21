@@ -6,4 +6,6 @@ You're going to end up with a lot of model functions, so you're going to need so
 * `map_` - like `set_` but a higher order function with a `mapper` parameter, EG, `mapAnimationState`.
 * `update_` - transforms model through time, EG, `updateAnimation`
 
+Instead of using the `set_` nomenclature, you might instead use `with_`. This may depend on taste. Some think the use of set_ looks too much like it indicates mutation, while other's feel it's more natural once one gets into a pervasively functional mindset. Whichever you choose, do be consistent.
+
 Beyond this, we strongly suggest using the programming patterns found in the example Nu projects.
