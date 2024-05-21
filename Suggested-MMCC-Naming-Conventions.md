@@ -2,10 +2,8 @@ You're going to end up with a lot of model functions, so you're going to need so
 
 * `eval_` - computes output from a model based on some parameters, often w/ in-depth calculations, EG, `evalAttack`.
 * `apply_` - takes a set of parameters and a model and produces a transformed model, EG, `applyDamage`.
-* `set_` / `with_` - transforms a specific portion of the model in a functional way, EG, `setHitPoints` or `withHitPoints`.
-* `map_` - like `with_` but a higher order function with a `mapper` parameter, EG, `mapAnimationState`.
+* `set_` - transforms a specific portion of the model in a functional way, EG, `setHitPoints` or `withHitPoints`.
+* `map_` - like `set_` but a higher order function with a `mapper` parameter, EG, `mapAnimationState`.
 * `update_` - transforms model through time, EG, `updateAnimation`
-
-Whether you use the `set_` or `with_` nomenclature may depend on taste. Some think the use of `set_` looks too much like it indicates mutation, while other's feel it's more natural once one gets into a functional mindset.
 
 Beyond this, we strongly suggest using the programming patterns found in the example Nu projects.
