@@ -38,7 +38,7 @@ https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Pr
 
 https://github.com/bryanedds/Nu/blob/f2d46d91c7ca9067a3363dc3897e7b296d6b8dfd/Projects/TerraFirma/CharacterDispatcher.fs
 
-What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene's section group files (`Section0.nugroup`, `Section1.nugroup`, etc.) via the editor. To achieve this in Pure MMCC, you either have to instead put in entity place holders in the .nugroup (or another file format) or implement a custom model editor by override the ScreenDispatcher.Edit method. In OmniBlade, for example, Props are read from the .tmx file format and inserted into the Field model at run-time.
+What you'll notice about BlazeVector is that the interactive enemy entities are placed in the scene's section group files (`Section0.nugroup`, `Section1.nugroup`, etc.) via the editor. To achieve this in Pure MMCC, you either have to instead put in entity place holders in the .nugroup (or another file format) or implement a custom model editor by override the `ScreenDispatcher.Edit` method. In OmniBlade, for example, Props are read from the .tmx file format and inserted into the Field model at run-time.
 
 Instead of having a monolithic MMCC model for the screen dispatcher to drive the life times and transforms of dynamic entities, we push down most of the MMCC implementation into individual MMCC entity dispatchers. Then emergent game behavior can be driven via events sent by these entities send and to which the screen dispatcher responds.
 
