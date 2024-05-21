@@ -1,4 +1,4 @@
-You're going to end up with a lot of model functions, so you're going to need some conventions on how to name them if you want to stay out of the weeds. This is the nomenclature that Nu developers recommendation to users -
+You're going to end up with a lot of model functions, so you're going to need some conventions on how to name them if you want to stay consistent. This is the nomenclature that Nu developers recommendation to users -
 
 * `set_` - transforms a specific portion of the model in a functional way, EG, `setHitPoints`.
 * `map_` - like `set_` but a higher order function with a `mapper` parameter, EG, `mapAnimationState`.
