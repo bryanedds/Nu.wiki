@@ -1,4 +1,4 @@
-### Follow these steps to create your own Nu project from the empty project template -
+### Follow these steps to create your own Nu project from the Game project template -
 
 1. Install Git - [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
