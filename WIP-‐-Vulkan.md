@@ -56,7 +56,9 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * All arrays and strings must be pinned in memory before unmanaged pointers to them are passed to Vulkan structs or functions.
 
-* Abstractions like VkString must always be used wherever possible for passing unmanaged pointers to strings and arrays.
+* Abstractions like VkString must always be used wherever possible for handling unmanaged pointers to strings and arrays.
+
+* Abstractions for handling unmanaged pointers must be assigned with the "use" keyword and named with a standard suffix like "-Wrap".
 
 # General Notes
 
