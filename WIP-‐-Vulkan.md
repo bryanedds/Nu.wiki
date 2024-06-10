@@ -22,6 +22,12 @@ Once the pipelines' output is merged into the final image, presentation is the p
 
 TODO: Learn as we go on this, but let's see what we might be able to anticipate.
 
+# .Net Binding
+
+Nu's interface to Vulkan is the [Vortice.Vulkan](https://github.com/amerkoleci/Vortice.Vulkan) binding. It is adequately low-level while providing appropriate and very helpful optional abstractions, including selective Vulkan function overloads and most importantly string handling. It also provides invisible cross-platform loading. It is of minimal size and complexity and therefore hackable.
+
+Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is no longer actively maintained. There is also another, more direct, descendent of vk currently under maintenance: [Vulkan.Net](https://github.com/EvergineTeam/Vulkan.NET). It is a beautiful wrapper, but lacks the helpful abstractions.
+
 # General Notes
 
 * For buffers, and presumably for images, the sharingMode should, for performance reasons, default to VK_SHARING_MODE_EXCLUSIVE (Sellers, p. 44).
