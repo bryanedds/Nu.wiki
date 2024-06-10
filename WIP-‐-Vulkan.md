@@ -28,6 +28,10 @@ Nu's interface to Vulkan is the [Vortice.Vulkan](https://github.com/amerkoleci/V
 
 Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is no longer actively maintained. There is also another, more direct, descendent of vk currently under maintenance: [Vulkan.Net](https://github.com/EvergineTeam/Vulkan.NET). It is a beautiful wrapper, but lacks the helpful abstractions.
 
+# Standard
+
+* Vortice.Vulkan's one shortcoming is that it inappropriately uses the Vulkan prefix "vk/Vk" in non-Vulkan functions and types. For clarity, these should be marked "// not Vulkan function" (or equivalent). The regular use types VkString and VkStringArray are excepted.
+
 # General Notes
 
 * For buffers, and presumably for images, the sharingMode should, for performance reasons, default to VK_SHARING_MODE_EXCLUSIVE (Sellers, p. 44).
