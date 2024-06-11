@@ -52,7 +52,9 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * When constructing informational Vulkan structs, only the bare minimal necessary and compulsory members (according *only* to the spec) should be filled out.
 
-## Unmanaged Pointers
+## Pointers
+
+* Pointer handling helpers from Vortice.Vulkan's Interop should be utilized rather than avoided where applicable.
 
 * All arrays and strings must be pinned in memory before unmanaged pointers to them are passed to Vulkan structs or functions.
 
