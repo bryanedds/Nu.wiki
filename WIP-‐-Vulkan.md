@@ -56,6 +56,10 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * When constructing informational Vulkan structs, only the bare minimal necessary and compulsory members (according *only* to the spec) should be filled out.
 
+## Vulkan Boolean
+
+* Vortice.Vulkan does not enable spec compliant boolean usage. Normal boolean values should be used to provide required type via implicit conversion.
+
 ## Pointers
 
 * Pointer handling helpers from Vortice.Vulkan's Interop should be utilized rather than avoided where applicable.
