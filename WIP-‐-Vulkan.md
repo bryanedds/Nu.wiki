@@ -30,6 +30,10 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 # Standard
 
+* Common practice and convention for interacting with Vulkan must be adhered to as much as possible. Any deviation may lead to unpredictable results due to inadequate implementation by vendors, aka AMD.
+
+* The claims of validation error messages about user code should be taken seriously and literally. They are very good at revealing deceptive false premises.
+
 * For compatibility, Vulkan code must conform to the latest 1.0.x spec unless and until a required feature forces conformance with a later minor version of Vulkan.
 
 * Vortice.Vulkan's one shortcoming is that it inappropriately uses the Vulkan prefix "vk/Vk" in non-Vulkan functions and types, which is misleading. For clarity, these must be marked "// not Vulkan function" (or equivalent). The regular use types VkString and VkStringArray are excepted.
