@@ -4,7 +4,7 @@ Vulkan rendering incorporates four foundational components, here tentatively tit
 
 ## Memory Management
 
-Vulkan provides access to device memory via allocation objects, with an upper limit of at least 4096 such objects (Sellers, p. 76). The number of allocations in use has performance consequences (Sellers, p. 19), so they should be kept as low as reasonably possible. Therefore, it is not appropriate to couple allocation objects with the arbitrary number of packages in which Nu loads assets on demand. They should be stored in, and hence coupled with, the renderer objects, alongside the buffers and images that are bound to them. In theory, the optimal allocation strategy differs between a game in isolation, in which the total number of assets is fixed, and Gaia, in which it can change arbitrarily.
+This horseman has been subdued by the Vulkan Memory Alligator. Device memory allocation can be completely automated and consequently ignored during the initial pass. For the optimization phase, VMA enables controlled device memory management via custom memory pools, so that Nu's VRAM can be cut at its joints.
 
 ## Command System
 
