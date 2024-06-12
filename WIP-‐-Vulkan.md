@@ -8,7 +8,7 @@ This horseman has been subdued by the Vulkan Memory Alligator. Device memory all
 
 ## Command System
 
-All of the actual live rendering work is controlled by commands. The infrastructure for processing these commands is the one formidably complex and delicate *system* that must be developed. It is responsible for all of the synchronization, which presents both the major danger of (platform specific) error and the major challenge of optimization. Possible strategies for mitigating or even eliminating synchronization error while facilitating parallel processing should be carefully considered. There is great potential for non-trivial abstraction to this end. We should at least strive toward a layer that completely hides synchronization from drawing instructions, like OpenGL.
+All of the actual live rendering work is controlled by commands. The infrastructure for processing these commands is responsible for all of the synchronization, which presents both the major danger of (platform specific) error and the major challenge of optimization. During the initial pass, the commands will presumably execute serially, resulting in negligible complexity. During the optimization phase, they will be parallelized, which may or may not produce enough complexity to warrant abstraction.
 
 ## Graphics Pipelines
 
