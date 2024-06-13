@@ -30,7 +30,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 # Standard
 
-* Common practice and convention for interacting with Vulkan must be adhered to as much as possible. Any deviation may lead to unpredictable results due to inadequate implementation by vendors, aka AMD.
+* Common practice and convention for interacting with Vulkan must be adhered to as much as possible. Any deviation may lead to unpredictable results due to inadequate implementation by vendors.
 
 * The claims of validation error messages about user code should be taken seriously and literally. They are very good at revealing deceptive false premises.
 
