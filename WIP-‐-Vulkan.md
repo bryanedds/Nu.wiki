@@ -36,7 +36,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * For compatibility, Vulkan code must conform to the latest 1.0.x spec unless and until a required feature forces conformance with a later minor version of Vulkan.
 
-* Vortice.Vulkan's one shortcoming is that it inappropriately uses the Vulkan prefix "vk/Vk" in non-Vulkan functions and types, which is misleading. For clarity, these must be marked "// not vulkan function" (or equivalent). The regular use types VkString and VkStringArray are excepted.
+* Vortice.Vulkan's one shortcoming is that it inappropriately uses the Vulkan prefix "vk/Vk" in non-Vulkan functions and types, which is misleading. For clarity, these must be marked "// not vulkan function" (or equivalent). Regular use types like VkUtf8String are excepted.
 
 * If Vortice.Vulkan fails to allow any particular compliance with the spec, this must be noted in a comment. The exception to this is Vortice.Vulkan's internalization of the sType struct member.
 
@@ -44,7 +44,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * All Vulkan functions must be looked up in the spec upon first use.
 
-* Vortice.Vulkan generally provides two overloads for functions like vkCreateInstance: one accepts a managed pointer (byref) for the handle output and the other requires an unmanaged pointer. For the sake of simplicity, the former should be preferred. No comment required.
+* Vortice.Vulkan often provides a choice between managed pointers (byref) and unmanaged pointers. For the sake of simplicity, the former should be preferred. No comment required.
 
 * Otherwise, the most conservative overload of Vulkan functions should be the default. i.e. the arguments should normally match the spec.
 
@@ -62,11 +62,11 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 ## Pointers
 
-* Pointer handling helpers from Vortice.Vulkan's Interop should be utilized rather than avoided where applicable.
+* Use of pointer handling helpers from Vortice.Vulkan should be hidden in local helpers rather than used directly.
 
 * All arrays and strings must be pinned in memory before unmanaged pointers to them are passed to Vulkan structs or functions.
 
-* Abstractions like VkString must always be used wherever possible for handling unmanaged pointers to strings and arrays.
+* Abstractions must always be used wherever possible for handling unmanaged pointers to strings and arrays.
 
 * Abstractions for handling unmanaged pointers must be assigned with the "use" keyword and named with a standard suffix like "-Wrap".
 
