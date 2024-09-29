@@ -1,4 +1,4 @@
-For this example, we'll intersperse our explanation directly in the code -
+For this example, we'll intersperse our explanation directly in the code. The code is taken from the ImNui tutorial project here - https://github.com/bryanedds/Nu/tree/master/Projects/Jump%20Box
 
 ```F#
 namespace MyGame
@@ -95,7 +95,7 @@ Within the same group, we then declare a little user interface inside of a panel
 Now it's time to close the group and screen scope using their respective `end` functions.
 
 ```F#
-        // handle Alt+F4
+        // handle Alt+F4 while unaccompanied
         let world =
             if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world && world.Unaccompanied
             then World.exit world
