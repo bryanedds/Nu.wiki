@@ -38,6 +38,8 @@ Nu exposes a very simple audio API via the `World` module -
         static member stopSong world = ...
 ```
 
+### Declarative Song Playback in MMCC
+
 You don't have to call the song playing functions manually if each screen has its own associated song (here, Assets.Gameplay.DeadBlazeSong) like BlazeVector does -
 
 ```F#
