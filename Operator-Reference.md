@@ -46,7 +46,7 @@ The `=|>` operator will cause an event to produce a signal (either a Message or 
         { ArgStatic = false; ArgLens = lens; ArgValue = value } : 's ArgImNui
 ```
 
-These operators are the ImNui equivalent to the MMCC equality operators.
+These `.=` and `@=` operators are the ImNui equivalent to the MMCC equality operators.
 
 ### Operators for Composing Addresses
 
