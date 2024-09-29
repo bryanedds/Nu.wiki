@@ -2,7 +2,7 @@ For this example, we'll intersperse our explanation directly in the code. The co
 
 Quick screenshot of said tutorial project here -
 
-![image](https://github.com/user-attachments/assets/5f32596a-caac-4a70-9a01-61f9f5509231)
+![image](https://github.com/user-attachments/assets/6dbdaba0-69d1-4fe0-be55-713a4c11163b)
 
 ```F#
 namespace MyGame
@@ -52,10 +52,10 @@ If you're familiar with ImGui, you'll recognize the begin and end function pairs
 
 ```F#
         // declare a block
-        let (_, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 0.0f -64.0f 0.0f] world
+        let (_, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 128.0f -64.0f 0.0f] world
 ```
 
-Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 0.0f, Y = -64.0f, and Z = -0.0f. The `.=` operator is used to specify a static equality; that is, an initial value for a property.
+Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 128, Y = -64, and Z = 0. The `.=` operator is used to specify a static equality; that is, an initial value for a property.
 
 ```F#
         // declare a box, store its handle and body id for reference, then handle its body interactions
