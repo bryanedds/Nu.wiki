@@ -51,14 +51,11 @@ Instead of overriding the Message or Command methods to define our game behavior
 If you're familiar with ImGui, you'll recognize the begin and end function pairs where the begin functions bring you into a new identity scope. Here we declare the opening of a screen's scope and inside of it, we declare the opening of a group's scope. You have to be in a group scope before you can declare entities like so -
 
 ```F#
-        // declare a sky box
-        let world = World.doSkyBox "SkyBox" [] world
-
         // declare a block
         let (_, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 0.0f -64.0f 0.0f] world
 ```
 
-Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 0.0f, Y = -64.0f, and Z = -0.0f.
+Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 0.0f, Y = -64.0f, and Z = -0.0f. The `.=` operator is used to specify a static equality; that is, an initial value for a property.
 
 ```F#
         // declare a box, store its handle and body id for reference, then handle its body interactions
@@ -88,7 +85,7 @@ Here we declare a box that can be propelled off of the block. A box is a dynamic
         let world = World.endPanel world
 ```
 
-Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked (in the `(true, world)` case) applies a linear velocity to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full.
+Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked (in the `(true, world)` case) applies a linear velocity to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full. Here we see the use of the other ImNui dynamic equality operator, `@=`. I call it the plug operator because it plugs the value into the given property for the lifetime of the simulant rather than just when initializing like the `.=` operator.
 
 ```F#
         // finish declaring group and screen
