@@ -11,7 +11,6 @@ open Nu
 // https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui
 type MyGame =
     { Collisions : int }
-    static member initial = { Collisions = 0 }
 
 // this extends the Game API to expose the above ImNui model as a property.
 [<AutoOpen>]
@@ -27,7 +26,7 @@ Just like the Model definition you learned about in the Nelmish demo, ImNui also
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
 type MyGameDispatcher () =
-    inherit GameDispatcher<MyGame> (MyGame.initial)
+    inherit GameDispatcher<MyGame> ({ Collisions = 0 })
 ```
 
 The ImNui-based dispatchers use a single type parameter instead of the three used by MMCC. Since we don't need signals like messages or commands for ImNui, we need only specify the model here.
