@@ -10,7 +10,7 @@ The following material will help you get started making games with Nu -
 
 [Simplest MMCC Example (Nelmish)](https://github.com/bryanedds/Nu/wiki/Simplest-MMCC-Example-(Nelmish))
 
-[Minimal MMCC Platformer (Elmario)](https://github.com/bryanedds/Nu/wiki/Minimal-MMCC-Platformer-(Elmario))
+[Simplest ImNui Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImNui-Example-(Jump-Box))
 
 [Operator Reference](https://github.com/bryanedds/Nu/wiki/Operator-Reference)
 
