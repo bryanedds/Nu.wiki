@@ -37,22 +37,3 @@ Nu exposes a very simple audio API via the `World` module -
         /// Send a message to the audio system to stop a song.
         static member stopSong world = ...
 ```
-
-### Declarative Song Playback in MMCC
-
-You don't have to call the song playing functions manually if each screen has its own associated song (here, Assets.Gameplay.DeadBlazeSong) like BlazeVector does -
-
-```F#
-        override this.Content (_, _) =
-            [...
-             Content.screen<GameplayDispatcher> Simulants.Gameplay.Name (Dissolve (Constants.Dissolve.Default, Some Assets.Gameplay.DeadBlazeSong)) [] []
-             ...]
-```
-
-The `Content.screen` function allows you to associate a particular song asset with the given screen such that it plays when that screen becomes actively, managing cross-fading and cross-screen song persistence for you.
-
-When you wish to control the music on a particular screen yourself, you can simply pass `None`, then in a command hooked to the screen's `Screen.IncomingStartEvent` event, call `World.playSong` yourself.
-
-Additionally, you can control the master volume via Nu's editor, Gaia, via the Audio Player tab like so -
-
-![image](https://github.com/bryanedds/Nu/assets/1625560/60b03a26-237e-44c0-8539-9ced91eb573b)
