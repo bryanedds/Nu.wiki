@@ -1,204 +1,109 @@
-Now let’s look at a more sophisticated MMCC example patterned after the other popular canonical Elm example, Elmario (see the full code here - [https://github.com/bryanedds/Nu/blob/master/Projects/Elmario/Elmario.fs](https://github.com/bryanedds/Nu/blob/master/Projects/Elmario/Elmario.fs)) 
-
-The code here is a bit more involved. It demonstrates how Nu’s uses its scalable built-in physics engine by applying forces rather than using ad-hoc physics computations. Because force application is effectful, we use the Command part of MMCC to drive the physics portion of the program.
+For this example, we'll make our comments directly inline -
 
 ```F#
-namespace Elmario
+namespace MyGame
+open System
+open System.Numerics
+open Prime
 open Nu
 
-// this module provides global handles to the game's key simulants.
-// having a Simulants module for your game is optional, but can be nice to avoid duplicating string literals across
-// the code base.
-[<RequireQualifiedAccess>]
-module Simulants =
-    let Screen = Game / "Screen"
-    let Group = Screen / "Group"
-    let Elmario = Group / "Elmario"
+// this is our top-level ImNui model type. It determines what state the game is in. To learn about ImNui in Nu, see -
+// https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui
+type MyGame =
+    { Collisions : int }
+    static member initial = { Collisions = 0 }
 
-// this is our MMCC command type
-type Command =
-    | Update
-    | Jump
-    | Nop
-    interface Nu.Command
-
-// this is our MMCC game dispatcher
-type ElmarioDispatcher () =
-    inherit GameDispatcher<unit, Message, Command> (())
-
-    // here we define the game's property values and event handling
-    override this.Definitions (_, _) =
-        [Game.UpdateEvent => Update
-         Game.KeyboardKeyDownEvent =|> fun evt ->
-            if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
-            then Jump
-            else Nop]
-
-    // here we handle the MMCC commands
-    override this.Command (_, command, _, world) =
-        match command with
-        | Update ->
-            let bodyId = Simulants.Elmario.GetBodyId world
-            if World.isKeyboardKeyDown KeyboardKey.Left world then
-                let world =
-                    if World.getBodyGrounded bodyId world
-                    then World.applyBodyForce (v3 -800.0f 0.0f 0.0f) v3Zero bodyId world
-                    else World.applyBodyForce (v3 -200.0f 0.0f 0.0f) v3Zero bodyId world
-                just world
-            elif World.isKeyboardKeyDown KeyboardKey.Right world then
-                let world =
-                    if World.getBodyGrounded bodyId world
-                    then World.applyBodyForce (v3 800.0f 0.0f 0.0f) v3Zero bodyId world
-                    else World.applyBodyForce (v3 200.0f 0.0f 0.0f) v3Zero bodyId world
-                just world
-            else just world
-        | Jump ->
-            let bodyId = Simulants.Elmario.GetBodyId world
-            if world.Advancing && World.getBodyGrounded bodyId world then
-                let world = World.playSound Constants.Audio.SoundVolumeDefault (asset "Gameplay" "Jump") world
-                let world = World.applyBodyLinearImpulse (v3 0.0f 800.0f 0.0f) v3Zero bodyId world
-                just world
-            else just world
-        | Nop -> just world
-
-    // here we describe the content of the game including elmario, the ground he walks on, and a rock.
-    override this.Content (_, _) =
-        [Content.screen Simulants.Screen.Name Vanilla []
-            [Content.group Simulants.Group.Name []
-                [Content.character2d Simulants.Elmario.Name
-                    [Entity.Position == v3 0.0f 32.0f 0.0f
-                     Entity.Size == v3 56.0f 56.0f 0.0f]
-                 Content.block2d "Ground"
-                    [Entity.Position == v3 0.0f -128.0f 0.0f
-                     Entity.Size == v3 384.0f 32.0f 0.0f
-                     Entity.StaticImage == asset "Gameplay" "TreeTop"]
-                 Content.block2d "Rock"
-                    [Entity.Position == v3 176.0f -96.0f 0.0f
-                     Entity.Size == v3 32.0f 32.0f 0.0f
-                     Entity.StaticImage == asset "Gameplay" "Rock"]]]]
+// this extends the Game API to expose the above ImNui model as a property.
+[<AutoOpen>]
+module MyGameExtensions =
+    type Game with
+        member this.GetMyGame world = this.GetModelGeneric<MyGame> world
+        member this.SetMyGame value world = this.SetModelGeneric<MyGame> value world
+        member this.MyGame = this.ModelGeneric<MyGame> ()
 ```
 
-First we see something new - an explicit simulant reference for our main entity, Elmario -
+Just like the Model definition you learned about in the Nelmish demo, ImNui also utilizes one as shown above.
 
 ```F#
-// this module provides global handles to the game's key simulants.
-// having a Simulants module for your game is optional, but can be nice to avoid duplicating string literals across
-// the code base.
-[<RequireQualifiedAccess>]
-module Simulants =
-
-    let Screen = Game / "Screen"
-    let Group = Screen / "Group"
-    let Elmario = Group / "Elmario"
+// this is the dispatcher that customizes the top-level behavior of our game.
+type MyGameDispatcher () =
+    inherit GameDispatcher<MyGame> (MyGame.initial)
 ```
 
-This simply allows us to refer to our simulants from multiple places in the code without duplicating their address names.
+The ImNui-based dispatchers use a single type parameter instead of the three used by MMCC. Since we don't need signals like messages or commands for ImNui, we need only specify the model here.
 
-Also new here is the use of our game physics system. Because the physics here update the engine state (yet still in a purely functional manner), MMCC commands are used rather than messages.
+```
+    // here we handle running the game
+    override this.Run (myGame, _, world) =
+```
+
+Instead of overriding the Message or Command methods to define our game behavior, we override a single Run method like so -
 
 ```F#
-// this is our MMCC command type
-type Command =
-    | Update
-    | Jump
-    | Nop
-    inherit Nu.Command
+        // declare screen and group
+        let (_, world) = World.beginScreen "Screen" true Vanilla [] world
+        let world = World.beginGroup "Group" [] world
 ```
 
-Here we have three commands, one to update the character for left and right movement, one to make him jump, and `Nop`, which is a command that doesn’t do any operations but does allow us to make bindings that may or may not result in a command (as we’ll see below).
+If you're familiar with ImGui, you'll recognize the begin and end function pairs where the begin functions bring you into a new identity scope. Here we declare the opening of a screen's scope and inside of it, we declare the opening of a group's scope. You have to be in a group scope before you can declare entities like so -
 
 ```F#
-// this is our MMCC game dispatcher
-type ElmarioDispatcher () =
-    inherit GameDispatcher<unit, Message, Command> (())
+        // declare a sky box
+        let world = World.doSkyBox "SkyBox" [] world
+
+        // declare a block
+        let (_, world) = World.doBlock3d "Block3d" [Entity.Position .= v3 0.0f -4.0f -12.0f] world
 ```
 
-Since we don’t need a model this time, we simply pass unit for the first type parameter. And since we’re using just commands (no messages this time), we pass the empty Message type for the second type parameter and `Command `for the third type parameter.
-
-Next up, we will use Nu's ability to define properties explicitly instead of from simulant property lists -
+Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 0.0f, Y = -4.0f, and Z = -12.0f.
 
 ```F#
-    // here we define the game's property value and event handling
-    override this.Definitions (_, _) =
-        [Game.UpdateEvent => Update
-         Game.KeyboardKeyDownEvent =|> fun evt ->
-             if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
-             then Jump
-             else Nop]
+        // declare a box, store its handle and body id for reference, then handle its body interactions
+        let (results, world) = World.doBox3d "Box3d" [Entity.Position .= v3 0.0f 4.0f -12.0f; Entity.Observable .= true] world
+        let box3d = world.RecentEntity
+        let box3dBodyId = box3d.GetBodyId world
+        let myGame =
+            FQueue.fold (fun myGame result ->
+                match result with
+                | BodyPenetration _ -> { myGame with Collisions = inc myGame.Collisions }
+                | _ -> myGame)
+                myGame results
 ```
 
-Let's break each part down -
+Here we declare a box that can be propelled off of the block. A box is a dynamic rigid body whereas a block is a static rigid body. Additionally, we mark the box as Observable so that it can generate the collision information that we place in the `results` binding. We then do a fold over the `results` to see if its body has penetrated anything since the last frame and if so, increment the `Collisions` count in the model.
 
 ```F#
-        [Game.UpdateEvent => Update
+        // declare a control panel
+        let world = World.beginPanel "Panel" [Entity.Position .= v3 -128.0f 0.0f 0.0f; Entity.Layout .= Flow (FlowDownward, FlowUnlimited)] world
+        let world = World.doText "Collisions" [Entity.Text @= "Collisions: " + string myGame.Collisions] world
+        let world =
+            match World.doButton "Jump!" [Entity.EnabledLocal @= World.getBodyGrounded box3dBodyId world; Entity.Text .= "Jump!"] world with
+            | (true, world) -> World.applyBodyLinearImpulse (v3Up * 12.0f) None box3dBodyId world
+            | (false, world) -> world
+        let world = World.doFillBar "FillBar" [Entity.Fill @= single myGame.Collisions / 10.0f] world
+        let world = if myGame.Collisions >= 10 then World.doText "Full!" [Entity.Text .= "Full!"] world else world
+        let world = World.endPanel world
 ```
 
-The first definition creates an `Update` command every frame (when the Game simulant itself is updated).
+Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked (in the `(true, world)` case) applies a linear velocity to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full.
 
 ```F#
-         Game.KeyboardKeyDownEvent =|> fun evt ->
-             if evt.Data.KeyboardKey = KeyboardKey.Up && not evt.Data.Repeated
-             then Jump
-             else Nop
+        // finish declaring group and screen
+        let world = World.endGroup world
+        let world = World.endScreen world
 ```
 
-The second definition creates either a `Jump` or `Nop` command depending on the state of the keyboard keys as described by its lambda expression.
-
-Let's take an overview of the `this.Command` function that handles these commands (with some code snipped for brevity) -
+Now it's time to close the group and screen scope using their respective `end` functions.
 
 ```F#
-// here we handle the MMCC commands
-override this.Command (_, command, _, world) =
-    match command with
-    | Update -> // snipped here...
-    | Jump -> // snipped here...
-    | Nop -> just world
+        // handle Alt+F4
+        let world =
+            if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world
+            then World.exit world
+            else world
 ```
 
-`Command`s are different from `Message`s in Nu. While `Message`s can transform the simulant's `Model` value, the Command can transform the `World` itself (or just have an IO effect like loading from or writing to disk). Thus, a `Command` can effectively 'side-effect' the world whereas `Message` cannot.
 
-Anyways, let's look in detail at the `Update` case -
-
-```F#
-        | Update ->
-            let bodyId = Simulants.Elmario.GetBodyId world
-            if World.isKeyboardKeyDown KeyboardKey.Left world then
-                let world =
-                    if World.getBodyGrounded bodyId world
-                    then World.applyBodyForce (v3 -800.0f 0.0f 0.0f) v3Zero bodyId world
-                    else World.applyBodyForce (v3 -200.0f 0.0f 0.0f) v3Zero bodyId world
-                just world
-            elif World.isKeyboardKeyDown KeyboardKey.Right world then
-                let world =
-                    if World.getBodyGrounded bodyId world
-                    then World.applyBodyForce (v3 800.0f 0.0f 0.0f) v3Zero bodyId world
-                    else World.applyBodyForce (v3 200.0f 0.0f 0.0f) v3Zero bodyId world
-                just world
-            else just world
+        // fin
+        (myGame, world)
 ```
-
-All this code does is look at the state of the keyboard and determine whether or not to apply a linear force to the physics body correlated with the entity from which the `PhysicsId` is found, as well as how much force depending on whether the physics body is on the ground or in the air. It is necessary to put this type of code inside of `Command` because the application of physical force is a 'side-effect' on the World.
-
-Additionally, note that when dealing with physics-driven entities, we usually prefer to move them by applying forces rather than setting their position directly.
-
-```F#
-        | Jump ->
-            let bodyId = Simulants.Elmario.GetBodyId world
-            if world.Advancing && World.getBodyGrounded bodyId world then
-                let world = World.playSound Constants.Audio.SoundVolumeDefault (asset "Gameplay" "Jump") world
-                let world = World.applyBodyLinearImpulse (v3 0.0f 800.0f 0.0f) v3Zero bodyId world
-                just world
-            else just world
-```
-
-Jumping is done similarly, but we also tell the engine to play a jump sound when the entity performs his acrobatic feat. However, since we don't want the sound effect to play when the game is paused in the editor, we check if the World is advancing before doing so. Additionally, we also check if the body of Elmario is grounded so that he can't just jump while in the air.
-
-Having already studied the code for previous example, Nelmish, the rest of the code for Elmario should be self-explanatory.
-
-### Zooming Out
-
-So that wraps up the introductory explanations, but let’s zoom out to add some interesting conceptual detail. In Nu, unlike Elm, this approach is fractal. Each simulant, be it a `Game`, a `Screen`, a `Group`, or an `Entity`, is its own self-contained MMCC program. In this way, Nu is perhaps more sophisticated than Elm — it’s more like a hierarchy of dynamically-configured Elm programs where each program can be individually loaded by as needed, and interactively constructed by external programs such as Gaia (Nu's the real-time game editor). This gives Nu its additional level of pluggability and dynamism that is required for game development.
-
-As you can see, Nu's MMCC API is a declarative way to build games. However, the API's declarative nature might raise questions about performance. Fortunately, Nu's MMCC implementation is so fast that it really should handle about anything you throw at it. Even bullets in a bullet hell shooter should be workable within the declarative MMCC API. So whatever you write in Nu should be with the MMCC API by default. The exceptions really only includes things that require scalability levels sufficient to require implementing in some sort of data-oriented fashion, such as in Nu's ECS (yes, we have one!) This is great because you get simplicity-by-default while being able to opt-in to additional scalability where you need it. And that’s what functional programming is all about!
-
-Using Nu's MMCC API is a great way to build games. By leveraging this powerful architecture, we turn game development from a spaghetti nightmare into a task that is fun again!
