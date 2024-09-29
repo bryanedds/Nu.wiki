@@ -1,4 +1,4 @@
-For this example, we'll make our comments directly inline -
+For this example, we'll intersperse our explanation directly in the code -
 
 ```F#
 namespace MyGame
@@ -32,7 +32,7 @@ type MyGameDispatcher () =
 
 The ImNui-based dispatchers use a single type parameter instead of the three used by MMCC. Since we don't need signals like messages or commands for ImNui, we need only specify the model here.
 
-```
+```F#
     // here we handle running the game
     override this.Run (myGame, _, world) =
 ```
@@ -103,7 +103,11 @@ Now it's time to close the group and screen scope using their respective `end` f
             else world
 ```
 
+We then handle exiting by detecting Alt+F4 while outside of the editor (world.Unaccompanied).
 
+```F#
         // fin
         (myGame, world)
 ```
+
+Finally, we return the potentially trransformed model and world values.
