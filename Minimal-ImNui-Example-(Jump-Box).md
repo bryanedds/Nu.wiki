@@ -1,5 +1,9 @@
 For this example, we'll intersperse our explanation directly in the code. The code is taken from the ImNui tutorial project here - https://github.com/bryanedds/Nu/tree/master/Projects/Jump%20Box
 
+Quick screenshot of said tutorial project here -
+
+![image](https://github.com/user-attachments/assets/3ed624dc-80a7-4d97-938a-b84435c268eb)
+
 ```F#
 namespace MyGame
 open System
