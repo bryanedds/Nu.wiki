@@ -2,7 +2,7 @@ For this example, we'll intersperse our explanation directly in the code. The co
 
 Quick screenshot of said tutorial project here -
 
-![image](https://github.com/user-attachments/assets/3ed624dc-80a7-4d97-938a-b84435c268eb)
+![image](https://github.com/user-attachments/assets/5f32596a-caac-4a70-9a01-61f9f5509231)
 
 ```F#
 namespace MyGame
