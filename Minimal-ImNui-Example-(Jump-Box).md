@@ -97,7 +97,7 @@ Now it's time to close the group and screen scope using their respective `end` f
 ```F#
         // handle Alt+F4
         let world =
-            if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world
+            if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world && world.Unaccompanied
             then World.exit world
             else world
 ```
@@ -109,4 +109,4 @@ We then handle exiting by detecting Alt+F4 while outside of the editor (world.Un
         (myGame, world)
 ```
 
-Finally, we return the potentially trransformed model and world values.
+Finally, we return the potentially transformed model and world values.
