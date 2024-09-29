@@ -51,16 +51,16 @@ If you're familiar with ImGui, you'll recognize the begin and end function pairs
         let world = World.doSkyBox "SkyBox" [] world
 
         // declare a block
-        let (_, world) = World.doBlock3d "Block3d" [Entity.Position .= v3 0.0f -4.0f -12.0f] world
+        let (_, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 0.0f -64.0f 0.0f] world
 ```
 
-Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 0.0f, Y = -4.0f, and Z = -12.0f.
+Here is a 3D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 3D block has a position where X = 0.0f, Y = -64.0f, and Z = -0.0f.
 
 ```F#
         // declare a box, store its handle and body id for reference, then handle its body interactions
-        let (results, world) = World.doBox3d "Box3d" [Entity.Position .= v3 0.0f 4.0f -12.0f; Entity.Observable .= true] world
-        let box3d = world.RecentEntity
-        let box3dBodyId = box3d.GetBodyId world
+        let (results, world) = World.doBox2d "Box2d" [Entity.Position .= v3 0.0f 64.0f 0.0f; Entity.Observable .= true] world
+        let box = world.RecentEntity
+        let boxBodyId = box.GetBodyId world
         let myGame =
             FQueue.fold (fun myGame result ->
                 match result with
@@ -76,8 +76,8 @@ Here we declare a box that can be propelled off of the block. A box is a dynamic
         let world = World.beginPanel "Panel" [Entity.Position .= v3 -128.0f 0.0f 0.0f; Entity.Layout .= Flow (FlowDownward, FlowUnlimited)] world
         let world = World.doText "Collisions" [Entity.Text @= "Collisions: " + string myGame.Collisions] world
         let world =
-            match World.doButton "Jump!" [Entity.EnabledLocal @= World.getBodyGrounded box3dBodyId world; Entity.Text .= "Jump!"] world with
-            | (true, world) -> World.applyBodyLinearImpulse (v3Up * 12.0f) None box3dBodyId world
+            match World.doButton "Jump!" [Entity.EnabledLocal @= World.getBodyGrounded boxBodyId world; Entity.Text .= "Jump!"] world with
+            | (true, world) -> World.applyBodyLinearImpulse (v3Up * 256.0f) None boxBodyId world
             | (false, world) -> world
         let world = World.doFillBar "FillBar" [Entity.Fill @= single myGame.Collisions / 10.0f] world
         let world = if myGame.Collisions >= 10 then World.doText "Full!" [Entity.Text .= "Full!"] world else world
