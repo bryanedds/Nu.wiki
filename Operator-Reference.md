@@ -11,7 +11,7 @@ Sometimes people find custom operators to be a stumbling block when using new F#
 The `==` operator will define the property of a simulant as some unchanging value in an MMCC context.
 
 ```
-    /// Define a synchronized property equalit.
+    /// Define a dynamic property equality.
     let (:=) (lens : Lens<'a, 's>) (value : 'a) : DefinitionContent =
         PropertyContent (PropertyContent.make false lens value)
 ```
@@ -33,6 +33,20 @@ The `=>` operator will cause an event to produce a signal (either a Message or a
 ```
 
 The `=|>` operator will cause an event to produce a signal (either a Message or a Command) that will be consumed by an MMCC context. Additionally, it allows the `Event<'a, 's>` value or its data to be passed into the constructed signal.
+
+### Operators for ImNui
+
+```
+    /// Specifies a static ImNui argument.
+    let (.=) (lens : Lens<'a, 's>) (value : 'a) =
+        { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImNui
+
+    /// Specifies a dynamic ImNui argument.
+    let (@=) (lens : Lens<'a, 's>) (value : 'a) =
+        { ArgStatic = false; ArgLens = lens; ArgValue = value } : 's ArgImNui
+```
+
+These operators are the ImNui equivalent to the MMCC equality operators.
 
 ### Operators for Composing Addresses
 
