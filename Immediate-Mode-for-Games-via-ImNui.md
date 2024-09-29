@@ -2,4 +2,4 @@ As a perhaps easier alternative to getting started, we provide an alternative AP
 
 Probably the best way to see how to use the declarative ImNui API is to read the following tutorial after having read the previous MMCC tutorials -
 
-https://github.com/bryanedds/Nu/wiki/Minimal-ImNui-Example-(Jump-Box)
+[Minimal ImNui Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImNui-Example-(Jump-Box))
