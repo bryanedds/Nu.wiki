@@ -21,7 +21,7 @@ module MyGameExtensions =
         member this.MyGame = this.ModelGeneric<MyGame> ()
 ```
 
-Just like the Model definition you learned about in the Nelmish demo, ImNui also utilizes one as shown above.
+Just like the Model definition you learned about in the Nelmish demo, ImNui also utilizes a model and a property lens type extension.
 
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
