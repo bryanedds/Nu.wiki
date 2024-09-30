@@ -52,7 +52,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * All Vulkan structs must be looked up in the spec upon first use.
 
-* When constructing informational Vulkan structs, only the bare minimal necessary and compulsory members (according *only* to the spec) should be filled out. For this purpose any members that take arrays or flags or can take NULL are not compulsory.
+* When constructing informational Vulkan structs, only the bare minimal necessary and compulsory members (according *only* to the spec) should be filled out. For this purpose any members that take arrays or flags or can take NULL are not compulsory. Nor are members that only apply depending on other members, like *Enable.
 
 ## Vulkan Boolean
 
@@ -60,13 +60,15 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 ## Pointers
 
-* Use of pointer handling helpers from Vortice.Vulkan should be hidden in local helpers rather than used directly.
+* Use of pointer handling helpers from Vortice.Vulkan should be avoided.
+
+* All pointer handling should be done through Native.fs.
 
 * All arrays and strings must be pinned in memory before unmanaged pointers to them are passed to Vulkan structs or functions.
 
 * Abstractions must always be used wherever possible for handling unmanaged pointers to strings and arrays.
 
-* Abstractions for handling unmanaged pointers must be assigned with the "use" keyword and named with a standard suffix like "-Wrap".
+* Abstractions for handling unmanaged pointers must be assigned with the "use" keyword.
 
 # General Notes
 
