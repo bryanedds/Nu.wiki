@@ -52,7 +52,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * All Vulkan structs must be looked up in the spec upon first use.
 
-* When constructing informational Vulkan structs, only the bare minimal necessary and compulsory members (according *only* to the spec) should be filled out. For this purpose any members that take arrays or flags or can take NULL are not compulsory. Nor are members that only apply depending on other members, like *Enable.
+* When constructing informational Vulkan structs, only the bare minimal necessary and compulsory members (according *only* to the spec) should be filled out. For this purpose any members that take arrays or flags or can take NULL are not compulsory. Nor are members that only apply depending on other members, like *Enable. Enables can also be left out if false.
 
 ## Vulkan Boolean
 
