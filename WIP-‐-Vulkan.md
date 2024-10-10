@@ -30,17 +30,15 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 # Standard
 
-* Common practice and convention for interacting with Vulkan must be adhered to as much as possible. Any deviation may lead to unpredictable results due to inadequate implementation by vendors.
+* Common practice and convention for interacting with Vulkan should be adhered to as much as possible. Any deviation may lead to unpredictable results due to inadequate implementation by vendors. Known example is choosing an unconventional queue family.
 
 * The claims of validation error messages about user code should be taken seriously and literally. They are very good at revealing deceptive false premises.
 
-* Vortice.Vulkan's one shortcoming is that it inappropriately uses the Vulkan prefix "vk/Vk" in non-Vulkan functions and types, which is misleading. For clarity, these must be marked "// not vulkan function" (or equivalent). Regular use types like VkUtf8String are excepted.
+* Vortice.Vulkan's one shortcoming is that it inappropriately uses the Vulkan prefix "vk/Vk" in non-Vulkan functions and types, which is misleading. For clarity, these must be marked "// not vulkan function" (or equivalent).
 
 * If Vortice.Vulkan fails to allow any particular compliance with the spec, this must be noted in a comment. The exception to this is Vortice.Vulkan's internalization of the sType struct member.
 
 ## Vulkan functions
-
-* All Vulkan functions must be looked up in the spec upon first use.
 
 * Vortice.Vulkan often provides a choice between managed pointers (byref) and unmanaged pointers. For the sake of simplicity, the former should be preferred. No comment required.
 
@@ -50,9 +48,9 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 ## Vulkan Structs
 
-* All Vulkan structs must be looked up in the spec upon first use.
-
 * When constructing informational Vulkan structs, only the bare minimal relevant members should be filled out, ordered according to the spec.
+
+* If a struct is only given one argument, it should be supplied in the construction. Otherwise, all fields should be mutated. 
 
 ## Vulkan Boolean
 
@@ -64,11 +62,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * All pointer handling should be done through Native.fs.
 
-* All arrays and strings must be pinned in memory before unmanaged pointers to them are passed to Vulkan structs or functions.
-
-* Abstractions must always be used wherever possible for handling unmanaged pointers to strings and arrays.
-
-* Abstractions for handling unmanaged pointers must be assigned with the "use" keyword.
+* All arrays and strings must be pinned in memory before unmanaged pointers to them are passed to Vulkan structs or functions, using abstractions in Native.fs.
 
 # General Notes
 
