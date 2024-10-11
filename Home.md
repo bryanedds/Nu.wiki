@@ -30,10 +30,6 @@ The following material will help you get started making games with Nu -
 
 # Detailed Material
 
-[Creating a new EntityDispatcher](https://github.com/bryanedds/Nu/wiki/Creating-a-new-EntityDispatcher-for-your-game)
-
-[Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
-
 [Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
 
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
@@ -45,3 +41,5 @@ The following material will help you get started making games with Nu -
 [Updating User‐Created Project Assets on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Project-Assets-on-Engine-Updates)
 
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
+
+[Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
