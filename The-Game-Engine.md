@@ -18,7 +18,7 @@ Let’s break down what each of Nu’s of these types represent in detail.
 
 ### The Game
 
-The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. By defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
+The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. In an MMCC context, by defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
 
 ```F#
         // here we define the game's property values and event handling
@@ -30,6 +30,12 @@ The Game is a one-of-a-kind simulant that is used to describe how your game's va
                 | Credits -> Desire Simulants.Credits
                 | Gameplay -> Desire Simulants.Gameplay
              ...]
+```
+
+In an ImNui context, you set whether the currently defined screen should be selected by passing a boolean to the second argument of the World.beginScreen function like so -
+
+```
+let (results, world) = World.beginScreen<GameplayDispatcher> Simulants.Gameplay.Name (myGame = Gameplay) (Dissolve (Constants.Dissolve.Default, None)) [] world
 ```
 
 ### Screens
