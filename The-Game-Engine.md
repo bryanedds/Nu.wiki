@@ -34,7 +34,7 @@ The Game is a one-of-a-kind simulant that is used to describe how your game's va
 
 In an ImNui context, you set whether the currently defined screen should be selected by passing a boolean to the second argument of the World.beginScreen function like so -
 
-```
+```F#
 let (results, world) = World.beginScreen<GameplayDispatcher> Simulants.Gameplay.Name (myGame = Gameplay) (Dissolve (Constants.Dissolve.Default, None)) [] world
 ```
 
