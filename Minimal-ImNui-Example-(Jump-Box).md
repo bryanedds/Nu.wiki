@@ -11,36 +11,31 @@ open System.Numerics
 open Prime
 open Nu
 
-// this is our top-level ImNui model type. It determines what state the game is in. To learn about ImNui in Nu, see -
-// https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui
-type MyGame =
-    { Collisions : int }
-
-// this extends the Game API to expose the above ImNui model as a property.
+// this extends the Game API to expose user-defined properties.
 [<AutoOpen>]
 module MyGameExtensions =
     type Game with
-        member this.GetMyGame world = this.GetModelGeneric<MyGame> world
-        member this.SetMyGame value world = this.SetModelGeneric<MyGame> value world
-        member this.MyGame = this.ModelGeneric<MyGame> ()
+        member this.GetCollisions world : int = this.Get (nameof Game.Collisions) world
+        member this.SetCollisions (value : int) world = this.Set (nameof Game.Collisions) value world
+        member this.Collisions = lens (nameof Game.Collisions) this this.GetCollisions this.SetCollisions
 ```
 
-Just like you saw in the Nelmish demo, ImNui also uses a model that is exposed with a property lens.
+Here we expose a property lens called `Collisions` which will count the number of rigid body collisions we're interested in. Notice that other than when defining our game behavior, we're just using the Classic Nu API as such.
 
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
 type MyGameDispatcher () =
-    inherit GameDispatcher<MyGame> ({ Collisions = 0 })
+    inherit GameDispatcher ()
 ```
 
-The ImNui-based dispatchers use a single type parameter instead of the three used by MMCC. Since we don't need signals like messages or commands for ImNui, we need only specify the model here.
+Here we use the Classic Nu GameDispatcher you're already familiar with. Unlike MMCC, ImNui use doesn't require using a special set of dispatchers. Nor does ImNui expose a model like the MMCC API. Here's you just use normal property lenses.
 
 ```F#
     // here we handle running the game
-    override this.Run (myGame, _, world) =
+    override this.Run (myGame, world) =
 ```
 
-Instead of overriding the Message or Command methods to define our game behavior, we override a single Run method like so -
+Instead of defining our game behavior by overriding the Update method (or Message and Command methods like in MMCC), we override the Run method like so.
 
 ```F#
         // declare screen and group
@@ -48,26 +43,26 @@ Instead of overriding the Message or Command methods to define our game behavior
         let world = World.beginGroup "Group" [] world
 ```
 
-If you're familiar with ImGui, you'll recognize the begin and end function pairs where the begin functions bring you into a new identity scope. Here we declare the opening of a screen's scope and inside of it, we declare the opening of a group's scope. You have to be in a group scope before you can declare entities like so -
+If you're familiar with ImGui, you'll recognize the begin and end function pairs where the begin functions bring you into a new identity scope. Here we declare the opening of a screen's scope and inside of it, we declare the opening of a group's scope. You have to be inside a group scope before you can declare entities like so -
 
 ```F#
         // declare a block
         let (_, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 128.0f -64.0f 0.0f] world
 ```
 
-Here is a 2D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 2D block has a position where X = 128, Y = -64, and Z = 0. The `.=` operator is used to specify a static equality; that is, an initial value for a property.
+Here is a 2D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 2D block has a position where X = 128, Y = -64, and Z = 0. The `.=` operator is used to specify a static equality; that is, an initial value for a property. Here we fold over the results of the box declaration which represent the events that have transpired with it over the past frame. In this fold, we increment the Collisions count for each BodyPenetration that occurred.
 
 ```F#
         // declare a box, store its handle and body id for reference, then handle its body interactions
-        let (results, world) = World.doBox2d "Box2d" [Entity.Position .= v3 0.0f 64.0f 0.0f; Entity.Observable .= true] world
+        let (results, world) = World.doBox2d "Box" [Entity.Position .= v3 128.0f 64.0f 0.0f; Entity.Observable .= true] world
         let box = world.RecentEntity
         let boxBodyId = box.GetBodyId world
-        let myGame =
-            FQueue.fold (fun myGame result ->
+        let world =
+            FQueue.fold (fun world result ->
                 match result with
-                | BodyPenetration _ -> { myGame with Collisions = inc myGame.Collisions }
-                | _ -> myGame)
-                myGame results
+                | BodyPenetration _ -> myGame.Collisions.Map inc world
+                | _ -> world)
+                world results
 ```
 
 Here we declare a box that can be propelled off of the block. A box is a dynamic rigid body whereas a block is a static rigid body. Additionally, we mark the box as Observable so that it can generate the collision information that we place in the `results` binding. We then do a fold over the `results` to see if its body has penetrated anything since the last frame and if so, increment the `Collisions` count in the model.
@@ -105,7 +100,7 @@ We then handle exiting by detecting Alt+F4 while outside of the editor (world.Un
 
 ```F#
         // fin
-        (myGame, world)
+        world
 ```
 
-Finally, we return the potentially transformed model and world values.
+Finally, we return the world value, and that's it! Couldn't be simpler!
