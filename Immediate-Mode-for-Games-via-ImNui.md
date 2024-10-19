@@ -1,4 +1,4 @@
-As a perhaps easier alternative to getting started, we provide an alternative API to MMCC that is based on the stack-based identity idiom first seen in ImGui. We call this API, `ImNui` as a play on ImGui and Nu. Yes, we went there. It shares most of the underlying concepts with MMCC, particularly all of the non-declarative API that Nu exposes beneath its declarative APIs.
+We provide an alternative API to MMCC that is based on the stack-based identity idiom first seen in ImGui. We call this API, `ImNui` as a play on ImGui and Nu. Like MMCC, it's also a simplifying declarative API for game development. In many ways, it's simpler than MMCC and can be more performant due to its lack of diffing. It's something we've recently come up with, so unlike MMCC, is a bit more experimental.
 
 Probably the best way to see how to use the declarative ImNui API is to read the following tutorial after having read the previous MMCC tutorial pages -
 
