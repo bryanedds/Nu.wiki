@@ -50,7 +50,7 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * When constructing informational Vulkan structs, only the bare minimal relevant members should be filled out, ordered according to the spec.
 
-* If a struct is only given one argument, it should be supplied in the construction. Otherwise, all fields should be mutated.
+* If a struct is only given one argument, it should be supplied in the construction. Otherwise, all fields should be set by mutation.
 
 * Avoid setting sub-struct parameters in place like `info.extent.width <- width`. Instead, populate such structs separately and abstract where practical.
 
