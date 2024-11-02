@@ -31,11 +31,11 @@ type MyGameDispatcher () =
 Here we use the Classic Nu GameDispatcher you're already familiar with. Unlike MMCC, ImNui use doesn't require using a special set of dispatchers. Nor does ImNui expose a model like the MMCC API. Here's you just use normal property lenses.
 
 ```F#
-    // here we handle running the game
-    override this.Run (myGame, world) =
+    // here we define the game's behavior
+    override this.Process (myGame, world) =
 ```
 
-Instead of defining our game behavior by overriding the Update method (or Message and Command methods like in MMCC), we override the Run method like so.
+Instead of defining our game behavior by overriding the Update method (or Message and Command methods like in MMCC), we override the Process method as such.
 
 ```F#
         // declare screen and group
