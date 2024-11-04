@@ -87,8 +87,8 @@ Within the same group, we then declare a little user interface inside of a panel
 Now it's time to close the group and screen scope using their respective `end` functions.
 
 ```F#
-        // handle Alt+F4 while unaccompanied
-        if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world && world.Unaccompanied
+        // handle Alt+F4 when not in editor
+        if world.Unaccompanied && World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world
         then World.exit world
         else world
 ```
