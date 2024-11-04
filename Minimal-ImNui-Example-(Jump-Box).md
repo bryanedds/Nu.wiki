@@ -47,20 +47,18 @@ If you're familiar with ImGui, you'll recognize the begin and end function pairs
 
 ```F#
         // declare a block
-        let (_, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 128.0f -64.0f 0.0f] world
+        let (_, _, world) = World.doBlock2d "Block2d" [Entity.Position .= v3 128.0f -64.0f 0.0f] world
 ```
 
 Here is a 2D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 2D block has a position where X = 128, Y = -64, and Z = 0. The `.=` operator is used to specify a static equality; that is, an initial value for a property. Here we fold over the results of the box declaration which represent the events that have transpired with it over the past frame. In this fold, we increment the Collisions count for each BodyPenetration that occurred.
 
 ```F#
-        // declare a box, store its handle and body id for reference, then handle its body interactions
-        let (results, world) = World.doBox2d "Box" [Entity.Position .= v3 128.0f 64.0f 0.0f; Entity.Observable .= true] world
-        let box = world.RecentEntity
-        let boxBodyId = box.GetBodyId world
+        // declare a box and then handle its body interactions for the frame
+        let (boxBodyId, results, world) = World.doBox2d "Box" [Entity.Position .= v3 128.0f 64.0f 0.0f; Entity.Observable .= true] world
         let world =
             FQueue.fold (fun world result ->
                 match result with
-                | BodyPenetration _ -> myGame.Collisions.Map inc world
+                | BodyPenetration _ -> jumpBox.Collisions.Map inc world
                 | _ -> world)
                 world results
 ```
