@@ -88,17 +88,9 @@ Now it's time to close the group and screen scope using their respective `end` f
 
 ```F#
         // handle Alt+F4 while unaccompanied
-        let world =
-            if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world && world.Unaccompanied
-            then World.exit world
-            else world
+        if World.isKeyboardAltDown world && World.isKeyboardKeyDown KeyboardKey.F4 world && world.Unaccompanied
+        then World.exit world
+        else world
 ```
 
 We then handle exiting by detecting Alt+F4 while outside of the editor (world.Unaccompanied).
-
-```F#
-        // fin
-        world
-```
-
-Finally, we return the world value, and that's it! Couldn't be simpler!
