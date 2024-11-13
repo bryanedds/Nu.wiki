@@ -25,10 +25,10 @@ Here we expose a property lens called `Collisions` which will count the number o
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
 type MyGameDispatcher () =
-    inherit GameDispatcher ()
+    inherit GameDispatcherImNui ()
 ```
 
-Here we use the Classic Nu GameDispatcher you're already familiar with. Unlike MMCC, ImNui use doesn't require using a special set of dispatchers. Nor does ImNui expose a model like the MMCC API. Here's you just use normal property lenses.
+Here we use the ImNui-specific game dispatcher called 'GameDispatcherImNui'. Unlike MMCC, ImNui use doesn't expose a model.
 
 ```F#
     // here we define the game's behavior
