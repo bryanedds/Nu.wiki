@@ -34,7 +34,7 @@
 
 14. Expand the Projects folder and you will see your new project in the IDE -
 
-![image](https://github.com/user-attachments/assets/4892f047-4a85-4e3f-a4e0-1da09fbb1cc4)
+![image](https://github.com/user-attachments/assets/7f1e378f-dfa2-4e08-9229-89c8ec46693a)
 
 15. Build the solution and Run Nu.Gaia again, such as by hitting F5 in Visual Studio. You will see the new game opened for editing in Nu.Gaia -
 
