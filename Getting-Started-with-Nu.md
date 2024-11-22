@@ -24,46 +24,48 @@
 
 ![image](https://github.com/user-attachments/assets/d4bbc202-956f-499c-b77b-902f714fa170)
 
-11. Create a new Nu project that uses the default Nu project template by opening the Project dropdown menu, and then clicking New Project. You will see a project creation dialog like so -
+11. Create a new Nu project that uses the default Nu project template by opening the `Game` dropdown menu, and then clicking New Project. You will see a project creation dialog like so -
 
-![image](https://github.com/user-attachments/assets/da605a80-52ec-473a-bbc5-401da4075786)
+![image](https://github.com/user-attachments/assets/03dadd0a-6c9c-4d48-906a-b717e28534b6)
 
-12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game`. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
+12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game` using the MMCC Game project. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
 13. If using Visual Studio, you will be prompted to reload the solution with the newly-created project. Confirm this request.
 
 14. Expand the Projects folder and you will see your new project in the IDE -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/e2e3b905-b19c-4718-bef1-b18dafb75144)
+![image](https://github.com/user-attachments/assets/4892f047-4a85-4e3f-a4e0-1da09fbb1cc4)
 
 15. Build the solution and Run Nu.Gaia again, such as by hitting F5 in Visual Studio. You will see the new game opened for editing in Nu.Gaia -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/33bdd1b0-023d-45ed-b79b-579132bdf538)
+![image](https://github.com/user-attachments/assets/4ce76859-2843-45d7-80ee-c5ac7e43b695)
 
 16. By clicking the Mode dropdown on the menu, you can select which part of the game to edit -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/270d651e-2bbe-4252-a474-84f032442a71)
+![image](https://github.com/user-attachments/assets/595db3ee-010f-4857-8565-7e9f1b43a71f)
 
 17. Let's click on Gameplay to edit the demo gameplay level. You will see the following -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/3ca8734b-8d1a-449b-8fa6-23ed26f954f5)
+![image](https://github.com/user-attachments/assets/7b820b58-f725-4a7e-86a6-4b176b582ac8)
 
-18. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen, such as this Gameplay screen, is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. You can use Groups to organize the entities in your screen as you see fit. Click the Group selection dropdown like so and you can see the other Group available for editing, Gui. For now, let's keep editing the Scene tho!
+18. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen, such as this Gameplay screen, is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. You can use Groups to organize the entities in your screen as you see fit. Click the Group selection dropdown like so and you can see the other Group available for editing, `Scene`. Select that group now.
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/57db1ce9-8a8f-4435-bfb8-423d8e331ade)
+![image](https://github.com/user-attachments/assets/a2540e91-dbc0-4950-bac3-f982b8a9e541)
 
-19. Here you see a mostly empty 3D scene with a single gui element - a Quit button. Click to select objects and drag them to change their position. You can move the view around as needed with WASD and arrow keys.
+19. Here you see a mostly empty 3D scene with three entities. You can move the view around as needed with WASD and arrow keys. Click to select objects and drag them to change their position.
 
 20. Now hit F5 in the editor to run the game like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/6621c701-d4d2-47fa-83b5-ac206ec87983)
+![image](https://github.com/user-attachments/assets/bc8e0094-cd68-4bf7-9477-437f0db62f39)
 
-21. The only thing you'll see happening is the Gameplay model's timer ticking up. Again, this is mostly an empty project.
+21. The only thing you'll see happening is the StaticModel rotating. Again, this is mostly an empty project.
 
 22. If you edited the Scene in any way, you can save it by hitting Ctrl+S, then navigating to the `Assets` folder, then the `Gameplay` folder, clicking `Scene.nugroup`, then clicking `Save` like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/eb8a351e-5caf-42b2-9087-67e5598ac357)
+![image](https://github.com/user-attachments/assets/06664684-fe0f-4d4f-ad72-85ebf3e8ed09)
 
 When you leave the Gameplay screen (or editor), the entities in that group will be as you left them.
 
-To learn more about how to actually start building a game in Nu, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Elmario`, `Twenty48`, `BlazeVector`, then our real commercial project demo, `OmniBlade`! Tho the latter is a large project, so you should only look at that if you want significant real-world detail!
+To learn more about how to actually start building a game in MMCC, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Breakout MMCC`, then `Terra Firma`. Be sure to read the MMCC tutorial here first, tho - https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC
+
+To learn more about building a game in ImNui, check out `Jump Box` then `Breakout ImNui`. Read the ImNui tutorial here - https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui
