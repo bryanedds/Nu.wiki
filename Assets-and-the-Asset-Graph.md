@@ -8,31 +8,30 @@ The first thing you might notice about assets in Nu is that they are not built l
 
 Nu.Pipe constructs an AssetGraph object from the project's AssetGraph.nuag file, then uses its API to copy all asset files the nuag file directs it to discover to the project's output directory (depending on the build mode). Note that for speed, Nu.Pipe copies only missing or recently altered assets.
 
-Let’s study the structure of the data found inside the new project’s AssetGraph.nuag file that defines a template game’s Asset Graph –
+Let’s study the structure of the data found inside a new game project’s AssetGraph.nuag file –
 
 ```
 [[Default
-  [[Asset Font "Assets/Default/FreeMonoBold.024.ttf" [Render2d] []]
-   [Assets Assets/Default [psd] [Render2d Render3d] [PsdToPng]]
-   [Assets Assets/Default [bmp png jpg jpeg] [Render2d Render3d] []]
-   [Assets Assets/Default [tga tif tiff cbm fbx obj mtl glsl] [Render3d] []]
-   [Assets Assets/Default [wav ogg] [Audio] []]
-   [Assets Assets/Default [nueffect nuscript csv] [Symbol] []]
-   [Assets Assets/Default [nugroup tsx tmx] [] []]]]
+  [[Assets Assets/Default [bmp png psd ttf] [PsdToPng] [Render2d]]
+   [Assets Assets/Default [jpg jpeg tga tif tiff dds] [ConvertToDds] [Render3d]]
+   [Assets Assets/Default [cbm fbx dae obj mtl glsl raw] [] [Render3d]]
+   [Assets Assets/Default [wav ogg mp3] [] [Audio]]
+   [Assets Assets/Default [nueffect nuscript csv] [] [Symbol]]
+   [Assets Assets/Default [nuentity nugroup tsx tmx] [] []]]]
  [Gui
-  [[Assets Assets/Gui [psd] [Render2d Render3d] [PsdToPng]]
-   [Assets Assets/Gui [bmp png jpg jpeg] [Render2d Render3d] []]
-   [Assets Assets/Gui [tga tif tiff cbm fbx obj mtl glsl] [Render3d] []]
-   [Assets Assets/Gui [wav ogg] [Audio] []]
-   [Assets Assets/Gui [nueffect nuscript csv] [Symbol] []]
-   [Assets Assets/Gui [nugroup tsx tmx] [] []]]]
+  [[Assets Assets/Gui [bmp png psd ttf] [PsdToPng] [Render2d]]
+   [Assets Assets/Gui [jpg jpeg tga tif tiff dds] [ConvertToDds] [Render3d]]
+   [Assets Assets/Gui [cbm fbx dae obj mtl glsl raw] [] [Render3d]]
+   [Assets Assets/Gui [wav ogg mp3] [] [Audio]]
+   [Assets Assets/Gui [nueffect nuscript csv] [] [Symbol]]
+   [Assets Assets/Gui [nuentity nugroup tsx tmx] [] []]]]
  [Gameplay
-  [[Assets Assets/Gameplay [psd] [Render2d Render3d] [PsdToPng]]
-   [Assets Assets/Gameplay [bmp png jpg jpeg] [Render2d Render3d] []]
-   [Assets Assets/Gameplay [tga tif tiff cbm fbx obj mtl glsl] [Render3d] []]
-   [Assets Assets/Gameplay [wav ogg] [Audio] []]
-   [Assets Assets/Gameplay [nueffect nuscript csv] [Symbol] []]
-   [Assets Assets/Gameplay [nugroup tsx tmx] [] []]]]]
+  [[Assets Assets/Gameplay [bmp png psd ttf] [PsdToPng] [Render2d]]
+   [Assets Assets/Gameplay [jpg jpeg tga tif tiff dds] [ConvertToDds] [Render3d]]
+   [Assets Assets/Gameplay [cbm fbx dae obj mtl glsl raw] [] [Render3d]]
+   [Assets Assets/Gameplay [wav ogg mp3] [] [Audio]]
+   [Assets Assets/Gameplay [nueffect nuscript csv] [] [Symbol]]
+   [Assets Assets/Gameplay [nuentity nugroup tsx tmx] [] []]]]]
 ```
 
 This file uses Nu’s s-expression syntax. Why s-expression syntax? Because - https://vsynchronicity.com/2020/03/01/s-expression-the-ultimate-format/
