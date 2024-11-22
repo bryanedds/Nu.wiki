@@ -32,7 +32,7 @@ If you want your game to operate at a variable frame rate, you can instead confi
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <add key="DesiredFrameRate" value="[DynamicFrameRate 300]"/>
+    <add key="DesiredFrameRate" value="[DynamicFrameRate 360]"/>
     <add key="VirtualScalar" value="2" />
   </appSettings>
 </configuration>
