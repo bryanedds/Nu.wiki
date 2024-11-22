@@ -38,7 +38,7 @@ This file uses Nu’s s-expression syntax. Why s-expression syntax? Because - ht
 
 You can edit the file directly, or you can edit it in the `Asset Graph` tab in Nu's editor, Gaia, like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/1d43c8ce-3284-4781-a7f1-2e25d310aa7e)
+![image](https://github.com/user-attachments/assets/ed223e34-8b52-4ee0-8838-2aad872128a3)
 
 ### Packages and Assets
 
@@ -48,7 +48,7 @@ In the above example that comes with the template project, the `Default` package
 
 Further, the use of the Asset Graph enables you to refer to assets by their asset and package name rather than their raw file name. Instead of setting a sprite image property to `Assets/Default/Image.png`, you instead set it to something like `[Default Image]` in the editor or use the Asset Picker or drag and drop from the Asset Viewer tab, like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/c2952f5f-e3d3-4bee-a725-6498ec5cc359)
+![image](https://github.com/user-attachments/assets/6500b11d-8668-4828-821d-e4f075b466d0)
 
 You may notice that there is no need to manually specify which assets will be loaded in the editor or game before using them. This is because when an asset is used by the renderer or audio system, the renderer or audio system will automatically have load the asset's associated package on-demand. This is convenient and works great in Gaia, but this is not always what you want during gameplay. For example, if the use of an asset triggers a package load in the middle of an action sequence, the game could stall until the IO operations complete, thus resulting in an undesirable pause (tho an advanced technique known as asset stream is being planned, so even this may not be the case in the future). Whenever an on-demand package load happens, a note will be issued to the console that an asset package was loaded on-the-fly. Consider this a performance warning for your game. Fortunately, there is already a simple way to alleviate the potential issue of asset load stalls. When you know that the next section of your game will require a package of rendering assets, you can send a ‘load package’ message to the renderer like so –
 
@@ -62,7 +62,7 @@ Conversely, when you know that the assets in a loaded package won’t be used fo
 
 Finally, there is a nifty feature in Gaia where the game’s currently assets can be rebuilt and reloaded at run-time (even during gameplay). This is done by pressing the Reload: `Assets` button found near the top-right of the window like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/acefc4ca-f6ae-48ef-84a1-696c25a9a989)
+![image](https://github.com/user-attachments/assets/a475a92f-c81f-4c5f-ada5-c366d02c278d)
 
 ### AssetGraph.nuag Syntax
 
