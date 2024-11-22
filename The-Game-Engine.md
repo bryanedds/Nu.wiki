@@ -309,7 +309,7 @@ As you can see, the `Facet` API is very similar to the Classic `EntityDispatcher
 
 Facets are very convenient in that they allow you to statically compose entities by defining the `Facets` static member in a dispatcher, or programmatically by calling `World.trySetEntityFacetNames`, or dynamically in the editor. If you open up Nu's editor, Gaia, you can create an EntityDispatcher2d and attach a StaticSpriteFacet to it like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/b6eb621d-3f34-4a3f-b139-be03330ad4e7)
+![image](https://github.com/user-attachments/assets/c188c938-5b2a-4d5b-967d-be2618fd40fe)
 
 Try adding other facets like BasicStaticSpriteEmitterFacet and hitting F5...
 
