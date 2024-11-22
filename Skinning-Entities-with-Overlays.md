@@ -52,7 +52,7 @@ The second field, `[ButtonOverlay]`, is the list of overlays that the overlay wi
 The third field, `[ButtonDispatcher]`, is the list of dispatchers that the overlay will be automatically applied to.
 The remaining list is the set of properties that will be overlaid and their overlaid values.
 
-Overlays avoid significant duplication while allowing changes to them to automatically propagate to the entities to which they are applied. This sort of functionality is similar to Unity's Prefabs, but is a weaker form that doesn't deal with families of entities. Overlays are more like 'skins' or 'themes' for your game rather than a sophisticated form of entity composition like Unity provides, although a similarly sophisticated feature is [planned](https://github.com/bryanedds/Nu/issues/395).
+Overlays avoid significant duplication while allowing changes to them to automatically propagate to the entities to which they are applied. This sort of functionality is similar to Unity's Prefabs, but is a weaker form that doesn't deal with families of entities. Overlays are more like 'skins' or 'themes' for your game. For something more like Unity's Prefabs, we provide the Structural Entity Propagation System as described here - https://github.com/bryanedds/Nu/wiki/Entity-Structure-Propagation-(Prefab%E2%80%90Like-Behavior)
 
 ### Overlay.nuol Syntax
 
