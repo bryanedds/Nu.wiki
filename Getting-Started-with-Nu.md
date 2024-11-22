@@ -22,13 +22,13 @@
 
 10. Build the solution and Run the Nu.Gaia project, such as by hitting the F5 key in Visual Studio. If it gets stuck on building in Visual Studio, you may have to restart Visual Studio to get it to build the first time due to a bug in its build infrastructure (F# tooling isn't yet completely mature just yet, but otherwise pretty good). You will see a screen like this -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/6dc0c606-1479-40f7-9ef3-c1c8fa284665)
+![image](https://github.com/user-attachments/assets/d4bbc202-956f-499c-b77b-902f714fa170)
 
 11. Create a new Nu project that uses the default Nu project template by opening the Project dropdown menu, and then clicking New Project. You will see a project creation dialog like so -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/fb78c0aa-cc1f-4d6f-b02b-93e618c15af9)
+![image](https://github.com/user-attachments/assets/da605a80-52ec-473a-bbc5-401da4075786)
 
-12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `MyGame`. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
+12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game`. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
 13. If using Visual Studio, you will be prompted to reload the solution with the newly-created project. Confirm this request.
 
