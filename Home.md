@@ -22,9 +22,9 @@ The following material will help you get started making games with Nu -
 
 [Accessing Asset Metadata](https://github.com/bryanedds/Nu/wiki/Accessing-Asset-Metadata)
 
-[Skinning Entities with Overlays](https://github.com/bryanedds/Nu/wiki/Skinning-Entities-with-Overlays)
-
 [Playing Music and Sound](https://github.com/bryanedds/Nu/wiki/Playing-Music-and-Sound)
+
+[Skinning Entities with Overlays](https://github.com/bryanedds/Nu/wiki/Skinning-Entities-with-Overlays)
 
 [Entity Structure Propagation (Prefab‐Like Behavior)](https://github.com/bryanedds/Nu/wiki/Entity-Structure-Propagation-(Prefab%E2%80%90Like-Behavior))
 
