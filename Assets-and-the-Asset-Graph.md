@@ -6,7 +6,7 @@ The first thing you might notice about assets in Nu is that they are not built l
 
 `dotnet "$(MSBuildProjectDirectory)/../../Nu/Nu.Pipe/bin/$(Configuration)/net9.0/Nu.Pipe.dll" "$(MSBuildProjectDirectory)/" "$(MSBuildProjectDirectory)/bin/$(Configuration)/net9.0/" "$(MSBuildProjectDirectory)/refinement/" "False"`
 
-Nu.Pipe constructs an AssetGraph object from the project's AssetGraph.nuag file, then uses its API to copy all asset files the nuag file directs it to discover to the project's output directory (depending on the build mode). Note that for speed, Nu.Pipe copies only missing or recently altered assets.
+Nu.Pipe constructs an AssetGraph object from the project's AssetGraph.nuag file, then uses its API to copy all asset files the nuag file directs it to discover to the project's output directory (depending on the build mode). Additional processing can occur during copy, such as with the `ConvertToDds` specifier. Note that for speed, Nu.Pipe copies only missing or recently altered assets based on their file time stamps.
 
 Let’s study the structure of the data found inside a new game project’s AssetGraph.nuag file –
 
