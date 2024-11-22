@@ -14,6 +14,10 @@ This might seem impossible, but with a technique we developed, it is actually en
 
 TODO: more detail.
 
+### Collision Events are Opt-In
+
+If you want to be able to handle an entity's collision events, you must set its Observable property to true. The reason that this is opt-in is purely for efficiency - the engine doesn't want to publish any collision events that the user won't utilize. So if you're not getting the collision events you're expecting, make sure that the entity's Observable property is set to true!
+
 ### Collision Message Filtering by BodyIndex
 
 Bodies that are created with BodyIndex = -1 (Constants.Physics.InternalIndex) will NOT produce physics messages / event when collided with another body with BodyIndex = -1. This is an optimization and is true by default for all of the out-of-the-box physics entities. So if you need to build a new dispatcher that needs custom physics behavior, be sure to define its BodyIndex property like -
