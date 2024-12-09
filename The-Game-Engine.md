@@ -46,7 +46,7 @@ Screens are precisely what they sound like – a way to implement a single ‘sc
 
 Groups represent collections of entities that are logically related in some way. Individual groups can be saved to and loaded from a single .nugroup file. Oftentimes, a screen will have its gui entities in a single 'gui' group and its level entities in a single 'scene' group. If a level is large, you can create a group for each cell in a large grid if you like. Groups are very purpose-agnostic, so you can use groups to organize entities in any way your game needs!
 
-In the editor, each group has a Visible property that can be used to hide or show all of its contained entities. Also, you can only click and drag entities that are in the editor's currently selected group. If you're coming from Unity, the conceptual analog of the Nu Group is the Unity Scene.
+Like layers in a paint program, each group has a Visible property that can be used to hide or show all of its contained entities. Also, you can only click and drag entities that are in the editor's currently selected group. If you're coming from Unity, the conceptual analog of the Nu Group is the Unity Scene.
 
 ### Entities (and Facets)
 
