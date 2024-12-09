@@ -96,3 +96,7 @@ module Simulants =
     let Scene = Gameplay / "Scene"
     let Player = Scene / "Player"
 ```
+
+### F#'s built-in operators
+
+A list of F#'s built-in operators and symbols can be found [here](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/symbol-and-operator-reference/). Many of these will be familiar to C++/C# developers. For the purposes of working with Nu, you can safely disregard quotations, dynamic lookup, nullables and reference cell operators. We also avoid using most of the function operators, except `|>`, `>>` and occasionally `<<`.
