@@ -40,7 +40,7 @@ Here we give our user-defined property lens a default value of 0.
 
 ```F#
     // here we define the game's behavior
-    override this.Process (myGame, world) =
+    override this.Process (jumpBox, world) =
 ```
 
 Instead of defining our game behavior by overriding the Update method (or Message and Command methods like in MMCC), we override the Process method as such.
