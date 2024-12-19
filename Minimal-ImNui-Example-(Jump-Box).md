@@ -30,7 +30,7 @@ type JumpBoxDispatcher () =
 
 Here we use the ImNui-specific game dispatcher called 'GameDispatcherImNui'. Unlike MMCC, ImNui use doesn't expose a model.
 
-```
+```F#
     // here we define default property values
     static member Properties =
         [define Game.Collisions 0]
