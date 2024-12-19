@@ -5,7 +5,7 @@ Quick screenshot of said tutorial project here -
 ![image](https://github.com/user-attachments/assets/6dbdaba0-69d1-4fe0-be55-713a4c11163b)
 
 ```F#
-namespace MyGame
+namespace JumpBox
 open System
 open System.Numerics
 open Prime
@@ -13,7 +13,7 @@ open Nu
 
 // this extends the Game API to expose user-defined properties.
 [<AutoOpen>]
-module MyGameExtensions =
+module JumpBoxExtensions =
     type Game with
         member this.GetCollisions world : int = this.Get (nameof Game.Collisions) world
         member this.SetCollisions (value : int) world = this.Set (nameof Game.Collisions) value world
@@ -24,11 +24,19 @@ Here we expose a property lens called `Collisions` which will count the number o
 
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
-type MyGameDispatcher () =
+type JumpBoxDispatcher () =
     inherit GameDispatcherImNui ()
 ```
 
 Here we use the ImNui-specific game dispatcher called 'GameDispatcherImNui'. Unlike MMCC, ImNui use doesn't expose a model.
+
+```
+    // here we define default property values
+    static member Properties =
+        [define Game.Collisions 0]
+```
+
+Here we give our user-defined property lens a default value of 0.
 
 ```F#
     // here we define the game's behavior
@@ -68,11 +76,11 @@ Here we declare a box that can be propelled off of the block. A box is a dynamic
 ```F#
         // declare a control panel
         let world = World.beginPanel "Panel" [Entity.Position .= v3 -128.0f 0.0f 0.0f; Entity.Layout .= Flow (FlowDownward, FlowUnlimited)] world
-        let world = World.doText "Collisions" [Entity.Text @= "Collisions: " + string myGame.Collisions] world
+        let world = World.doText "Collisions" [Entity.Text @= "Collisions: " + string (jumpBox.GetCollisions world)] world
         let (clicked, world) = World.doButton "Jump!" [Entity.EnabledLocal @= World.getBodyGrounded boxBodyId world; Entity.Text .= "Jump!"] world
         let world = if clicked then World.applyBodyLinearImpulse (v3Up * 256.0f) None boxBodyId world else world
-        let world = World.doFillBar "FillBar" [Entity.Fill @= single myGame.Collisions / 10.0f] world
-        let world = if myGame.Collisions >= 10 then World.doText "Full!" [Entity.Text .= "Full!"] world else world
+        let world = World.doFillBar "FillBar" [Entity.Fill @= single (jumpBox.GetCollisions world) / 10.0f] world
+        let world = if jumpBox.GetCollisions world >= 10 then World.doText "Full!" [Entity.Text .= "Full!"] world else world
         let world = World.endPanel world
 ```
 
