@@ -36,7 +36,7 @@ In this talk [Platform as a Reflection of Values](https://www.youtube.com/watch?
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/36266083-7f5d-4d2b-96ef-1e9023efc13c)
 
-### Inspiration
+### Research Inspiration
 
 Other than my own research, here's a list of [the people whose work most inspired Nu Game Engine](https://github.com/bryanedds/Nu/wiki/People-Whose-Work-Most-Influenced-Nu-Game-Engine).
 
