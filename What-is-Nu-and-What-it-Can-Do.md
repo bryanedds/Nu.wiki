@@ -38,7 +38,7 @@ In this talk [Platform as a Reflection of Values](https://www.youtube.com/watch?
 
 ### Inspiration
 
-Other than my own, here's a list of the people whose work most inspired Nu Game Engine -
+Other than my own research, here's a list of the people whose work most inspired Nu Game Engine -
 
 https://github.com/bryanedds/Nu/wiki/People-Whose-Work-Most-Influenced-Nu-Game-Engine
 
