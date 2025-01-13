@@ -34,7 +34,7 @@ While MMCC might be better in a larger engineering team environment given its to
 
 In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
 
-![image](https://github.com/bryanedds/Nu/assets/1625560/36266083-7f5d-4d2b-96ef-1e9023efc13c)
+![image](https://github.com/user-attachments/assets/fa5d2c9b-6004-4709-a8ae-13e2a7f9d098)
 
 ### Research Inspiration
 
