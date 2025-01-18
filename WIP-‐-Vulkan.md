@@ -90,6 +90,8 @@ Vortice.Vulkan is partly based on [vk](https://github.com/mellinoe/vk), which is
 
 * https://zeux.io/2020/02/27/writing-an-efficient-vulkan-renderer/. Must read article on efficient Vulkan programming.
 
+* https://edw.is/learning-vulkan/. Discussion of author's experience writing a Vulkan renderer.
+
 * https://docs.vulkan.org/guide/latest/index.html. An official source of general info (logistics) about Vulkan.
 
 * https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderInterfaceArchitecture.md. Key source on the Vulkan Loader; also good source on the Vulkan environment generally. This sort of useful discussion extends into https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderApplicationInterface.md.
