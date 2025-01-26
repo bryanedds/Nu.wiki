@@ -4,8 +4,8 @@ It is possible for a game engine to have too much functionality built directly i
 
 So a list of things we are recommending be built on top of Nu's API rather than lowered into Nu directly -
 
-- AI
 - Networking
+- AI
 - Procedural Generation
 - Animation
 - Analytics
