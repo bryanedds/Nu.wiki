@@ -6,9 +6,9 @@ So a list of things we are recommending be built on top of Nu's API rather than 
 
 - AI
 - Networking
-- Analytics
 - Procedural Generation
 - Animation
+- Analytics
 
 Now, implementing these in certain ways may result in user requests to expose new functionality from the engine's existing subsystems, which we absolutely will prioritize and provide. However, the bulk of the work for these concerns needs to driven by user-side code (IE, code written on top of Nu's API) rather than being by developing a new subsystem integrated directly into Nu.
 
