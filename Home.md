@@ -12,6 +12,8 @@ The following material will help you get started making games with Nu -
 
 [Simplest MMCC Example (Nelmish)](https://github.com/bryanedds/Nu/wiki/Simplest-MMCC-Example-(Nelmish))
 
+[Writing a Breakout Game from Scratch with Nu and MMCC](https://github.com/bryanedds/Nu/wiki/Writing-a-Breakout-Game-from-Scratch-with-Nu-and-MMCC)
+
 [Immediate Mode for Games via ImNui](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui)
 
 [Simplest ImNui Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImNui-Example-(Jump-Box))
