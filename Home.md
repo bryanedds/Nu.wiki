@@ -6,6 +6,8 @@ The following material will help you get started making games with Nu -
 
 [Getting Started with Nu](https://github.com/bryanedds/Nu/wiki/Getting-Started-with-Nu)
 
+[Writing a Breakout Game from Scratch with Nu and MMCC](https://github.com/bryanedds/Nu/wiki/Writing-a-Breakout-Game-from-Scratch-with-Nu-and-MMCC)
+
 [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC)
 
 [Simplest MMCC Example (Nelmish)](https://github.com/bryanedds/Nu/wiki/Simplest-MMCC-Example-(Nelmish))
