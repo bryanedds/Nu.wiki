@@ -2,11 +2,7 @@ NOTE: mention how center of mass offsets are non-existent in Nu's 3D due to this
 
 TODO: basic content.
 
-Nu has two physics engines, AetherPhysics for 2D and Bullet Physics for 3D.
-
-The most recent manual for Bullet Physics I've found is here -
-
-https://github.com/bulletphysics/bullet3/blob/master/docs/Bullet_User_Manual.pdf
+Nu has two physics engines, AetherPhysics for 2D and Jolt Physics for 3D.
 
 ### Fast Imperative Physics Behind a Purely Functional API?
 
