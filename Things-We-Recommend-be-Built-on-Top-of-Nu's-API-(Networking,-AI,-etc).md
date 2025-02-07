@@ -10,6 +10,6 @@ So a list of things we are recommending be built on top of Nu's API rather than 
 - Custom Animation Systems
 - Analytics
 
-Now, implementing these in certain ways may result in user requests to expose new functionality from the engine's existing subsystems, which we absolutely will prioritize and provide. However, the bulk of the work for these concerns needs to driven by user space code (IE, code written on top of Nu's API) rather than being by developing a new subsystem integrated directly into Nu.
+Now, implementing these in certain ways may result in user requests to expose new functionality from the engine's existing subsystems, which we absolutely will prioritize and provide. However, the bulk of the work for these concerns needs to be driven by user space code (IE, code written on top of Nu's API) rather than being by developing a new subsystem integrated directly into Nu.
 
 The above feature that might be surprising for being driven from user space code is networking, since most mainstream engines try to provide this via an integrated subsystem. However, with Nu's unprecedentedly powerful functional event model, there's a lot more room for user space code to implement this than in a typical game engine. That said, there may be a case for lowering common parts of networking functionality directly into the engine as we learn more about the specifics of networking for Nu. So we're flexible enough to handle new understandings as they take shape.
