@@ -46,7 +46,7 @@ The following material will help you get started making games with Nu -
 
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
 
-https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-from-Unreal-for-Nu
+[Exporting a Scene From Unreal for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-from-Unreal-for-Nu)
 
 [Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
 
