@@ -1,4 +1,8 @@
-Mass image file conversion program, Light Image Resizer -
+Bulk file rename tool, Power Rename -
+
+https://learn.microsoft.com/en-us/windows/powertoys/powerrename
+
+Bulk image file conversion program, Light Image Resizer -
 
 https://www.obviousidea.com/windows-software/light-image-resizer/
 
