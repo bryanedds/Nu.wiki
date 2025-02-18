@@ -22,10 +22,6 @@ Importing Mixamo character and multiple animations using Blender (ignore part ab
 
 https://www.youtube.com/watch?v=F25_c-Q0_Qw
 
-Use these FBX export settings -
-
-![image](https://github.com/user-attachments/assets/c378ec46-cc46-4233-95dd-1ea668ae20b0)
-
 A bit of advice when implementing your own newtonian physics -
 
 https://youtu.be/yGhfUcPjXuE?t=770
