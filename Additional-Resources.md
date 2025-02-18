@@ -22,7 +22,7 @@ Importing Mixamo character and multiple animations using Blender (ignore part ab
 
 https://www.youtube.com/watch?v=F25_c-Q0_Qw
 
-Use these export settings -
+Use these FBX export settings -
 
 ![image](https://github.com/user-attachments/assets/c378ec46-cc46-4233-95dd-1ea668ae20b0)
 
