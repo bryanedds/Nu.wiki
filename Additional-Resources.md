@@ -18,6 +18,10 @@ https://github.com/pfandzelter/ColorExchange/tree/master/build
 
 ### Informational Resources
 
+Importing Mixamo character and multiple animations using Blender (ignore part about Mixamo Plugin, which isn't used) -
+
+https://www.youtube.com/watch?v=F25_c-Q0_Qw
+
 A bit of advice when implementing your own newtonian physics -
 
 https://youtu.be/yGhfUcPjXuE?t=770
