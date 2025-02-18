@@ -46,6 +46,8 @@ The following material will help you get started making games with Nu -
 
 [Updating User‐Created Projects on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Projects-on-Engine-Updates)
 
+[Blender FBX Export Settings](https://github.com/bryanedds/Nu/wiki/Blender-FBX-Export-Settings)
+
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
 
 [Exporting a Scene From Unreal for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-from-Unreal-for-Nu)
