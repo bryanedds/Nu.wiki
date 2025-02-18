@@ -46,6 +46,8 @@ The following material will help you get started making games with Nu -
 
 [Exporting a Scene From Unity for Nu](https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-From-Unity-for-Nu)
 
+https://github.com/bryanedds/Nu/wiki/Exporting-a-Scene-from-Unreal-for-Nu
+
 [Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
 
 How Stella got her Spine 2D integrated - https://github.com/bryanedds/Nu/compare/645dd659fd48af545ee4e09592d95de5428a4a1d...spine-delta (make a proper wiki page for this?)
