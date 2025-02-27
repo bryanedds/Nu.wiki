@@ -4,4 +4,4 @@ When exporting a static FBX model from Blender for use in Nu, use these export s
 
 When exporting an animated FBX model from Blender for use in Nu, use these export settings -
 
-![image](https://github.com/user-attachments/assets/e865ec34-f528-462d-854b-b09e27df1801)
+![image](https://github.com/user-attachments/assets/9ee376fa-21e2-4467-a691-5ed613130f74)
