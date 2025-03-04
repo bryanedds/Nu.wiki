@@ -71,7 +71,7 @@ Here is a 2D block and like with MMCC, we see how we have an equality operator u
                 world results
 ```
 
-Here we declare a box that can be propelled off of the block. A box is a dynamic rigid body whereas a block is a static rigid body. Additionally, we mark the box as Observable so that it can generate the collision information that we place in the `results` binding. We then do a fold over the `results` to see if its body has penetrated anything since the last frame and if so, increment the `Collisions` count in the model.
+Here we declare a box that can be propelled off of the block. A box is a dynamic rigid body whereas a block is a static rigid body. Collision event information is placed in the `results` binding. We then do a fold over the `results` to see if its body has penetrated anything since the last frame and if so, increment the `Collisions` count in the model.
 
 ```F#
         // declare a control panel
