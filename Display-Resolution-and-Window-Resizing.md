@@ -1,17 +1,30 @@
-Currently, Nu's window can be resized only by a multiple of the `Constants.Render.DisplayVirtualResolution`. You can override this by adding a `DisplayVirtualResolution` entry in your project's App.config like so -
+You can control the window size at start-up by changing the `DisplayScalar` in App.config as well (Globals.Render.DisplayScalar).
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <add key="DisplayScalar" value="2" />
+  </appSettings>
+</configuration>
+```
+
+Currently, Nu's window can be resized only by a multiple of the `Constants.Render.DisplayVirtualResolution`.
+
+You can override the virtual resolution by adding a `DisplayVirtualResolution` entry in your project's App.config like so -
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
     <add key="DisplayResolution" value="[320 180]" />
-    <add key="DisplayScalar" value="3" />
+    <add key="DisplayScalar" value="2" />
   </appSettings>
 </configuration>
 ```
 
-You can also control the window size at start-up by changing the `DisplayScalar` in App.config as well (Globals.Render.DisplayScalar).
-
 The resulting display resolution is defined as `DisplayVirtualResolution * DisplayScalar`.
 
-We currently don't offer any resolutions that aren't an integer scalar of `DisplayScalar`, tho we're working on adding more flexibility to Gaia editor window resizing here - https://github.com/bryanedds/Nu/issues/549
+Generally, it's recommended only to change the `DisplayScalar`, and not to anything above 3 since many people still have desktop resolutions of 1920x1080.
+
+We currently don't offer any resolutions that aren't an integer scalar of `DisplayScalar` in the editor, tho we're working on adding more flexibility to Gaia editor window resizing here - https://github.com/bryanedds/Nu/issues/549
