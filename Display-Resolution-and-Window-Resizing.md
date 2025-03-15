@@ -17,8 +17,8 @@ You can override the virtual resolution by adding a `DisplayVirtualResolution` e
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <add key="DisplayResolution" value="[320 180]" />
     <add key="DisplayScalar" value="2" />
+    <add key="DisplayResolution" value="[320 180]" />
   </appSettings>
 </configuration>
 ```
