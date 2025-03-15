@@ -4,7 +4,7 @@ Currently, Nu's window can be resized only by a multiple of the `Constants.Rende
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <add key="DisplayResolution" value="[480 240]" />
+    <add key="DisplayResolution" value="[320 180]" />
     <add key="DisplayScalar" value="3" />
   </appSettings>
 </configuration>
