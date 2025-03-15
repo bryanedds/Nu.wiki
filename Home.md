@@ -36,6 +36,8 @@ The following material will help you get started making games with Nu -
 
 # Detailed Material
 
+[Display Resolution and Window Resizing](https://github.com/bryanedds/Nu/wiki/Display-Resolution-and-Window-Resizing)
+
 [Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
 
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
