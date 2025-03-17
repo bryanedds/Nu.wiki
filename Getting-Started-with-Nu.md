@@ -66,6 +66,6 @@
 
 When you leave the Gameplay screen (or editor), the entities in that group will be as you left them.
 
-To learn more about how to actually start building a game in MMCC, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Breakout MMCC`, then `Terra Firma`. Be sure to read the MMCC tutorial here first, tho - https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC
+To learn more about how to actually start building a game in MMCC, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Breakout MMCC`, `Blaze Vector MMCC`, then `Twenty 48`. Be sure to read the MMCC tutorial here first, tho - https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC
 
-To learn more about building a game in ImNui, check out `Jump Box` then `Breakout ImNui`. Read the ImNui tutorial here - https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui
+To learn more about building a game in ImNui, check out `Jump Box`, `Breakout ImNui`, `Blaze Vector ImNui`, then `Terra Firma`. Read the ImNui tutorial here - https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui
