@@ -14,4 +14,4 @@ G <- B
 B <- R
 ```
 
-...renaming files as appropriate, and setting alpha values of PNG files to 255 and saving as TGA or TIF format since PNG is by default reserved for 2D images.
+...renaming files as appropriate, and setting alpha values of non-albedo PNG files to 255 and saving as TGA or TIF format since PNG is by default reserved for 2D images.
