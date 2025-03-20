@@ -2,4 +2,6 @@ Follow this video, albeit with one exception: choose to export as gltf so that a
 
 https://www.youtube.com/watch?v=D2KWFnhqyjs
 
-TODO: more detail! A youtube video isn't proper documentation :)
+Here are the export settings I'm currently using -
+
+![image](https://github.com/user-attachments/assets/29a2fd3f-dcda-4331-8b78-9ae45667e66e)
