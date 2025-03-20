@@ -4,7 +4,7 @@ https://www.youtube.com/watch?v=D2KWFnhqyjs
 
 Here are the export settings I'm currently using -
 
-![image](https://github.com/user-attachments/assets/29a2fd3f-dcda-4331-8b78-9ae45667e66e)
+![image](https://github.com/user-attachments/assets/b2120783-76e7-4bbd-9fbc-fb8980c49b9a)
 
 Of course, there's still more work to do with the output, such as swapping the color channels like so -
 
