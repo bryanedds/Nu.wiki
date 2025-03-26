@@ -1,4 +1,4 @@
-# Nu Game Engine FAQ
+# Nu Game Engine FAQ (new!)
 
 ### How Nu Works as a Functional Game Engine
 
