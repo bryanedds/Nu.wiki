@@ -1,6 +1,6 @@
 # Nu Game Engine FAQ (new!)
 
-### How Nu Works as a Functional Game Engine
+### How Nu Works
 
 "At one point, you mentioned Nu's dispatchers were 'stateless'? How does Nu as a stateless game engine actually work?"
 
