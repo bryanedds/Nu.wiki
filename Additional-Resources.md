@@ -1,3 +1,7 @@
+### Nu Game Engine FAQ (new!)
+
+[Frequently Asked Questions](https://github.com/bryanedds/Nu/wiki/Frequently-Asked-Questions)
+
 ### Additional Tools
 
 Recommended 2D tile editor for Nu, Tiled -
