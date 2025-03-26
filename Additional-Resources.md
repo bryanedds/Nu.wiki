@@ -2,7 +2,9 @@
 
 [Frequently Asked Questions](https://github.com/bryanedds/Nu/wiki/Frequently-Asked-Questions)
 
-### Our Blog about Nu Game Engine and Adjacent Topics
+### Vsynchronicity Blog
+
+Our blog about Nu Game Engine and adjacent topics -
 
 [vsynchronicity.com](https://vsynchronicity.wordpress.com/)
 
