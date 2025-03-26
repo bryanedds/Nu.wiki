@@ -2,7 +2,7 @@
 
 [Frequently Asked Questions](https://github.com/bryanedds/Nu/wiki/Frequently-Asked-Questions)
 
-### Nu Game Engine Author's Blog (articles about Nu, functional game, programming, and related)
+### Our Blog about Nu Game Engine and Adjacent Topics
 
 [vsynchronicity.com](https://vsynchronicity.wordpress.com/)
 
