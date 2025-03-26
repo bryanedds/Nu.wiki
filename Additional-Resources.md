@@ -2,6 +2,10 @@
 
 [Frequently Asked Questions](https://github.com/bryanedds/Nu/wiki/Frequently-Asked-Questions)
 
+### Nu Game Engine Author's Blog (articles about Nu, functional game, programming, and related)
+
+[vsynchronicity.com](https://vsynchronicity.wordpress.com/)
+
 ### Additional Tools
 
 Recommended 2D tile editor for Nu, Tiled -
