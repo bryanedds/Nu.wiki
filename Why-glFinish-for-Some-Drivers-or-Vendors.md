@@ -1,4 +1,4 @@
-**UPDATE: I'm no longer finding this command necessary on my Ryzen 5 AMD, so perhaps it was only necessary to workaround some other bug that has since been fixed and rhe below information is at least partly pure hallucination. If this is so, then we can remove the use of the conditional command and delete this page.**
+**UPDATE: I'm no longer finding this command necessary on my Ryzen 5 AMD, so perhaps it was only necessary to workaround some other bug that has since been fixed and the below information is at least partly pure hallucination. If this is so, then we can remove the use of the conditional command and delete this page.**
 
 Because there's basically no information as to why certain drivers / vendors require calling glFinish between frames, the best I could do was gather information from Chat-GPT -
 
