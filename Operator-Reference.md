@@ -34,19 +34,19 @@ The `=>` operator will cause an event to produce a signal (either a Message or a
 
 The `=|>` operator will cause an event to produce a signal (either a Message or a Command) that will be consumed by an MMCC context. Additionally, it allows the `Event<'a, 's>` value or its data to be passed into the constructed signal.
 
-### Operators for ImNui
+### Operators for ImSim
 
 ```
-    /// Specifies a static ImNui argument.
+    /// Specifies a static ImSim argument.
     let (.=) (lens : Lens<'a, 's>) (value : 'a) =
-        { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImNui
+        { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImSim
 
-    /// Specifies a dynamic ImNui argument.
+    /// Specifies a dynamic ImSim argument.
     let (@=) (lens : Lens<'a, 's>) (value : 'a) =
-        { ArgStatic = false; ArgLens = lens; ArgValue = value } : 's ArgImNui
+        { ArgStatic = false; ArgLens = lens; ArgValue = value } : 's ArgImSim
 ```
 
-These `.=` and `@=` operators are the ImNui equivalent to the MMCC equality operators.
+These `.=` and `@=` operators are the ImSim equivalent to the MMCC equality operators.
 
 ### Operators for Composing Addresses
 
