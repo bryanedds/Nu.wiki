@@ -1,4 +1,4 @@
-For this example, we'll intersperse our explanation directly in the code. The code is taken from the ImNui tutorial project here - https://github.com/bryanedds/Nu/tree/master/Projects/Jump%20Box
+For this example, we'll intersperse our explanation directly in the code. The code is taken from the ImSim tutorial project here - https://github.com/bryanedds/Nu/tree/master/Projects/Jump%20Box
 
 Quick screenshot of said tutorial project here -
 
@@ -25,10 +25,10 @@ Here we expose a property lens called `Collisions` which will count the number o
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
 type JumpBoxDispatcher () =
-    inherit GameDispatcherImNui ()
+    inherit GameDispatcherImSim ()
 ```
 
-Here we use the ImNui-specific game dispatcher called 'GameDispatcherImNui'. Unlike MMCC, ImNui use doesn't expose a model.
+Here we use the ImSim-specific game dispatcher called 'GameDispatcherImSim'. Unlike MMCC, ImSim use doesn't expose a model.
 
 ```F#
     // here we define default property values
@@ -84,7 +84,7 @@ Here we declare a box that can be propelled off of the block. A box is a dynamic
         let world = World.endPanel world
 ```
 
-Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked applies a linear impulse to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full. Here we see the use of the other ImNui dynamic equality operator, `@=`. I call it the plug operator because it plugs the value into the given property for the lifetime of the simulant rather than just when initializing like the `.=` operator.
+Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked applies a linear impulse to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full. Here we see the use of the other ImSim dynamic equality operator, `@=`. I call it the plug operator because it plugs the value into the given property for the lifetime of the simulant rather than just when initializing like the `.=` operator.
 
 ```F#
         // finish declaring group and screen
