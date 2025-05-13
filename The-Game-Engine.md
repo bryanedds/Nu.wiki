@@ -54,87 +54,151 @@ And here we come down to brass tacks. Entities represent individual interactive 
 
 ### Dispatchers in Detail
 
-A Dispatcher is a stateless F# class that configures the base properties and behaviors of a simulant. You've already seen an example of a GameDispatcher. Let's look at an EntityDispatcher from the engine code, in particular, the LabelDispatcher -
+A Dispatcher is a stateless F# class that configures the base properties and behaviors of a simulant. You've already seen an example of a GameDispatcher. Let's look at an EntityDispatcher from the engine code, in particular, the Character2dDispatcher -
 
 ```F#
 [<AutoOpen>]
-module LabelDispatcherModule =
-
+module Character2dDispatcherExtensions =
     type Entity with
-        member this.GetLabelImage world : Image AssetTag = this.Get (nameof this.LabelImage) world
-        member this.SetLabelImage (value : Image AssetTag) world = this.Set (nameof this.LabelImage) value world
-        member this.LabelImage = lens (nameof this.LabelImage) this this.GetLabelImage this.SetLabelImage
+        member this.GetCharacter2dIdleImage world : Image AssetTag = this.Get (nameof this.Character2dIdleImage) world
+        member this.SetCharacter2dIdleImage (value : Image AssetTag) world = this.Set (nameof this.Character2dIdleImage) value world
+        member this.Character2dIdleImage = lens (nameof this.Character2dIdleImage) this this.GetCharacter2dIdleImage this.SetCharacter2dIdleImage
+        member this.GetCharacter2dJumpImage world : Image AssetTag = this.Get (nameof this.Character2dJumpImage) world
+        member this.SetCharacter2dJumpImage (value : Image AssetTag) world = this.Set (nameof this.Character2dJumpImage) value world
+        member this.Character2dJumpImage = lens (nameof this.Character2dJumpImage) this this.GetCharacter2dJumpImage this.SetCharacter2dJumpImage
+        member this.GetCharacter2dWalkSheet world : Image AssetTag = this.Get (nameof this.Character2dWalkSheet) world
+        member this.SetCharacter2dWalkSheet (value : Image AssetTag) world = this.Set (nameof this.Character2dWalkSheet) value world
+        member this.Character2dWalkSheet = lens (nameof this.Character2dWalkSheet) this this.GetCharacter2dWalkSheet this.SetCharacter2dWalkSheet
+        member this.GetCharacter2dFacingLeft world : bool = this.Get (nameof this.Character2dFacingLeft) world
+        member this.SetCharacter2dFacingLeft (value : bool) world = this.Set (nameof this.Character2dFacingLeft) value world
+        member this.Character2dFacingLeft = lens (nameof this.Character2dFacingLeft) this this.GetCharacter2dFacingLeft this.SetCharacter2dFacingLeft
 
-    /// Gives an entity the base behavior of a gui label.
-    type LabelDispatcher () =
-        inherit GuiDispatcher ()
+/// Gives an entity the base behavior of 2d physics-driven character in a platformer.
+type Character2dDispatcher () =
+    inherit Entity2dDispatcher (true, false, false)
 
-        static member Properties =
-            [define Entity.LabelImage Assets.Default.Label]
+    static let computeWalkCelInset time delay (celSize : Vector2) (celRun : int) =
+        let compressedTime =
+            match (time, delay) with
+            | (UpdateTime time, UpdateTime delay) -> time / delay
+            | (TickTime time, TickTime delay) -> time / delay
+            | (_, _) -> failwith "Cannot operate on incompatible GameTime values."
+        let frame = compressedTime % int64 celRun
+        let i = single (frame % 3L)
+        let j = single (frame / 3L)
+        let offset = v2 (i * celSize.X) (j * celSize.Y) 
+        box2 offset celSize
 
-        override this.Render (entity, world) =
-            let mutable transform = entity.GetTransform world
-            let mutable spriteTransform = Transform.makePerimeter transform.Perimeter transform.Offset transform.Elevation transform.Absolute transform.Centered
-            let spriteImage = entity.GetLabelImage world
-            World.enqueueLayeredOperation2d
-                { Elevation = spriteTransform.Elevation
-                  Horizon = spriteTransform.Horizon
-                  AssetTag = AssetTag.generalize spriteImage
-                  RenderOperation2d =
-                    RenderSprite
-                        { Transform = spriteTransform
-                          InsetOpt = ValueNone
-                          Image = spriteImage
-                          Color = if transform.Enabled then Color.One else entity.GetDisabledColor world
-                          Blend = Transparent
-                          Emission = Color.Zero
-                          Flip = FlipNone }}
-                world
+    static member Facets =
+        [typeof<RigidBodyFacet>]
 
-        override this.GetQuickSize (entity, world) =
-            match Metadata.tryGetTextureSizeF (entity.GetLabelImage world) with
-            | Some size -> size.V3
-            | None -> Constants.Engine.EntitySizeGuiDefault
+    static member Properties =
+        [define Entity.CelSize (v2 28.0f 28.0f)
+         define Entity.CelRun 8
+         define Entity.AnimationDelay (GameTime.ofSeconds (1.0f / 15.0f))
+         define Entity.BodyType Dynamic
+         define Entity.AngularFactor v3Zero
+         define Entity.SleepingAllowed true
+         define Entity.GravityOverride (Some (Constants.Physics.GravityDefault * Constants.Engine.Meter2d * 3.0f))
+         define Entity.BodyShape (CapsuleShape { Height = 0.5f; Radius = 0.25f; TransformOpt = None; PropertiesOpt = None })
+         define Entity.Character2dIdleImage Assets.Default.Character2dIdle
+         define Entity.Character2dJumpImage Assets.Default.Character2dJump
+         define Entity.Character2dWalkSheet Assets.Default.Character2dWalk
+         define Entity.Character2dFacingLeft false]
+
+    override this.Update (entity, world) =
+        if entity.GetEnabled world then
+            // we have to use a bit of hackery to remember whether the character is facing left or
+            // right when there is no velocity
+            let facingLeft = entity.GetCharacter2dFacingLeft world
+            let velocity = World.getBodyLinearVelocity (entity.GetBodyId world) world
+            if facingLeft && velocity.X > 1.0f then entity.SetCharacter2dFacingLeft false world
+            elif not facingLeft && velocity.X < -1.0f then entity.SetCharacter2dFacingLeft true world
+            else world
+        else world
+
+    override this.Render (_, entity, world) =
+        let bodyId = entity.GetBodyId world
+        let facingLeft = entity.GetCharacter2dFacingLeft world
+        let velocity = entity.GetLinearVelocity world
+        let celSize = entity.GetCelSize world
+        let celRun = entity.GetCelRun world
+        let animationDelay = entity.GetAnimationDelay world
+        let mutable transform = entity.GetTransform world
+        let struct (insetOpt, image) =
+            if not (World.getBodyGrounded bodyId world) then
+                let image = entity.GetCharacter2dJumpImage world
+                struct (ValueNone, image)
+            elif velocity.X < 5.0f && velocity.X > -5.0f then
+                let image = entity.GetCharacter2dIdleImage world
+                struct (ValueNone, image)
+            else
+                let image = entity.GetCharacter2dWalkSheet world
+                struct (ValueSome (computeWalkCelInset world.GameTime animationDelay celSize celRun), image)
+        World.enqueueLayeredOperation2d
+            { Elevation = transform.Elevation
+              Horizon = transform.Horizon
+              AssetTag = image
+              RenderOperation2d =
+                RenderSprite
+                    { Transform = transform
+                      InsetOpt = insetOpt
+                      ClipOpt = ValueNone
+                      Image = image
+                      Color = Color.One
+                      Blend = Transparent
+                      Emission = Color.Zero
+                      Flip = if facingLeft then FlipH else FlipNone }}
+            world
 ```
 
 Unlike the other dispatchers you've seen so far, this dispatcher is NOT MMCC-based, but rather a uses the Classic Nu API that existed before the MMCC API was added to the engine. All of Nu's pre-built dispatchers use the Classic Nu API. Classic-style entity dispatchers have a subset of the over-ridable functions available to their MMCC counterpart, which is as follows -
 
 ```F#
+    /// The presence override, if any.
+    abstract PresenceOverride : Presence voption
+
     /// Register an entity when adding it to a group.
-    abstract Register : Entity * World -> World
+    abstract Register : entity : Entity * world : World -> World
 
     /// Unregister an entity when removing it from a group.
-    abstract Unregister : Entity * World -> World
+    abstract Unregister : entity : Entity * world : World -> World
+
+    /// Attempt to ImSim process an entity.
+    abstract TryProcess : zeroDelta : bool * entity : Entity * world : World -> World
 
     /// Update an entity.
-    abstract Update : Entity * World -> World
+    abstract Update : entity : Entity * world : World -> World
 
     /// Render an entity.
-    abstract Render : Entity * World -> World
+    abstract Render : renderPass : RenderPass * entity : Entity * world : World -> unit
 
     /// Apply physics changes from a physics engine to an entity.
-    abstract ApplyPhysics : Vector3 * Quaternion * Vector3 * Vector3 * Entity * World -> World
+    abstract ApplyPhysics : center : Vector3 * rotation : Quaternion * linearVelocity : Vector3 * angularVelocity : Vector3 * entity : Entity * world : World -> World
 
     /// Send a signal to an entity.
-    abstract Signal : obj * Entity * World -> World
+    abstract Signal : signalObj : obj * entity : Entity * world : World -> World
 
-    /// Attempt to get the initial model value if the dispatcher defines one.
-    abstract TryGetInitialModelValue<'a> : World -> 'a option
+    /// Attempt to get the fallback model value if the dispatcher defines one.
+    abstract TryGetFallbackModel<'a> : modelSymbol : Symbol * entity : Entity * world : World -> 'a option
 
     /// Attempt to synchronize content of an entity.
-    abstract TrySynchronize : bool * Entity * World -> World
+    abstract TrySynchronize : initializing : bool * entity : Entity * world : World -> World
 
     /// Get the default size of an entity.
-    abstract GetQuickSize : Entity * World -> Vector3
+    abstract GetAttributesInferred : entity : Entity * world : World -> AttributesInferred
 
     /// Attempt to pick an entity with a ray.
-    abstract RayCast : Ray3 * Entity * World -> single array
-
-    /// Attempt to get the highlight bounds of an entity.
-    abstract TryGetHighlightBounds : Entity * World -> Box3 option
+    abstract RayCast : ray : Ray3 * entity : Entity * world : World -> Intersection array
 
     /// Participate in defining additional editing behavior for an entity via the ImGui API.
-    abstract Edit : EditOperation * Entity * World -> World
+    abstract Edit : op : EditOperation * entity : Entity * world : World -> World
+
+    /// Attempt to truncate an entity model.
+    abstract TryTruncateModel<'a> : model : 'a -> 'a option
+
+    /// Attempt to untruncate an entity model.
+    abstract TryUntruncateModel<'a> : model : 'a * Entity : Entity * world : World -> 'a option
 ```
 
 Additionally, there are special static members that you can define to further specify the dispatcher -
@@ -150,35 +214,41 @@ Additionally, there are special static members that you can define to further sp
 As seen in the example, you're able to use type extensions to define new property getters, property setters, and property lenses, like the label dispatcher does above -
 
 ```F#
+[<AutoOpen>]
+module FpsDispatcherExtensions =
     type Entity with
-        member this.GetLabelImage world : Image AssetTag = this.Get (nameof this.LabelImage) world
-        member this.SetLabelImage (value : Image AssetTag) world = this.Set (nameof this.LabelImage) value world
-        member this.LabelImage = lens (nameof this.LabelImage) this this.GetLabelImage this.SetLabelImage
+        member this.GetStartUpdateTime world : int64 = this.Get (nameof this.StartUpdateTime) world
+        member this.SetStartUpdateTime (value : int64) world = this.Set (nameof this.StartUpdateTime) value world
+        member this.StartUpdateTime = lens (nameof this.StartUpdateTime) this this.GetStartUpdateTime this.SetStartUpdateTime
+        member this.GetStartDateTime world : DateTimeOffset = this.Get (nameof this.StartDateTime) world
+        member this.SetStartDateTime (value : DateTimeOffset) world = this.Set (nameof this.StartDateTime) value world
+        member this.StartDateTime = lens (nameof this.StartDateTime) this this.GetStartDateTime this.SetStartDateTime
 ```
 
 Nu's definition of a lens is just a value that can get and optionally set the property of a simulant.
 
-User-defined lenses like the above `LabelImage` lens are what allow us to easily write new synchronizers in MMCC like so -
+User-defined lenses like the above `StartUpdateTime` lens are what allow us to easily write new equalities in MMCC like so -
 
 ```F#
-    LabelImage := someChangingLabelImage
+    StartUpdateTime := someChangingUpdateTime
 ```
 
 ...or access the property value from an entity handle like so -
 
 ```F#
-    let oldLabelImage = someEntity.GetLabelImage world
-    let world = someEntity.SetLabelImage newLabelImage world
+    let oldStartUpdateTime = someEntity.GetStartUpdateTime world
+    let world = someEntity.SetStartUpdateTime newStartUpdateTime world
 ```
 
-Here, we use the new lens and the `define` function to indicate that an entity attaches the LabelImage property with the initial value of `Assets.Default.Label` -
+Here, we use the new lens and the `define` function to indicate that an entity attaches the StartUpdateTime property with the initial value of `DateTimeOffset.Now` -
 
 ```F#
-        static member Properties =
-            [define Entity.LabelImage Assets.Default.Label]
+    static member Properties =
+        [nonPersistent Entity.StartUpdateTime 0L
+         nonPersistent Entity.StartDateTime DateTimeOffset.Now]
 ```
 
-But there are also alternative ways to attach properties, such as `nonPersistent`, `variable`, and `computed`. A property defined via `nonPersistent` tells the engine to avoid serializing any property with that name. An example from the engine -
+But there are also alternative ways to attach properties, such as `nonPersistent`, `variable`, and `computed`. A property defined via `nonPersistent` tells the engine to avoid serializing any property with that name. An example from elsewhere in the engine -
 
 ```F#
         static member Properties =
@@ -221,15 +291,14 @@ To make things more concrete, let's look at a simple facet from the engine, the 
 
 ```F#
 [<AutoOpen>]
-module StaticSpriteFacetModule =
-
+module StaticSpriteFacetExtensions =
     type Entity with
-        member this.GetStaticImage world : Image AssetTag = this.Get (nameof this.StaticImage) world
-        member this.SetStaticImage (value : Image AssetTag) world = this.Set (nameof this.StaticImage) value world
-        member this.StaticImage = lens (nameof this.StaticImage) this this.GetStaticImage this.SetStaticImage
         member this.GetInsetOpt world : Box2 option = this.Get (nameof this.InsetOpt) world
         member this.SetInsetOpt (value : Box2 option) world = this.Set (nameof this.InsetOpt) value world
         member this.InsetOpt = lens (nameof this.InsetOpt) this this.GetInsetOpt this.SetInsetOpt
+        member this.GetStaticImage world : Image AssetTag = this.Get (nameof this.StaticImage) world
+        member this.SetStaticImage (value : Image AssetTag) world = this.Set (nameof this.StaticImage) value world
+        member this.StaticImage = lens (nameof this.StaticImage) this this.GetStaticImage this.SetStaticImage
         member this.GetColor world : Color = this.Get (nameof this.Color) world
         member this.SetColor (value : Color) world = this.Set (nameof this.Color) value world
         member this.Color = lens (nameof this.Color) this this.GetColor this.SetColor
@@ -243,66 +312,67 @@ module StaticSpriteFacetModule =
         member this.SetFlip (value : Flip) world = this.Set (nameof this.Flip) value world
         member this.Flip = lens (nameof this.Flip) this this.GetFlip this.SetFlip
 
-    /// Augments an entity with a static sprite.
-    type StaticSpriteFacet () =
-        inherit Facet (false)
+/// Augments an entity with a static sprite.
+type StaticSpriteFacet () =
+    inherit Facet (false, false, false)
 
-        static member Properties =
-            [define Entity.StaticImage Assets.Default.Box
-             define Entity.Color Color.One
-             define Entity.Blend Transparent
-             define Entity.Emission Color.Zero
-             define Entity.InsetOpt None
-             define Entity.Flip FlipNone]
+    static member Properties =
+        [define Entity.InsetOpt None
+         define Entity.StaticImage Assets.Default.StaticSprite
+         define Entity.Color Color.One
+         define Entity.Blend Transparent
+         define Entity.Emission Color.Zero
+         define Entity.Flip FlipNone]
 
-        override this.Render (entity, world) =
-            let mutable transform = entity.GetTransform world
-            let staticImage = entity.GetStaticImage world
-            let insetOpt = match entity.GetInsetOpt world with Some inset -> ValueSome inset | None -> ValueNone
-            let color = entity.GetColor world
-            let blend = entity.GetBlend world
-            let emission = entity.GetEmission world
-            let flip = entity.GetFlip world
-            World.renderLayeredSpriteFast (transform.Elevation, transform.Horizon, AssetTag.generalize staticImage, &transform, &insetOpt, staticImage, &color, blend, &emission, flip, world)
+    override this.Render (_, entity, world) =
+        let mutable transform = entity.GetTransform world
+        let staticImage = entity.GetStaticImage world
+        let insetOpt = match entity.GetInsetOpt world with Some inset -> ValueSome inset | None -> ValueNone
+        let clipOpt = ValueNone : Box2 voption
+        let color = entity.GetColor world
+        let blend = entity.GetBlend world
+        let emission = entity.GetEmission world
+        let flip = entity.GetFlip world
+        World.renderLayeredSpriteFast (transform.Elevation, transform.Horizon, staticImage, &transform, &insetOpt, &clipOpt, staticImage, &color, blend, &emission, flip, world)
 
-        override this.GetQuickSize (entity, world) =
-            match Metadata.tryGetTextureSizeF (entity.GetStaticImage world) with
-            | Some size -> size.V3
-            | None -> Constants.Engine.EntitySize2dDefault
+    override this.GetAttributesInferred (entity, world) =
+        match Metadata.tryGetTextureSizeF (entity.GetStaticImage world) with
+        | ValueSome size -> AttributesInferred.important size.V3 v3Zero
+        | ValueNone -> AttributesInferred.important Constants.Engine.Entity2dSizeDefault v3Zero
 ```
 
 Here we see that properties are defined in the same way, and even the over-ridden functions have the same signatures as the ones in the Classic `EntityDispatcher`. Here are all of the facet functions available for overriding -
 
 ```F#
+    /// The presence override, if any.-
+    abstract PresenceOverride : Presence voption
+
     /// Register a facet when adding it to an entity.
-    abstract Register : Entity * World -> World
+    abstract Register : entity : Entity * world : World -> World
 
     /// Unregister a facet when removing it from an entity.
-    abstract Unregister : Entity * World -> World
+    abstract Unregister : entity : Entity * world : World -> World
 
     /// Participate in the registration of an entity's physics with the physics subsystem.
-    abstract RegisterPhysics : Entity * World -> World
+    abstract RegisterPhysics : entity : Entity * world : World -> World
 
     /// Participate in the unregistration of an entity's physics from the physics subsystem.
-    abstract UnregisterPhysics : Entity * World -> World
+    abstract UnregisterPhysics : entity : Entity * world : World -> World
 
     /// Update a facet.
-    abstract Update : Entity * World -> World
+    abstract Update : entity : Entity * world : World -> World
 
     /// Render a facet.
-    abstract Render : Entity * World -> World
+    abstract Render : renderPass : RenderPass * entity : Entity * world : World -> unit
 
     /// Participate in attempting to pick an entity with a ray.
-    abstract RayCast : Ray3 * Entity * World -> single array
-
-    /// Attempt to get the highlight bounds of a facet.
-    abstract TryGetHighlightBounds : Entity * World -> Box3 option
+    abstract RayCast : ray : Ray3 * entity : Entity * world : World -> Intersection array
 
     /// Participate in getting the default size of an entity.
-    abstract GetQuickSize : Entity * World -> Vector3
+    abstract GetAttributesInferred : entity : Entity * world : World -> AttributesInferred
 
     /// Participate in defining additional editing behavior for an entity via the ImGui API.
-    abstract Edit : EditOperation * Entity * World -> World
+    abstract Edit : op : EditOperation * entity : Entity * world : World -> World
 ```
 
 As you can see, the `Facet` API is very similar to the Classic `EntityDispatcher` API.
