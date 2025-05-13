@@ -211,7 +211,7 @@ Additionally, there are special static members that you can define to further sp
     static member Properties : PropertyDefinition list
 ```
 
-As seen in the example, you're able to use type extensions to define new property getters, property setters, and property lenses, like the label dispatcher does above -
+As seen in the example, you're able to use type extensions to define new property getters, property setters, and property lenses, like the dispatcher does above -
 
 ```F#
 [<AutoOpen>]
