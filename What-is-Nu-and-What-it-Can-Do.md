@@ -30,6 +30,14 @@ With Nu's generalization of `MVU` via `MMCC` (Model-Message-Command-Content), it
 
 While MMCC might be better in a larger engineering team environment given its total game logic and simulation separation, smaller teams and individuals may prefer the new alternate high-level API called `ImSim` (formerly called ImNui). It provides for a more inline, procedural style of game development similar to ImGui but without its restrictions.
 
+### 'Clarity is King' Rendering Philosophy
+
+Take a close look at the crispness of our rendering -
+
+![image](https://github.com/user-attachments/assets/fa88a1a5-e793-44cb-8113-4a6bf8468d4c)
+
+Preserving rendering clarity over the pursuit of extreme photo-realism has been our implicit guiding philosophy. So far, people are really liking the results - even tho there remains much more work / features left to do! Given these good initial results, this philosophy will continue guide our default rendering approach. We will consciously select for rendering techniques that preserve clarity as a higher / highest priority over 'photo-realism-at-all-costs' rendering techniques. That includes decisions around adopting rendering techniques from the ray-tracing space which, in many ways, are not yet practical for producing resolves that preserve sufficient clarity on mid-tier and lower deployment targets.
+
 ### Nu's Value Systems
 
 In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
