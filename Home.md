@@ -58,6 +58,4 @@ The following material will help you get started making games with Nu -
 
 [Hackable Architecture](https://github.com/bryanedds/Nu/wiki/Hackable-Architecture)
 
-[Engine Modification as a User Story](https://github.com/bryanedds/Nu/wiki/Engine-Modification-as-a-User-Story)
-
 [Leaf Pages](https://github.com/bryanedds/Nu/wiki/Leaf-Pages)
