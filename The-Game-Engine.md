@@ -35,7 +35,7 @@ The Game is a one-of-a-kind simulant that is used to describe how your game's va
 In an ImSim context, you set whether the currently defined screen should be selected by passing a boolean to the second argument of the World.beginScreen function like so -
 
 ```F#
-let (results, world) = World.beginScreen<GameplayDispatcher> Simulants.Gameplay.Name (myGame = Gameplay) (Dissolve (Constants.Dissolve.Default, None)) [] world
+let results = World.beginScreen<GameplayDispatcher> Simulants.Gameplay.Name (myGame = Gameplay) (Dissolve (Constants.Dissolve.Default, None)) [] world
 ```
 
 ### Screens
@@ -159,31 +159,31 @@ Unlike the other dispatchers you've seen so far, this dispatcher is NOT MMCC-bas
     abstract PresenceOverride : Presence voption
 
     /// Register an entity when adding it to a group.
-    abstract Register : entity : Entity * world : World -> World
+    abstract Register : entity : Entity * world : World -> unit
 
     /// Unregister an entity when removing it from a group.
-    abstract Unregister : entity : Entity * world : World -> World
+    abstract Unregister : entity : Entity * world : World -> unit
 
     /// Attempt to ImSim process an entity.
-    abstract TryProcess : zeroDelta : bool * entity : Entity * world : World -> World
+    abstract TryProcess : zeroDelta : bool * entity : Entity * world : World -> unit
 
     /// Update an entity.
-    abstract Update : entity : Entity * world : World -> World
+    abstract Update : entity : Entity * world : World -> unit
 
     /// Render an entity.
     abstract Render : renderPass : RenderPass * entity : Entity * world : World -> unit
 
     /// Apply physics changes from a physics engine to an entity.
-    abstract ApplyPhysics : center : Vector3 * rotation : Quaternion * linearVelocity : Vector3 * angularVelocity : Vector3 * entity : Entity * world : World -> World
+    abstract ApplyPhysics : center : Vector3 * rotation : Quaternion * linearVelocity : Vector3 * angularVelocity : Vector3 * entity : Entity * world : World -> unit
 
     /// Send a signal to an entity.
-    abstract Signal : signalObj : obj * entity : Entity * world : World -> World
+    abstract Signal : signalObj : obj * entity : Entity * world : World -> unit
 
     /// Attempt to get the fallback model value if the dispatcher defines one.
     abstract TryGetFallbackModel<'a> : modelSymbol : Symbol * entity : Entity * world : World -> 'a option
 
     /// Attempt to synchronize content of an entity.
-    abstract TrySynchronize : initializing : bool * entity : Entity * world : World -> World
+    abstract TrySynchronize : initializing : bool * entity : Entity * world : World -> unit
 
     /// Get the default size of an entity.
     abstract GetAttributesInferred : entity : Entity * world : World -> AttributesInferred
@@ -192,7 +192,7 @@ Unlike the other dispatchers you've seen so far, this dispatcher is NOT MMCC-bas
     abstract RayCast : ray : Ray3 * entity : Entity * world : World -> Intersection array
 
     /// Participate in defining additional editing behavior for an entity via the ImGui API.
-    abstract Edit : op : EditOperation * entity : Entity * world : World -> World
+    abstract Edit : op : EditOperation * entity : Entity * world : World -> unit
 
     /// Attempt to truncate an entity model.
     abstract TryTruncateModel<'a> : model : 'a -> 'a option
@@ -348,19 +348,19 @@ Here we see that properties are defined in the same way, and even the over-ridde
     abstract PresenceOverride : Presence voption
 
     /// Register a facet when adding it to an entity.
-    abstract Register : entity : Entity * world : World -> World
+    abstract Register : entity : Entity * world : World -> unit
 
     /// Unregister a facet when removing it from an entity.
-    abstract Unregister : entity : Entity * world : World -> World
+    abstract Unregister : entity : Entity * world : World -> unit
 
     /// Participate in the registration of an entity's physics with the physics subsystem.
-    abstract RegisterPhysics : entity : Entity * world : World -> World
+    abstract RegisterPhysics : entity : Entity * world : World -> unit
 
     /// Participate in the unregistration of an entity's physics from the physics subsystem.
-    abstract UnregisterPhysics : entity : Entity * world : World -> World
+    abstract UnregisterPhysics : entity : Entity * world : World -> unit
 
     /// Update a facet.
-    abstract Update : entity : Entity * world : World -> World
+    abstract Update : entity : Entity * world : World -> unit
 
     /// Render a facet.
     abstract Render : renderPass : RenderPass * entity : Entity * world : World -> unit
@@ -372,7 +372,7 @@ Here we see that properties are defined in the same way, and even the over-ridde
     abstract GetAttributesInferred : entity : Entity * world : World -> AttributesInferred
 
     /// Participate in defining additional editing behavior for an entity via the ImGui API.
-    abstract Edit : op : EditOperation * entity : Entity * world : World -> World
+    abstract Edit : op : EditOperation * entity : Entity * world : World -> unit
 ```
 
 As you can see, the `Facet` API is very similar to the Classic `EntityDispatcher` API.
