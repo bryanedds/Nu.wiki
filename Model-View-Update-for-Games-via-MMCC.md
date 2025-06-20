@@ -66,7 +66,7 @@ Each type of simulant (`Game`, `Screen`, `Group`, `Entity`) has its own super-ty
         abstract Message : 'model * 'message * Game * World -> Signal list * 'model
 
         /// The command handler of the MMCC programming model.
-        abstract Command : 'model * 'command * Game * World -> Signal list * World
+        abstract Command : 'model * 'command * Game * World -> unit
 
         /// The content specifier of the MMCC programming model.
         abstract Content : 'model * Game -> ScreenContent list
