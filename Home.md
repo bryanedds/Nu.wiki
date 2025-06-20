@@ -12,9 +12,9 @@ The following material will help you get started making games with Nu -
 
 [Writing a Breakout Game from Scratch with Nu and MMCC](https://github.com/bryanedds/Nu/wiki/Writing-a-Breakout-Game-from-Scratch-with-Nu-and-MMCC)
 
-[Immediate Mode for Games via ImNui](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImNui)
+[Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim)
 
-[Simplest ImNui Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImNui-Example-(Jump-Box))
+[Simplest ImSim Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImSim-Example-(Jump-Box))
 
 [Operator Reference](https://github.com/bryanedds/Nu/wiki/Operator-Reference)
 
