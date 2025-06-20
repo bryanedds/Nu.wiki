@@ -34,15 +34,15 @@ module TemplateFacet =
 
         override this.Register (entity, world) =
             // TODO: optionally implement registration behavior for the faceted entity.
-            world
+            ()
 
         override this.Unregister (entity, world) =
             // TODO: optionally implement unregistration behavior for the faceted entity.
-            world
+            ()
 
         override this.Update (entity, world) =
             // TODO: optionally implement update code for the faceted entity.
-            world
+            ()
 
         override this.Render (entity, world) =
             // TODO: optionally implement rendering code for the faceted entity.
