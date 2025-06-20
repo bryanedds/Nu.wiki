@@ -12,7 +12,7 @@ Let’s start by looking at the `MMCC (Model-Message-Command-Content)` way to im
 
 The full code is as follows (see it on [https://github.com/bryanedds/Nu/blob/master/Projects/Nelmish/Nelmish.fs](https://github.com/bryanedds/Nu/blob/master/Projects/Nelmish/Nelmish.fs)) -
 
-```
+```F#
 namespace Nelmish
 open Prime
 open Nu
@@ -66,7 +66,7 @@ type NelmishDispatcher () =
 
 Let’s step through each part of the code, from the top -
 
-```
+```F#
 // this is our Elm-style model type
 type Model =
     int
@@ -74,7 +74,7 @@ type Model =
 
 Here we have the `Model` type that users may customize to represent their simulant’s ongoing state. Here we use just an `int` to represent the counter value shown by the `Counter` label. If we were to write, say, a custom Text widget, the `Model` type would be a `string` instead of an `int`. You’re not limited to primitive types, however — you may make your model type as sophisticated as you see fit.
 
-```
+```F#
 // this is our Elm-style message type
 type Message =
     | Decrement
@@ -85,7 +85,7 @@ type Message =
 
 This is the `Message` type that represents all possible changes that the `Message` function will handle.
 
-```
+```F#
 // this is our Elm-style game dispatcher
 type NelmishDispatcher () =
     inherit GameDispatcher<Model, Message, Command> (0) // initial model value
@@ -101,7 +101,7 @@ This code does three things -
 
 Let's look at the next bit -
 
-```
+```F#
         // here we handle the Elm-style messages
         override this.Message (model, message, _, _) =
             match message with
@@ -116,7 +116,7 @@ This is the `Message` function itself. All it does is match each message it rece
 
 Good question! Strictly speaking, the Message functions return both a new `Model` as well as a list of signals for processing by `Message` and (here unused) `Command` functions. But since we don't need to generate additional signals, I use the `just` function to automatically pair an empty signal list with the new model value. It’s *just* a little bit of syntactic sugar to keep things readable!
 
-```
+```F#
     // here we describe the content of the game including its one screen, one group, three
     // button entities, and one text control.
     override this.Content (model, _) =
@@ -154,7 +154,7 @@ Screen/
 
 The `Content` function declares that the above hierarchy is instantiated at run-time. Each `Content` clause can also define its respective simulant’s properties and event handlers in a declarative way.
 
-```
+```F#
                 [Content.button "Decrement"
                     [Entity.Position == v3 -88.0f 64.0f 0.0f
                      Entity.Text == "-"
@@ -163,7 +163,7 @@ The `Content` function declares that the above hierarchy is instantiated at run-
 
 Here we have the `Decrement` button’s `Text` property defined as “-”, its `Position` translated up and to the left, and its `ClickEvent` producing the `Decrement` message that was handled above.
 
-```
+```F#
                  Content.button "Increment"
                     [Entity.Position == v3 88.0f 64.0f 0.0f
                      Entity.Text == "+"
@@ -172,7 +172,7 @@ Here we have the `Decrement` button’s `Text` property defined as “-”, its 
 
 Here is the `Increment` button, which produces the `Increment` message.
 
-```
+```F#
                  Content.text "Counter"
                     [Entity.Position == v3 0.0f 0.0f 0.0f
                      Entity.Text := string model
@@ -181,7 +181,7 @@ Here is the `Increment` button, which produces the `Increment` message.
 
 Here we see first use of the `:=` operator. This tells the Text property to sets its value to the result of the expression on the right hand side whenever the result of that expression changes.
 
-```
+```F#
                  if model <> 0 then
                     Content.button "Reset"
                        [Entity.Position == v3 0.0f -64.0f 0.0f
