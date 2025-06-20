@@ -2,7 +2,7 @@ Sometimes people find custom operators to be a stumbling block when using new F#
 
 ### Operators for MMCC
 
-```
+```F#
     /// Define a static property equality.
     let (==) (lens : Lens<'a, 's>) (value : 'a) : DefinitionContent =
         PropertyContent (PropertyContent.make true lens value)
@@ -10,7 +10,7 @@ Sometimes people find custom operators to be a stumbling block when using new F#
 
 The `==` operator will define the property of a simulant as some unchanging value in an MMCC context.
 
-```
+```F#
     /// Define a dynamic property equality.
     let (:=) (lens : Lens<'a, 's>) (value : 'a) : DefinitionContent =
         PropertyContent (PropertyContent.make false lens value)
@@ -18,7 +18,7 @@ The `==` operator will define the property of a simulant as some unchanging valu
 
 The `:=` operator will keep the property of a simulant synchronized with a changing value in an MMCC context. You might think of it like a data binding if you're familiar with MVC or MVVM terminology.
 
-```
+```F#
     /// Define an event signal.
     let (=>) (eventAddress : 'a Address) (signal : Signal) : DefinitionContent =
         EventSignalContent (Address.generalize eventAddress, signal)
@@ -26,7 +26,7 @@ The `:=` operator will keep the property of a simulant synchronized with a chang
 
 The `=>` operator will cause an event to produce a signal (either a Message or a Command) that will be consumed by an MMCC context.
 
-```
+```F#
     /// Define an event handler.
     let (=|>) (eventAddress : 'a Address) (callback : Event<'a, 's> -> Signal) : DefinitionContent =
         EventHandlerContent (PartialEquatable.make (Address.generalize eventAddress) (fun (evt : Event) -> callback (Event.specialize evt) :> obj))
@@ -36,7 +36,7 @@ The `=|>` operator will cause an event to produce a signal (either a Message or 
 
 ### Operators for ImSim
 
-```
+```F#
     /// Specifies a static ImSim argument.
     let (.=) (lens : Lens<'a, 's>) (value : 'a) =
         { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImSim
@@ -50,7 +50,7 @@ These `.=` and `@=` operators are the ImSim equivalent to the MMCC equality oper
 
 ### Operators for Composing Addresses
 
-```
+```F#
         /// Concatenate two addresses of the same type.
         static member (-|-) (address : 'a Address, address2 : 'a Address) : 'a Address = Address.acat address address2
 
@@ -63,7 +63,7 @@ These `.=` and `@=` operators are the ImSim equivalent to the MMCC equality oper
 
 These are the various operators used to conveniently compose new addresses. Generally, if you stick to the MMCC API, you won't have to compose address much yourself.
 
-```
+```F#
     /// Concatenate an address with a simulant's address, forcing the type of first address.
     static member (-->) (address : 'a Address, simulant : #Simulant) =
         if isNull (group :> obj) then Address.anonymize address else acatff address simulant.SimulantAddress
@@ -71,7 +71,7 @@ These are the various operators used to conveniently compose new addresses. Gene
 
 The `-->` operator also has a convenience overload for composing new addresses from simulant handles. You will use this when defining new types of events for your simulants like so -
 
-```
+```F#
     [<RequireQualifiedAccess>]
     module Events =
         let ItemSelect = stoa<string> "Item/Select/Event"
@@ -82,14 +82,14 @@ The `-->` operator also has a convenience overload for composing new addresses f
 
 ### Operator for Constructing Simulant Handles
 
-```
+```F#
     static member (/) (simulant : #Simulant, childName) =
         ...
 ```
 
 The `/` operator overload makes it easy to construct hierarchies of simulant handles like so -
 
-```
+```F#
 [<RequireQualifiedAccess>]
 module Simulants =
     let Gameplay = Game / "Gameplay"
