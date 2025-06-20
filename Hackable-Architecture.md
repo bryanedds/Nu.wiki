@@ -11,7 +11,7 @@ This imparts several benefits for anyone interested in hacking or contributing t
 - Studying Nu fully is a matter of reading the project code from top to bottom like a book
 - Changes to code only ever have downstream effects
 
-While Nu doesn't (currently) provide extensibility by way of a modularized plugin system, it is comparatively simple, for example, to add new rendering capabilities by adding a new case to the [RenderMessage3D](https://github.com/bryanedds/Nu/blob/e45a2355007a240ba0bbf21a03edf8342b8dfe95/Nu/Nu/Render/Renderer3d.fs#L594) type. The resulting compilation errors and warnings serve to guide, to a large extent, the areas of the code that must then be implemented.
+While Nu doesn't (currently) provide extensibility by way of a highty granular plugin system, it is comparatively simple, for example, to add new rendering capabilities by adding a new case to the [RenderMessage3D](https://github.com/bryanedds/Nu/blob/e45a2355007a240ba0bbf21a03edf8342b8dfe95/Nu/Nu/Render/Renderer3d.fs#L594) type. The resulting compilation errors and warnings serve to guide, to a large extent, the areas of the code that must then be implemented.
 
 ### Engine Modification as a User Story
 
