@@ -114,8 +114,6 @@ type Character2dDispatcher () =
             let velocity = World.getBodyLinearVelocity (entity.GetBodyId world) world
             if facingLeft && velocity.X > 1.0f then entity.SetCharacter2dFacingLeft false world
             elif not facingLeft && velocity.X < -1.0f then entity.SetCharacter2dFacingLeft true world
-            else world
-        else world
 
     override this.Render (_, entity, world) =
         let bodyId = entity.GetBodyId world
