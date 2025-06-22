@@ -1,4 +1,4 @@
-The Nu Game Engine is a practical demonstration of research ideas applied to modern game development. It sits in the applied research zone - a hybrid of research and practical application that bridges innovative previously academic concepts with real-world, hands-on functionality.
+The Nu Game Engine is a practical demonstration of research ideas applied to modern game development. It sits in the applied research zone - a hybrid of research and practical application that bridges innovative academic concepts with real-world applicability.
 
 Nu is built on advanced concepts from functional and declarative programming, particularly with its declarative [Model-Message-Command-Content (MMCC) API](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC) and [ImSim API](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim). It uses of F# to deliver its most cutting edge features like gameplay undo and redo, live code reloading, comprehensive testability. These are hallmarks of research-inspired experimentation, showing that cutting-edge theoretical ideas can simplify the traditionally convoluted world of game development.
 
