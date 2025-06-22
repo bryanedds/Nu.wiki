@@ -8,7 +8,7 @@ The Nu Game Engine is not merely an academic toy or a hobbyist experiment. It is
 
 This blend makes Nu particularly exciting for developers who are looking for innovative methods to overcome conventional game development challenges, while also desiring a tool that works today and has a real, tangible impact on production quality.
 
-### A Mature, Functional, 2D and 3D Game Engine written in F#
+### Mature, Functional, 2D and 3D Game Engine written in F#
 
 Let's expand on each of those terms –
 
