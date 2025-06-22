@@ -1,3 +1,13 @@
+The Nu Game Engine is a practical demonstration of research ideas put into production. It sits in the applied research zone — a hybrid that bridges innovative academic concepts with real-world, hands-on functionality.
+
+On one end of the spectrum, pure research projects are often proofs-of-concept that test novel ideas and theoretical approaches without necessarily providing a polished, deployable product. Nu is built on those advanced theories from functional programming, particularly with its declarative Model-Message-Command-Content (MMCC) and ImSim approaches. Its use of F#, and its innovative features like live code reloading and gameplay undo and redo. These are hallmarks of research-inspired experimentation, showing that cutting-edge theoretical ideas can simplify the traditionally convoluted world of game development.
+
+Other game engines tend to favor established, often imperative or object-oriented paradigms that are battle-tested in commercial game development. Unlike those, Nu Game Engine bucks industry norms by adopting a functional and declarative style that not only pushes the envelope in game engine design but also delivers a tool that’s usable in real-world environments. Its demos and even commercial projects like Omni Blade attest to this. Yet while Nu is steeped in concepts that might typically reside in academic research, it has matured into a full-fledged, production-ready game engine.
+
+The Nu Game Engine is not merely an academic toy or a fleeting experiment. It is a robust, battle-tested artifact that offers proof that research ideas — especially those rooted in modern programming methodologies — can be successfully harnessed to create a practical, high-quality game engine. It straddles the line by being both a platform for experimentation and a tool for actual development, placing it firmly in the applied research niche rather than on the far ends of a pure research.
+
+This blend makes Nu particularly exciting for developers who are looking for innovative methods to overcome conventional game development challenges, while also desiring a tool that works today and has a real, tangible impact on production quality.
+
 ### A Mature, Functional, 2D and 3D Game Engine written in F#
 
 Let's expand on each of those terms –
