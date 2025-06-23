@@ -6,7 +6,6 @@ It requires that a binlog is generated first. To do so, run `dotnet build --no-i
 #r "FSharp.Compiler.Service"
 #r "nuget: MSBuild.StructuredLogger"
 #r "System.Drawing"
-
 #r "nuget: GiGraph.Dot"
 
 open System.IO
