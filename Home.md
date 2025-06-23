@@ -30,6 +30,8 @@ The following material will help you get started making games with Nu -
 
 [Entity Structure Propagation (Prefab‐Like Behavior)](https://github.com/bryanedds/Nu/wiki/Entity-Structure-Propagation-(Prefab%E2%80%90Like-Behavior))
 
+[Frame-Based Behavior with Coroutines](https://github.com/bryanedds/Nu/wiki/Frame%E2%80%90Based-Behavior-with-Coroutines)
+
 [Things We Recommend be Built on Top of Nu's API (Networking, AI, etc)](https://github.com/bryanedds/Nu/wiki/Things-We-Recommend-be-Built-on-Top-of-Nu's-API-(Networking,-AI,-etc))
 
 [Additional Resources](https://github.com/bryanedds/Nu/wiki/Additional-Resources)
