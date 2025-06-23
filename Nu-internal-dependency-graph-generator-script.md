@@ -50,7 +50,6 @@ let hslToRgb (h, s, l) =
             r, g, b
     int (255. * r), int (255. * g), int (255. * b)
 
-
 /// Create a text file with the F# compiler arguments scrapped from a binary log file.
 /// Run `dotnet build --no-incremental -bl` to create the binlog file.
 /// The --no-incremental flag is essential for this scraping code.
