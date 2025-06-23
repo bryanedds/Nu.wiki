@@ -27,9 +27,7 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
     do! World.playSound 1.0f Assets.Default.Sound } // because we're already cancelled, this last line never happens!
 ```
 
-### Explanation of the Example
-
-The provided example demonstrates how to sequence a set of time-sensitive actions using Nu's Coroutine system while conditionally reacting to the game world’s state. Here's a step-by-step breakdown:
+### Explanation
 
 1. **Launching with a World Predicate:**
 
