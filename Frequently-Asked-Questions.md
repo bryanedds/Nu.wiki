@@ -1,8 +1,6 @@
 # Nu Game Engine FAQ (new!)
 
-### How Nu Works
-
-"At one point, you mentioned Nu's dispatchers were 'stateless'? How does Nu as a stateless game engine actually work?"
+### At one point, you mentioned Nu's dispatchers were 'stateless'? How does Nu as a stateless game engine actually work?
 
 Firstly, Nu isn't stateless at all; Nu is functional, in that, at least in non-Imperative mode, its publicly exposed values are immutable. You see, all values in a Nu game, even those used by entity / simulant properties, are immutable and reside somewhere in a World value. That's why almost all of Nu's operations take a World value and produce a potentially new updated World value. However, when releasing the game, you can flip the Imperative flag to true and Nu will use logic that mutates those world-attached value instead in most cases.
 
@@ -11,3 +9,7 @@ While Nu is not stateless, its Dispatchers and Facet types are. Dispatchers and 
 The 'crank the world' pattern works recursively as well, allowing an outer 'world' to contain any number of inner 'worlds' each with the own type definition and specific sets of local values. We use this approach along with a form of encapsulation known as data abstraction in order to cleanly build Nu out of even simpler pieces while enforcing the sometimes subtle invariants each 'subworld' needs to maintain.
 
 There are ways to write functional programs other than 'crank the world' style, but Nu uses this approach because it's the simplest, most understandable, and most performant way to write functional programs that, with additional logic combined  with data abstraction, can be transparently given imperative semantics whenever needed. Even outside of Imperative mode, Nu internally uses the purely imperative Aether and Jolt physics engine while using an even more interesting technique internally to outwardly maintain referential transparency.
+
+### Why Should I use Commands in MMCC since Messages can do everything?
+
+If you side-effect the world in a Message method in a way that changes the property of the model you're currently handling a message for, the model value returned from the Message will overwrite the property changes from the side-effect. This can sometimes be bothersome to debug. This is why you should use commands if the signal doesn't transform the model - this issue cannot arise in a Command method.
