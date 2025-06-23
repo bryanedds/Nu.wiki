@@ -49,8 +49,8 @@ let hslToRgb (h, s, l) =
             let b = hueToRgb v1 v2 (h - 1./3.)
             r, g, b
     int (255. * r), int (255. * g), int (255. * b)
-    
-    
+
+
 /// Create a text file with the F# compiler arguments scrapped from a binary log file.
 /// Run `dotnet build --no-incremental -bl` to create the binlog file.
 /// The --no-incremental flag is essential for this scraping code.
@@ -60,21 +60,19 @@ let mkCompilerArgsFromBinLog file =
 
     let projectName =
         build.Children
-        |> Seq.choose (
-            function
-            | :? Project as p -> Some p.Name
-            | _ -> None
-        )
+        |> Seq.choose
+            (function
+             | :? Project as p -> Some p.Name
+             | _ -> None)
         |> Seq.distinct
         |> Seq.exactlyOne
 
     let message (fscTask: FscTask) =
         fscTask.Children
-        |> Seq.tryPick (
-            function
-            | :? Message as m when m.Text.Contains "fsc" -> Some m.Text
-            | _ -> None
-        )
+        |> Seq.tryPick
+            (function
+             | :? Message as m when m.Text.Contains "fsc" -> Some m.Text
+             | _ -> None)
 
     let mutable args = None
 
@@ -84,8 +82,7 @@ let mkCompilerArgsFromBinLog file =
             match fscTask.Parent.Parent with
             | :? Project as p when p.Name = projectName -> args <- message fscTask
             | _ -> ()
-        | _ -> ()
-    )
+        | _ -> ())
 
     match args with
     | None -> failwith "Could not process the binlog file. Did you build using '--no-incremental'?"
@@ -93,7 +90,6 @@ let mkCompilerArgsFromBinLog file =
         let content =
             let idx = args.IndexOf "-o:"
             args.Substring(idx)
-
         content
 
 let log = mkCompilerArgsFromBinLog "Nu/Nu/msbuild.binlog"
@@ -112,7 +108,6 @@ let checkProjectResults =
   
 let uses = checkProjectResults.GetAllUsesOfAllSymbols()
 
-
 do
     let graph = DotGraph(directed = true)
     graph.Layout.Direction <- DotLayoutDirection.TopToBottom
@@ -122,24 +117,23 @@ do
     graph.Subgraphs.AddWithNodes(DotRank.Same, ["ImGui"; "Reflection"; "Assimp"]) |> ignore
 
     let deps =
-        [ for usage in uses do
-              if usage.Symbol.Assembly.SimpleName = "Nu" then
-                  match usage.Symbol.DeclarationLocation with
-                  | Some location ->
-                      if usage.FileName <> location.FileName then
-                          let usageDir = Path.GetDirectoryName(usage.FileName)
-                          let declarationDir = Path.GetDirectoryName(location.FileName)
-                          if declarationDir <> "Core"
-                            && usageDir <> "" && declarationDir <> ""
-                            && usageDir <> declarationDir
-                            && not usage.IsFromOpenStatement then
-                              {| usage = usage.FileName
-                                 declaration = location.FileName
-                                 usageDir = usageDir
-                                 declarationDir = declarationDir |}
+        [for usage in uses do
+            if usage.Symbol.Assembly.SimpleName = "Nu" then
+                 match usage.Symbol.DeclarationLocation with
+                 | Some location ->
+                     if usage.FileName <> location.FileName then
+                         let usageDir = Path.GetDirectoryName(usage.FileName)
+                         let declarationDir = Path.GetDirectoryName(location.FileName)
+                         if  declarationDir <> "Core" &&
+                             usageDir <> "" && declarationDir <> "" &&
+                             usageDir <> declarationDir &&
+                             not usage.IsFromOpenStatement then
+                             {|usage = usage.FileName
+                               declaration = location.FileName
+                               usageDir = usageDir
+                               declarationDir = declarationDir|}
                       else ()
-                  | None -> ()
-        ]
+                  | None -> ()]
 
     (deps |> List.map _.declarationDir) @ (deps |> List.map _.usageDir)
     |> List.distinct
@@ -159,12 +153,9 @@ do
                 let r, g, b =
                     if dep.usageDir = "World"
                     then 96, 96, 96
-                    else
-                        hslToRgb (float (System.Random(dep.usageDir.GetHashCode()).Next(360)), 0.5, 0.5)
+                    else eDir.GetHashCode()).Next(360)), 0.5, 0.5)
                 Color.FromArgb(r, g, b)
-            edge.Color <- DotColorDefinition.op_Implicit(color)
-            ) |> ignore<DotEdge>
-        )
+            edge.Color <- DotColorDefinition.op_Implicit(color)) |> ignore<DotEdge>)
 
     graph.SaveToFile("deps.dot")
 ```
