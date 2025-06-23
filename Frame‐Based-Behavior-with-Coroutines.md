@@ -68,7 +68,7 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
    ```
    
    - After the loop, the coroutine pauses again for 10 frames, allowing a brief period of inactivity or synchronization.
-   - Following the delay, an arbitrary action is executed—logging the message "Wheee!". This is done through a lambda expression, demonstrating that the coroutine can seamlessly integrate any custom effect or side-effect, not just those related to gameplay timing.
+   - Following the delay, an arbitrary action is executed - logging the message "Wheee!". This is done through a lambda expression, demonstrating that the coroutine can seamlessly integrate any custom effect or side-effect, not just those related to gameplay timing.
 
 5. **Cancellation and Unreachable Code:**
 
