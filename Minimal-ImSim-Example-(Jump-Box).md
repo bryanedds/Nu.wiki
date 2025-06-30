@@ -40,7 +40,7 @@ Here we give our user-defined property lens a default value of 0.
 
 ```F#
     // here we define the game's behavior
-    override this.Process (jumpBox, world) =
+    override this.Process (game, world) =
 ```
 
 Instead of defining our game behavior by overriding the Update method (or Message and Command methods like in MMCC), we override the Process method as such.
@@ -65,7 +65,7 @@ Here is a 2D block and like with MMCC, we see how we have an equality operator u
         let (boxBodyId, results) = World.doBox2d "Box" [Entity.Position .= v3 128.0f 64.0f 0.0f] world
         for result in results do
             match result with
-            | BodyPenetrationData _ -> jumpBox.Collisions.Map inc world
+            | BodyPenetrationData _ -> game.Collisions.Map inc world
             | _ -> ()
 ```
 
@@ -73,19 +73,29 @@ Here we declare a box that can be propelled off of the block. A box is a dynamic
 
 ```F#
         // declare a control panel
-        World.beginPanel "Panel" [Entity.Position .= v3 -128.0f 0.0f 0.0f; Entity.Layout .= Flow (FlowDownward, FlowUnlimited)] world
-        World.doText "Collisions" [Entity.Text @= "Collisions: " + string (jumpBox.GetCollisions world)] world
-        let jump = World.doButton "Jump!" [Entity.EnabledLocal @= World.getBodyGrounded boxBodyId world; Entity.Text .= "Jump!"] world
-        if jump then World.jumpBody false 8.0f boxBodyId world
-        World.doFillBar "FillBar" [Entity.Fill @= single (jumpBox.GetCollisions world) / 10.0f] world
-        if jumpBox.GetCollisions world >= 10 then World.doText "Full!" [Entity.Text .= "Full!"] world
-        World.endPanel world
+        let layout = Flow (FlowDownward, FlowUnlimited)
+        World.beginPanel "Panel" [Entity.Position .= v3 -128.0f 0.0f 0.0f; Entity.Layout .= layout] world
+
+        // declare a collision counter
+        let collisions = game.GetCollisions world
+        World.doText "Collisions" [Entity.Text @= "Collisions: " + string collisions] world
+
+        // declare a jump button
+        let canJump = World.getBodyGrounded boxBodyId world
+        if World.doButton "Jump!" [Entity.EnabledLocal @= canJump; Entity.Text .= "Jump!"] world then
+            World.jumpBody false 8.0f boxBodyId world
+
+        // declare the a bar the fills based on up to 10 collisions and a text that displays when the bar is full
+        World.doFillBar "FillBar" [Entity.Fill @= single collisions / 10.0f] world
+        if collisions >= 10 then
+            World.doText "Full!" [Entity.Text .= "Full!"] world
 ```
 
 Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked applies a linear impulse to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full. Here we see the use of the other ImSim dynamic equality operator, `@=`. I call it the plug operator because it plugs the value into the given property for the lifetime of the simulant rather than just when initializing like the `.=` operator.
 
 ```F#
-        // finish declaring group and screen
+        // finish declaring the control panel, group, and screen
+        World.endPanel world
         World.endGroup world
         World.endScreen world
 ```
