@@ -48,7 +48,7 @@
 
 ![image](https://github.com/user-attachments/assets/7b820b58-f725-4a7e-86a6-4b176b582ac8)
 
-18. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen, such as this Gameplay screen, is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. Like `Scenes` in Unity, you can save individual Groups to `*.nugroup` files and load any number of them at the same time. Go ahead and click the Group selection dropdown like so and you can see the other Group available for editing, `Scene`. Select that group now.
+18. On the left side, you will see the editable entity hierarchy. At the top is the Group selection dropdown. In Nu, each game is composed of screens (you've already seen the Title screen and now you're in the Gameplay screen). And each Screen, such as this Gameplay screen, is composed of Groups. In Nu, a Group is just a collection of related Entities, similar to what's known as a 'Scene' in other game engines like Unity. Click the Group selection dropdown like so and you can see the other Group available for editing, `Scene`. Select that group now.
 
 ![image](https://github.com/user-attachments/assets/a2540e91-dbc0-4950-bac3-f982b8a9e541)
 
