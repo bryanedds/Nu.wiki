@@ -1,9 +1,5 @@
 # Nu Game Engine FAQ (new!)
 
-## Why Should I use Commands in MMCC since Messages can do everything?
-
-If you side-effect the world in a Message method in a way that changes the property of the model you're currently handling a message for, the model value returned from the Message will overwrite the property changes from the side-effect. This can sometimes be bothersome to debug. This is why you should use commands if the signal doesn't transform the model - this issue cannot arise in a Command method.
-
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
 STOP. Don't do this. Nu is already abstract - it doesn't need additional layers of abstraction for general use!
@@ -13,3 +9,7 @@ Our more curious users tend to want to glom on additional abstractions they thin
 https://github.com/bryanedds/Nu/blob/46faeb4b7a6dfd2de8effd168b2b989bf991eb7e/Projects/Omni%20Blade/Core/Data.fs#L583-L703
 
 https://github.com/bryanedds/Nu/blob/omni-blade/Projects/Omni%20Blade/Field/Field.fs#L757-L1138
+
+## Why Should I use Commands in MMCC since Messages can do everything?
+
+If you side-effect the world in a Message method in a way that changes the property of the model you're currently handling a message for, the model value returned from the Message will overwrite the property changes from the side-effect. This can sometimes be bothersome to debug. This is why you should use commands if the signal doesn't transform the model - this issue cannot arise in a Command method.
