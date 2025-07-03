@@ -34,6 +34,8 @@ The following material will help you get started making games with Nu -
 
 [Things We Recommend be Built on Top of Nu's API (Networking, AI, etc)](https://github.com/bryanedds/Nu/wiki/Things-We-Recommend-be-Built-on-Top-of-Nu's-API-(Networking,-AI,-etc))
 
+[Frequently Asked Questions](https://github.com/bryanedds/Nu/wiki/Frequently-Asked-Questions) - New!
+
 [Additional Resources](https://github.com/bryanedds/Nu/wiki/Additional-Resources)
 
 # Detailed Material
