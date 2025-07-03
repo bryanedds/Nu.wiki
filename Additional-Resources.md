@@ -1,10 +1,6 @@
-### Nu Game Engine FAQ (new!)
-
-[Frequently Asked Questions](https://github.com/bryanedds/Nu/wiki/Frequently-Asked-Questions)
-
 ### Vsynchronicity Blog
 
-Our blog about Nu Game Engine and adjacent topics -
+Bryan's blog about Nu Game Engine and adjacent topics -
 
 [vsynchronicity.com](https://vsynchronicity.wordpress.com/)
 
