@@ -6,9 +6,13 @@ Bryan's blog about Nu Game Engine and adjacent topics -
 
 ### Key Resources on Optimizing Rendering with Nvidia Nsight -
 
+In order of recommending viewing -
+
 https://gdcvault.com/browse/gdc-19/play/1026202
 
 https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/
+
+https://developer.nvidia.com/blog/optimizing-vk-vkr-and-dx12-dxr-applications-using-nsight-graphics-gpu-trace-advanced-mode-metrics/
 
 ### Additional Tools
 
