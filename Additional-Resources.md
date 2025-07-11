@@ -4,6 +4,12 @@ Bryan's blog about Nu Game Engine and adjacent topics -
 
 [vsynchronicity.com](https://vsynchronicity.wordpress.com/)
 
+### Key Resources on Optimizing Rendering with Nvidia Nsight -
+
+https://gdcvault.com/browse/gdc-19/play/1026202
+
+https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/
+
 ### Additional Tools
 
 Recommended 2D tile editor for Nu, Tiled -
