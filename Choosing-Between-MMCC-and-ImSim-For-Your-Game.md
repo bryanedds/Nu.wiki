@@ -1,5 +1,3 @@
-# A Significant Decision
-
 The first significant development decision you'll probably make with Nu is whether to create an MMCC Game project or an ImSim Game project. Exactly which project you should use can sometimes be unclear. Our guidance is as such -
 
 # When To Consider MMCC
