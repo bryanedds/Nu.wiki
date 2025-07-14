@@ -22,6 +22,6 @@ Finally, if you regret your choice later in the project, the two APIs are design
 
 # Choosing Between Game Template and Empty Template
 
-As you've noticed, there's another decision to be made. And that is whether to use a Game template or an Empty template. The Game templates includes all the code and files for a Nu game with a fully articulated, multi-screen life-cycle. If you're ready to make a commercially releasable game title, it's recommended you use a Game template to get you started quickly and provide good examples of how to make your own additional screens and screen flow.
+As you my notice, there's another decision to be made when choosing a new project type in Gaia; that is whether to use a Game template or an Empty template. The Game templates includes all the code and files for a Nu game with a fully articulated, multi-screen life-cycle. If you're ready to make a commercially releasable game title, it's recommended you use a Game template to get you started quickly and provide good examples of how to make your own additional screens and screen flow.
 
 However, if you just want to play around with and quickly learn either of the APIs with a potential throwaway project, you can choose an Empty template. Alternatively, you can also choose an Empty template if you want complete and full control of the Nu Game Engine as defined by your exact needs and / or desires.
