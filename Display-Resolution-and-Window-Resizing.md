@@ -12,4 +12,4 @@ You can change `DisplayVirtualResolution` and `DisplayScalar` in App.config like
 </configuration>
 ```
 
-Currently, `DisplayScalar` can only be set to an integer value.
+Currently, `DisplayScalar` can only be set to an integer value. When you resize the window in Nu, you're actually just changing the `DisplayScalar`.
