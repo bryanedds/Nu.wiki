@@ -6,8 +6,6 @@ The following material will help you get started making games with Nu -
 
 [Getting Started with Nu](https://github.com/bryanedds/Nu/wiki/Getting-Started-with-Nu)
 
-[Display Resolution and Window Resizing](https://github.com/bryanedds/Nu/wiki/Display-Resolution-and-Window-Resizing)
-
 [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC)
 
 [Simplest MMCC Example (Nelmish)](https://github.com/bryanedds/Nu/wiki/Simplest-MMCC-Example-(Nelmish))
@@ -17,6 +15,8 @@ The following material will help you get started making games with Nu -
 [Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim)
 
 [Simplest ImSim Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImSim-Example-(Jump-Box))
+
+[Display Resolution and Window Resizing](https://github.com/bryanedds/Nu/wiki/Display-Resolution-and-Window-Resizing)
 
 [Operator Reference](https://github.com/bryanedds/Nu/wiki/Operator-Reference)
 
