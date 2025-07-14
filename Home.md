@@ -6,7 +6,7 @@ The following material will help you get started making games with Nu -
 
 [Getting Started with Nu](https://github.com/bryanedds/Nu/wiki/Getting-Started-with-Nu)
 
-[Choosing Between MMCC or ImSim for Your Game](https://github.com/bryanedds/Nu/wiki/Choosing-Between-MMCC-and-ImSim-For-Your-Game)
+[Choosing Between MMCC and ImSim for Your Game](https://github.com/bryanedds/Nu/wiki/Choosing-Between-MMCC-and-ImSim-For-Your-Game)
 
 [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC)
 
