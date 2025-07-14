@@ -1,4 +1,4 @@
-Nu has a concept of `virtual resolution`. Virtual resolution represents the actual 2D coordinates of the display area, which is independent of window size. The resulting display resolution is defined as `DisplayVirtualResolution * DisplayScalar`. This is also the default window size.
+Nu has a concept of `virtual resolution`. Virtual resolution represents the actual 2D coordinates of the display area, which is independent of window size. The resulting display resolution is defined as `DisplayVirtualResolution * DisplayScalar`, which default to `[640 360]` and `2`, respectively. The resulting display resolution is also the default window size. When you resize the window in Nu, you're actually just changing the `DisplayScalar`.
 
 You can change `DisplayVirtualResolution` and `DisplayScalar` in App.config like so -
 
@@ -7,9 +7,9 @@ You can change `DisplayVirtualResolution` and `DisplayScalar` in App.config like
 <configuration>
   <appSettings>
     <add key="DisplayVirtualResolution" value="[320 180]" />
-    <add key="DisplayScalar" value="2" />
+    <add key="DisplayScalar" value="3" />
   </appSettings>
 </configuration>
 ```
 
-Currently, `DisplayScalar` can only be set to an integer value. When you resize the window in Nu, you're actually just changing the `DisplayScalar`.
+Currently, `DisplayScalar` can only be set to an integer value.
