@@ -28,7 +28,7 @@
 
 ![image](https://github.com/user-attachments/assets/03dadd0a-6c9c-4d48-906a-b717e28534b6)
 
-12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game` using the MMCC Game project. Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
+12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game` using the MMCC Game project (learn more about new project types [here](https://github.com/bryanedds/Nu/wiki/Choosing-Between-MMCC-and-ImSim-For-Your-Game)). Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
 13. If using Visual Studio, you will be prompted to reload the solution with the newly-created project. Confirm this request.
 
