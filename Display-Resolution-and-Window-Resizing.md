@@ -9,7 +9,7 @@ You can control the window size at start-up by changing the `DisplayScalar` in A
 </configuration>
 ```
 
-Currently, Nu's window can be resized only by a multiple of the `Constants.Render.DisplayVirtualResolution`.
+Nu has a concept of **virtual resolution**. Virtual resolution represents the actual 2D coordinates of the display area, which is independent of window size. Currently, Nu's window can be resized only by a multiple of the `Constants.Render.DisplayVirtualResolution`. This 
 
 You can override the virtual resolution by adding a `DisplayVirtualResolution` entry in your project's App.config like so -
 
