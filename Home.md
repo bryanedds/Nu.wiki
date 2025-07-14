@@ -46,9 +46,9 @@ The following material will help you get started making games with Nu -
 
 [Hackable Architecture](https://github.com/bryanedds/Nu/wiki/Hackable-Architecture)
 
-[Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
-
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
+
+[Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
 
 [Defining MMCC Model Types Effectively](https://github.com/bryanedds/Nu/wiki/Defining-MMCC-Model-Types-Effectively)
 
