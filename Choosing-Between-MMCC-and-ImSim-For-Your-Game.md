@@ -20,7 +20,7 @@ Technically, you can make any type of game with either approach, but some types 
 
 Finally, if you regret your choice later in the project, the two APIs are designed to make porting to one another extremely straight-forward. So don't fret too much before landing on one. Again, if you can't choose, just go with ImSim.
 
-# Choosing Between Game Template and Empty Template
+# Choosing Between a Game Project and an Empty Project
 
 As you my notice, there's another decision to be made when choosing a new project type in Gaia; that is whether to use a Game template or an Empty template. The Game templates includes all the code and files for a Nu game with a fully articulated, multi-screen life-cycle. If you're ready to make a commercially releasable game title, it's recommended you use a Game template to get you started quickly and provide good examples of how to make your own additional screens and screen flow.
 
