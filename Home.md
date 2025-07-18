@@ -6,17 +6,19 @@ The following material will help you get started making games with Nu -
 
 [Getting Started with Nu](https://github.com/bryanedds/Nu/wiki/Getting-Started-with-Nu)
 
-[Choosing Between MMCC and ImSim for Your Game](https://github.com/bryanedds/Nu/wiki/Choosing-Between-MMCC-and-ImSim-For-Your-Game)
+[Choosing Between ImSim and MMCC for Your Game](https://github.com/bryanedds/Nu/wiki/Choosing-Between-ImSim-and-MMCC-For-Your-Game)
+
+[Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim)
+
+[Simplest ImSim Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImSim-Example-(Jump-Box))
+
+[Writing a Breakout Game from Scratch with Nu and ImSim](https://github.com/bryanedds/Nu/wiki/Writing-a-Breakout-Game-from-Scratch-with-Nu-and-ImSim)
 
 [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC)
 
 [Simplest MMCC Example (Nelmish)](https://github.com/bryanedds/Nu/wiki/Simplest-MMCC-Example-(Nelmish))
 
 [Writing a Breakout Game from Scratch with Nu and MMCC](https://github.com/bryanedds/Nu/wiki/Writing-a-Breakout-Game-from-Scratch-with-Nu-and-MMCC)
-
-[Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim)
-
-[Simplest ImSim Example (Jump Box)](https://github.com/bryanedds/Nu/wiki/Minimal-ImSim-Example-(Jump-Box))
 
 [Display Resolution and Window Resizing](https://github.com/bryanedds/Nu/wiki/Display-Resolution-and-Window-Resizing)
 
