@@ -1,4 +1,4 @@
-The first significant development decision you'll probably make with Nu is whether to create an MMCC project or an ImSim project. Which project you should use can sometimes be unclear. Our guidance is as such -
+The first significant development decision you'll probably make with Nu is whether to create an ImSim project or an MMCC project. Which project you should use can sometimes be unclear. Our guidance is as such -
 
 # When To Consider MMCC
 
