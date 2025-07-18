@@ -1,4 +1,4 @@
-Once you have one or more dispatchers that you've created working as intended, you might notice that they share some common behavior you would like to factor out so it can be reused elsewhere. This is what Nu's Facet type is for. Because Facets exist to augment common behavior across entities, they do not use the MMCC programming model but rather the Classic Nu programming model. Some example facets that come with the game engine are here -
+Once you have one or more dispatchers that you've created working as intended, you might notice that they share some common behavior you would like to factor out so it can be reused elsewhere. This is what Nu's Facet type is for. Because Facets exist to augment common behavior across entities, they do not use either the ImSim nor MMCC programming model, but rather the Classic Nu programming model. Some example facets that come with the game engine are here -
 
 https://github.com/bryanedds/Nu/blob/master/Nu/Nu/World/WorldFacets.fs
 
