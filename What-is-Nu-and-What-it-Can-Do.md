@@ -1,6 +1,6 @@
 The Nu Game Engine is a practical demonstration of research ideas applied to modern game development. It sits in the applied research zone - a hybrid of research and practical application that bridges innovative academic concepts with real-world applicability.
 
-Nu is built on advanced concepts from functional and declarative programming, particularly with its declarative [Model-Message-Command-Content (MMCC) API](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC) and [ImSim API](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim). It uses of F# to deliver its most cutting edge features like gameplay undo and redo, live code reloading, comprehensive testability. These are hallmarks of research-inspired experimentation, showing that cutting-edge theoretical ideas can simplify the traditionally convoluted world of game development.
+Nu is built on advanced concepts from functional and declarative programming, particularly with its declarative [ImSim API](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim) and [Model-Message-Command-Content (MMCC) API](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC). Nu uses F# to deliver its most cutting edge features like gameplay undo and redo, live code reloading, comprehensive testability. These are hallmarks of research-inspired experimentation, showing that cutting-edge theoretical ideas can simplify the traditionally convoluted world of game development.
 
 Other game engines tend to favor established, often imperative or object-oriented paradigms that are battle-tested in commercial game development. Unlike those, Nu Game Engine bucks industry norms by adopting a functional and declarative approaches that not only pushes the envelope in game engine design but also delivers a tool that’s usable in real-world environments. Its demos and even commercial projects like [Omni Blade](https://store.steampowered.com/app/3089800/Omni_Blade/) attest to this. Yet while Nu is steeped in concepts that might typically reside in academic research, it has matured into a full-fledged, production-ready game engine.
 
@@ -14,7 +14,7 @@ Let's expand on each of those terms –
 
 `Mature`
 
-Nu is mature and exposes multiple levels of programmability depending on your performance needs. For high-level programming, there’s the MVU-like declarative MMCC programming API. Alternatively, there's the ImGui-inspired declarative ImSim API. Below that, there's the classic Nu API where everything is done with manual world and entity transformations, with fine-grained render calls exposed directly.
+Nu is mature and exposes multiple levels of programmability depending on your performance needs. For high-level programming, there’s the ImGui-inspired declarative ImSim API. Alternatively, there's the MVU-like declarative MMCC programming API. Below that, there's the classic Nu API where everything is done with manual world and entity transformations, with fine-grained render calls exposed directly.
 
 There is a 2D tile map system that utilizes `Tiled#`, a 3D terrain system, 2D physics via `Aether Physics`, and 3D physics via `Jolt`. 2D and deferred physically-based 3D rendering are done with cross-platform `OpenGL 4.1`. Audio and other IO systems are handled in a cross-platform way with `SDL2`. There is also an asset management system via `AssetGraph` to make sure your game can run on memory-constrained devices such as mobile. There is a declarative special effects system called, appropriately enough, `EffectSystem`, as well as an efficient `ParticleSystem`, and a threaded 3D model animation system. On top of everything, there is a built-in WYSIWYG editor with live content and hot code reloading called Gaia which can undo and redo gameplay for advanced development and debugging scenarios.
 
@@ -30,15 +30,9 @@ Nu is not a code library. It is a game software framework. Thus, it sets up spec
 
 We know what F# is, so why use it? First, because of its cross-platform nature. Nu runs on .NET as well as Mono for portability to Linux and other platforms. Beyond that, F# is probably the best mainstream language available for writing a cross-platform functional game engine. Unlike Clojure, F#’s static type system makes the code easier to reason about and potentially more efficient. Unlike Scala, F# offers a simple and easy-to-use semantic model. Unlike Haskell, you get an intuitive and a well-tooled debugging experience, with no need babysit effects / monads / etc. Unlike JVM languages generally, F# allows us to code and debug with Visual Studio. Finally, game developers likely have more familiarity with the .NET ecosystem than the JVM, so that leverage is at hand.
 
-### Model-View-Update via `MMCC`
+### Declarative Game Programming via `ImSim` and `MMCC`
 
-I have said many times that Model-View-Update (or `MVU`) is the 'killer app' of functional programming. Until MVU came along, most arguments about the benefits of functional programming resided primarily in the space of the theoretical. But when Elm introduced the world to MVU with its incredibly clean authoring form factor, the space of discussion changed forever.
-
-With Nu's generalization of `MVU` via `MMCC` (Model-Message-Command-Content), it is the first and still only practical game engine positioned to bring the killer benefits of this declarative development form factor to game developers.
-
-### Immediate Mode Programming via `ImSim`
-
-While MMCC might be better in a larger engineering team environment given its total game logic and simulation separation, smaller teams and individuals may prefer the new alternate high-level API called `ImSim` (formerly called ImNui). It provides for a more inline, procedural style of game development similar to ImGui but without its restrictions.
+We provide high-level API called `ImSim` (formerly called ImNui) that provides a declarative-procedural style of game development similar to ImGui - but without its many restrictions. Additionally, for turn-based games, our `MMCC` API provides a declarative-functional style of game development similar to MVU and The Elm Architecture. We provide more details for ImSim [Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim) and MMCC [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC).
 
 ### 'Clarity is King' Rendering Philosophy
 
