@@ -1,5 +1,22 @@
 Sometimes people find custom operators to be a stumbling block when using new F# APIs. We have worked hard to try to minimize the amount of custom operators users need to learn to use Nu. However, in order to make the API practical to succinctly author code with, we had to keep some. Here's a cheat-sheet of Nu's operators, starting with the operators you should familiarize yourself with first.
 
+### Operators for ImSim
+
+```F#
+    /// Specifies a static ImSim argument.
+    let (.=) (lens : Lens<'a, 's>) (value : 'a) =
+        { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImSim
+```
+The `.=` operator will define the property of a simulant as some unchanging value in an ImSim context.
+
+```F#
+    /// Specifies a dynamic ImSim argument.
+    let (@=) (lens : Lens<'a, 's>) (value : 'a) =
+        { ArgStatic = false; ArgLens = lens; ArgValue = value } : 's ArgImSim
+```
+
+The `@=` operator will keep the property of a simulant synchronized with a changing value in an ImSim context. You might think of it like a data binding if you're familiar with MVC or MVVM terminology.
+
 ### Operators for MMCC
 
 ```F#
@@ -33,20 +50,6 @@ The `=>` operator will cause an event to produce a signal (either a Message or a
 ```
 
 The `=|>` operator will cause an event to produce a signal (either a Message or a Command) that will be consumed by an MMCC context. Additionally, it allows the `Event<'a, 's>` value or its data to be passed into the constructed signal.
-
-### Operators for ImSim
-
-```F#
-    /// Specifies a static ImSim argument.
-    let (.=) (lens : Lens<'a, 's>) (value : 'a) =
-        { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImSim
-
-    /// Specifies a dynamic ImSim argument.
-    let (@=) (lens : Lens<'a, 's>) (value : 'a) =
-        { ArgStatic = false; ArgLens = lens; ArgValue = value } : 's ArgImSim
-```
-
-These `.=` and `@=` operators are the ImSim equivalent to the MMCC equality operators.
 
 ### Operators for Composing Addresses
 
