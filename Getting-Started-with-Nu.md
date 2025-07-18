@@ -28,7 +28,7 @@
 
 ![image](https://github.com/user-attachments/assets/03dadd0a-6c9c-4d48-906a-b717e28534b6)
 
-12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game` using the MMCC Game project (learn more about new project types [here](https://github.com/bryanedds/Nu/wiki/Choosing-Between-MMCC-and-ImSim-For-Your-Game)). Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
+12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game` using the ImSim Game project (learn more about new project types [here](https://github.com/bryanedds/Nu/wiki/Choosing-Between-ImSim-and-MMCC-For-Your-Game)). Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
 13. If using Visual Studio, you will be prompted to reload the solution with the newly-created project. Confirm this request.
 
@@ -66,6 +66,6 @@
 
 When you leave the Gameplay screen (or editor), the entities in that group will be as you left them.
 
-To learn more about how to actually start building a game in MMCC, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Breakout MMCC`, `Blaze Vector MMCC`, then `Twenty 48`. Be sure to read the MMCC tutorial here first, tho - https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC
-
 To learn more about building a game in ImSim, check out `Jump Box`, `Breakout ImSim`, `Blaze Vector ImSim`, then `Terra Firma`. Read the ImSim tutorial here - https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim
+
+To learn more about how to actually start building a game in MMCC, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Breakout MMCC`, `Blaze Vector MMCC`, then `Twenty 48`. Be sure to read the MMCC tutorial here first, tho - https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC
