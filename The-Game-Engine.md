@@ -18,7 +18,13 @@ Let’s break down what each of Nu’s of these types represent in detail.
 
 ### The Game
 
-The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. In an MMCC context, by defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
+The Game is a one-of-a-kind simulant that is used to describe how your game's various screens hook together. In an ImSim context, you set whether the currently defined screen should be selected by passing a boolean to the second argument of the World.beginScreen function like so -
+
+```F#
+let results = World.beginScreen<GameplayDispatcher> Simulants.Gameplay.Name (myGame = Gameplay) (Dissolve (Constants.Dissolve.Default, None)) [] world
+```
+
+In an MMCC context, by defining the game's DesiredScreen property based on the game's model value, you can direct the engine to transition among its various screens like so -
 
 ```F#
         // here we define the game's property values and event handling
@@ -30,12 +36,6 @@ The Game is a one-of-a-kind simulant that is used to describe how your game's va
                 | Credits -> Desire Simulants.Credits
                 | Gameplay -> Desire Simulants.Gameplay
              ...]
-```
-
-In an ImSim context, you set whether the currently defined screen should be selected by passing a boolean to the second argument of the World.beginScreen function like so -
-
-```F#
-let results = World.beginScreen<GameplayDispatcher> Simulants.Gameplay.Name (myGame = Gameplay) (Dissolve (Constants.Dissolve.Default, None)) [] world
 ```
 
 ### Screens
@@ -150,7 +150,7 @@ type Character2dDispatcher () =
             world
 ```
 
-Unlike the other dispatchers you've seen so far, this dispatcher is NOT MMCC-based, but rather a uses the Classic Nu API that existed before the MMCC API was added to the engine. All of Nu's pre-built dispatchers use the Classic Nu API. Classic-style entity dispatchers have a subset of the over-ridable functions available to their MMCC counterpart, which is as follows -
+Unlike the other dispatchers you've seen so far, this dispatcher is NOT ImSim or MMCC-based, but rather a uses the Classic Nu API that existed before the either declarative API was added to the engine. All of Nu's pre-built dispatchers use the Classic Nu API. Classic-style entity dispatchers have a subset of the overridable functions available to their MMCC counterpart, which is as follows -
 
 ```F#
     /// The presence override, if any.
