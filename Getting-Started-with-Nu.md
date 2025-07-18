@@ -26,7 +26,8 @@
 
 11. Create a new Nu project that uses the default Nu project template by opening the `Game` dropdown menu, and then clicking New Project. You will see a project creation dialog like so -
 
-![image](https://github.com/user-attachments/assets/03dadd0a-6c9c-4d48-906a-b717e28534b6)
+![image](https://github.com/user-attachments/assets/6a32548b-9a33-4389-86fe-4b8d172b4f55)
+
 
 12. Give your Nu game project a valid name. For this example, we'll stick with the default new project name, `My Game` using the ImSim Game project (learn more about new project types [here](https://github.com/bryanedds/Nu/wiki/Choosing-Between-ImSim-and-MMCC-For-Your-Game)). Creating the project will shut down the editor and allow you to run the Nu.Gaia editor with the new project loaded for editing.
 
