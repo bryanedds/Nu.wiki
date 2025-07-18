@@ -28,7 +28,7 @@ type JumpBoxDispatcher () =
     inherit GameDispatcherImSim ()
 ```
 
-Here we use the ImSim-specific game dispatcher called 'GameDispatcherImSim'. Unlike MMCC, ImSim use doesn't expose a model.
+Here we use the ImSim-specific game dispatcher called 'GameDispatcherImSim'.
 
 ```F#
     // here we define default property values
@@ -43,7 +43,7 @@ Here we give our user-defined property lens a default value of 0.
     override this.Process (game, world) =
 ```
 
-Instead of defining our game behavior by overriding the Update method (or Message and Command methods like in MMCC), we override the Process method as such.
+We define our game behavior by overriding the Process method as such.
 
 ```F#
         // declare screen and group
@@ -58,7 +58,7 @@ If you're familiar with ImGui, you'll recognize the begin and end function pairs
         World.doBlock2d "Block" [Entity.Position .= v3 128.0f -64.0f 0.0f] world |> ignore
 ```
 
-Here is a 2D block and like with MMCC, we see how we have an equality operator used to specify its property (in this case, we declare the the 2D block has a position where X = 128, Y = -64, and Z = 0. The `.=` operator is used to specify a static equality; that is, an initial value for a property.
+Here is a 2D block declaration where we see how an equality operator is used to specify its position property (in this case, we declare the the 2D block has a position where X = 128, Y = -64, and Z = 0. The `.=` operator is used to specify a static equality; that is, an initial value for said property.
 
 ```F#
         // declare a box and then handle its body interactions for the frame
