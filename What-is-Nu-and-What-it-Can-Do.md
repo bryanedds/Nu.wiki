@@ -46,7 +46,7 @@ Preserving rendering clarity over the pursuit of extreme photo-realism has been 
 
 Additionally, we're now guaranteeing a policy of merging `master` to `mutable` branch at every release. The `mutable` branch is a purely imperative branch of Nu that we maintain for a couple of reasons -
 
-1) Risk Mitigation - even in 2025, we're still waiting for the games industry to start widely adopting functional programming. It was my guess that this would start happening 5-10 years, but of all industries, the game industry remains a particularly stubborn hold out. If it remains as such, we still have a path toward relevancy with this branch.
+1) Risk Mitigation - even in 2025, we're still waiting for the games industry to start widely adopting functional programming. It was my guess that this would start happening 5-10 years ago, but of all industries, the game industry remains a particularly stubborn hold out. If it remains as such, we still have a path toward relevancy with this branch.
 
 2) Marginal Performance Increase over Nu in Imperative Mode - you don't need to use the `mutable` branch in order to get nearly all its performance benefits! Instead, you can just flip Nu's existing Imperative switch to true and Nu's will internally (albeit dynamically via if expressions) utilize imperative semantics! However, when shipping your game, you can eliminate all of that runtime checking by shipping with the `mutable` branch.
 
