@@ -42,6 +42,16 @@ Take a close look at the crispness of our rendering -
 
 Preserving rendering clarity over the pursuit of extreme photo-realism has been our implicit guiding philosophy. So far, people are really liking the results - even tho there remains much more work / features left to do! Given these good initial results, this philosophy will continue guide our default rendering approach. We will consciously select for rendering techniques that preserve clarity as a priority over photo-realism-at-all-costs. That includes decisions around adopting rendering techniques from the ray-tracing space that, in many ways, are not yet practical for producing resolves that preserve sufficient clarity on mid-tier and lower deployment targets.
 
+### Mutable Nu via the `mutable` Branch
+
+Additionally, we're now guaranteeing a policy of merging `master` to `mutable` branch at every release. The `mutable` branch is a purely imperative branch of Nu that we maintain for a couple of reasons -
+
+1) Risk Mitigation - even in 2025, we're still waiting for the games industry to start widely adopting functional programming. It was my guess that this would start happening 5-10 years, but of all industries, the game industry remains a particularly stubborn hold out. If it remains as such, we still have a path toward relevancy with this branch.
+
+2) Marginal Performance Increase over Nu in Imperative Mode - you don't need to use the `mutable` branch in order to get nearly all its performance benefits! Instead, you can just flip Nu's existing Imperative switch to true and Nu's will internally (albeit dynamically via if expressions) utilize imperative semantics! However, when shipping your game, you can eliminate all of that runtime checking by shipping with the `mutable` branch.
+
+Keeping the mutable branch up to date has little cost on our end but has upsides that more than pay for it. This makes `mutable` Nu now an officially supported API!
+
 ### Nu's Value Systems
 
 In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
