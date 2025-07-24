@@ -20,7 +20,7 @@ https://github.com/bryanedds/Nu/blob/46faeb4b7a6dfd2de8effd168b2b989bf991eb7e/Pr
 
 https://github.com/bryanedds/Nu/blob/omni-blade/Projects/Omni%20Blade/Field/Field.fs#L757-L1138
 
-## Why maintain a `mutable` branch when Nu is already so fast?
+## Why maintain a `mutable` branch when Nu's `Imperative` mode is already so fast?
 
 In the current `master` branch, you can make Nu run faster by simply enabling `Imperative` mode so the engine uses mutation underneath the public API. This is done automatically when running games outside the editor. However, in order to achieve this, Nu has to have conditionals checking for an `Imperative` flag as well as use special data structures like T/UCollections. Together, these incur some minor overhead, even when running in `Imperative` mode.
 
