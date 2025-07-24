@@ -19,3 +19,11 @@ However, just because F# gives you amazing abstractive features like higher-orde
 https://github.com/bryanedds/Nu/blob/46faeb4b7a6dfd2de8effd168b2b989bf991eb7e/Projects/Omni%20Blade/Core/Data.fs#L583-L703
 
 https://github.com/bryanedds/Nu/blob/omni-blade/Projects/Omni%20Blade/Field/Field.fs#L757-L1138
+
+## Why maintain a `mutable` branch when Nu is already so fast?
+
+In the current `master` branch, you can make Nu run faster by simply enabling `Imperative` mode so the engine uses mutation underneath the public API. This is done automatically when running games outside the editor. However, in order to achieve this, Nu has to have conditionals checking for an `Imperative` flag as well as use special data structures like T/UCollections. Together, these incur some minor overhead, even when running in `Imperative` mode.
+
+The `mutable` branch removes all these flag checks and uses the mutable collections from .NET rather than the T/UCollections to eliminate this overhead. The trade-off is that gameplay undo / redo is impossible in the `mutable` branch. Regular editor undo / redo will be possible, but it's not implemented yet without non-`Imperative` mode, which is totally absent in `mutable` branch. Someday we will implement mutable editor undo / redo, but it will always be missing gameplay undo / redo (unless we implement manual serialization snapshotting, which we might).
+
+Because of technocultural differences, big or AAA studios might feel the need to use `mutable` as a way to avoid fully jumping into the functional approach. The `mutable` branch represent a cultural half-step into the functional world as well as an option to either stay there or go the rest of the way. We're just happy if we can make new game programming form factors like ImSim and MMCC available to more developers.
