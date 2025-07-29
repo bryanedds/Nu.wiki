@@ -4,7 +4,7 @@ This is the type that stores all of the program state and functionality, includi
 
 ### The Simulation Hierarchy
 
-By looking at the Nelmish example, you might be able to make inferences of how Nu simulations are defined and structured. Let’s make sure you have a clear idea.
+By looking at [the Nelmish](https://github.com/bryanedds/Nu/tree/master/Projects/Nelmish) example, you might be able to make inferences of how Nu simulations are defined and structured. Let’s make sure you have a clear idea.
 
 First and foremost, Nu's simulation engine was designed for games. This may seem an obvious statement, but it has some implications that vary it from other middleware technologies.
 
