@@ -1,6 +1,6 @@
 The Nu Game Engine is a practical demonstration of research ideas applied to modern game development. It sits in the applied research zone - a hybrid of research and practical application that bridges innovative academic concepts with real-world applicability.
 
-Nu is built on advanced concepts from declarative programming, particularly with its immediate-mode [ImSim API](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim) and its model-based [MMCC API](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC). 
+Nu is built on advanced concepts from declarative programming, particularly with its immediate-mode [ImSim API](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim) and its model-driven [MMCC API](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC). 
 
 Nu uses F# to deliver its most cutting-edge features like gameplay undo and redo, live code reloading, and comprehensive testability. These are hallmarks of research-inspired experimentation, showing that cutting-edge theoretical ideas can simplify the traditionally convoluted world of game development.
 
@@ -35,7 +35,7 @@ First, because of its cross-platform nature. Nu runs on .Net, which runs on all 
 
 ### Declarative Game Programming via `ImSim` and `MMCC`
 
-We provide a high-level API called `ImSim` (formerly called ImNui) that provides a declarative-procedural style of game development similar to ImGui - but without its many restrictions. Additionally, for turn-based games, our `MMCC` API provides a declarative-functional style of game development similar to MVU and The Elm Architecture. We provide more details for ImSim [Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim) and MMCC [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC).
+We provide a high-level API called `ImSim` (formerly called ImNui) that provides a immediate-mode style of game development similar to ImGui - but without its many restrictions. Additionally, for turn-based games, our `MMCC` API provides a model-driven style of game development similar to MVU and The Elm Architecture. We provide more details for ImSim [Immediate Mode for Games via ImSim](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim) and MMCC [Model View Update for Games via MMCC](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC).
 
 ### 'Clarity is King' Rendering Philosophy
 
