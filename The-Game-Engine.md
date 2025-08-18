@@ -48,7 +48,7 @@ Groups represent collections of entities that are logically related in some way.
 
 Like layers in a paint program, each group has a Visible property that can be used to hide or show all of its contained entities in the editor. Also, you can only click and drag entities that are in the editor's currently selected group. If you're coming from Unity, the conceptual analog of the Nu Group is the Unity Scene.
 
-One thing that groups are usually NOT for is for grouping associated gui entities inside a single screen. Instead, associated gui elements are intended to be placed inside a parent entity such as a Panel or Composite. Please keep this in mind when organizing your simulation!
+IMPORTANT NOTE: one thing that groups are usually **NOT** for is partitioning gui entities inside a single screen. For example, for a given modal dialog, you might think you would want to create a new group to contain only the entities of which that modal dialog is composed. This is usually not the case! Related gui entities are intended to be parented by common parent _entity_ - such as a Panel or Composite - rather than by a group specifically created for them. Please keep this in mind when organizing your simulation!
 
 ### Entities (and Facets)
 
