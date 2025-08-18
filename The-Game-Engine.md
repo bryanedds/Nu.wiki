@@ -48,6 +48,8 @@ Groups represent collections of entities that are logically related in some way.
 
 Like layers in a paint program, each group has a Visible property that can be used to hide or show all of its contained entities in the editor. Also, you can only click and drag entities that are in the editor's currently selected group. If you're coming from Unity, the conceptual analog of the Nu Group is the Unity Scene.
 
+One thing that groups are usually NOT for is for grouping associated gui entities inside a single screen. Instead, associated gui elements are intended to be placed inside a parent entity such as a Panel or Composite. Please keep this in mind when organizing your simulation!
+
 ### Entities (and Facets)
 
 And here we come down to brass tacks. Entities represent individual interactive ‘things’ in your game, such as user-interface buttons, tile maps, and physics boxes. What differentiates a button entity from a box entity, though? Well, each entity picks up its unique attributes from its dispatcher and facets. Let's understand in more detail first what dispatchers are, then facets.
