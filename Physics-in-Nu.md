@@ -1,5 +1,3 @@
-NOTE: mention how center of mass offsets are non-existent in Nu's 3D due to this issue: https://github.com/bryanedds/Nu/issues/575
-
 TODO: basic content.
 
 Nu has two physics engines, AetherPhysics for 2D and Jolt Physics for 3D.
