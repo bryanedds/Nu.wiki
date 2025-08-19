@@ -41,6 +41,6 @@ If you want your game to operate at a variable frame rate, you can instead confi
 This does several things for you -
 
 1. It sets a maximum frame rate of 360. You can set it to whatever you like up to 1000.
-2. It causes the `GameTime` type to use the `ClockTime` representation instead of `UpdateTime`. Now `GameTime` values act as single-precision float values rather than frame counts.
+2. It causes the `GameTime` type to use the `TickTime` representation instead of `UpdateTime`. Now `GameTime` values act as high-precision wall clock time value rather than individual frame counts.
 
 The important thing to understand here is that you need to choose up front which representation of time / frame rate you want to ship your game with. This is important because changing your mind later on into the project will mean that your `GameTime` literals may end up with an incorrect representation.
