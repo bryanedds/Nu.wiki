@@ -6,7 +6,7 @@ It requires that a binlog is generated first. To do so, run `dotnet build --no-i
 #r "FSharp.Compiler.Service"
 #r "nuget: MSBuild.StructuredLogger"
 #r "System.Drawing"
-#r "nuget: GiGraph.Dot"
+#r "nuget: GiGraph.Dot, 4.1.0"
 
 open System.IO
 open System.Drawing
@@ -89,14 +89,16 @@ let mkCompilerArgsFromBinLog file =
             let idx = args.IndexOf "-o:"
             args.Substring(idx)
         content
+        
+System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__ + "/../"
 
-let log = mkCompilerArgsFromBinLog "Nu/Nu/msbuild.binlog"
+System.Diagnostics.Process.Start("dotnet", "build --no-incremental -bl").WaitForExit()
+
+let log = mkCompilerArgsFromBinLog "msbuild.binlog"
 
 let checker = FSharpChecker.Create(keepAssemblyContents = true)
 
-let projFile = __SOURCE_DIRECTORY__ + "/../Nu.fsproj"
-
-System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__ + "/.."
+let projFile = __SOURCE_DIRECTORY__ + "Nu.fsproj"
 
 let opts = checker.GetProjectOptionsFromCommandLineArgs(projFile, log.Split('\n'))
 
@@ -105,6 +107,8 @@ let checkProjectResults =
     |> Async.RunSynchronously
   
 let uses = checkProjectResults.GetAllUsesOfAllSymbols()
+
+System.Environment.CurrentDirectory
 
 do
     let graph = DotGraph(directed = true)
@@ -151,9 +155,9 @@ do
                 let r, g, b =
                     if dep.usageDir = "World"
                     then 96, 96, 96
-                    else eDir.GetHashCode()).Next(360)), 0.5, 0.5)
+                    else hslToRgb (float (System.Random(dep.usageDir.GetHashCode()).Next(360)), 0.5, 0.5)
                 Color.FromArgb(r, g, b)
             edge.Color <- DotColorDefinition.op_Implicit(color)) |> ignore<DotEdge>)
 
-    graph.SaveToFile("deps.dot")
+    graph.SaveToFile("Scripts/deps.dot")
 ```
