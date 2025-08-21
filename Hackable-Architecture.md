@@ -2,7 +2,7 @@ One of the features of Nu that makes it particularly hackable is its (literally)
 
 <img width="943" height="520" alt="image" src="https://github.com/user-attachments/assets/70c71ec9-f8f5-480e-ac76-bc41ce65d609" />
 
-This visualization was generated from actual build artifacts using [this script](https://github.com/bryanedds/Nu/wiki/Nu-internal-dependency-graph-generator-script). Each node is a folder in the Nu project (the Core folder is omitted for clarity). Note that every dependency only ever points downward from the most abstract modules to the most concrete, forming a dependency graph that is entirely directed and acyclic.
+This visualization was generated from actual build artifacts using [this script](https://github.com/bryanedds/Nu/blob/master/Nu/Nu/Scripts/DependencyGraph.fsx). Each node is a folder in the Nu project (the Core folder is omitted for clarity). Note that every dependency only ever points downward from the most abstract modules to the most concrete, forming a dependency graph that is entirely directed and acyclic.
 
 This is made possible by a feature of F#, inherited from ML, which is rare in modern languages: types, values, functions and modules must always be declared _prior_ to their ever being referenced (except within a single file using the `and` keyword). This enforces a level of architectural rigor which would otherwise be difficult to maintain.
 
