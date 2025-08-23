@@ -1,6 +1,6 @@
 One of the features of Nu that makes it particularly hackable is its (literally) straightforward architecture. There are very few circular dependencies within any modules, and none at all in-the-large. In the same way that static typing eliminates entire categories of bugs, functional semantics eliminates entire categories of complexity - and this is visible from Nu's architecture:
 
-<img width="1000" height="566" alt="image" src="https://github.com/user-attachments/assets/723810fc-b3dc-4835-8297-0124936d963a" />
+<img width="1000" height="566" alt="image" src="https://github.com/user-attachments/assets/ea1cffc4-09a6-49c7-a1ea-4638fb88b284" />
 
 This visualization was generated from actual build artifacts using [this script](https://github.com/bryanedds/Nu/blob/master/Nu/Nu/Scripts/DependencyGraph.fsx). Each node is a folder in the Nu project (the Core folder is omitted for clarity). Note that every dependency only ever points downward from the most abstract modules to the most concrete, forming a dependency graph that is entirely directed and acyclic.
 
