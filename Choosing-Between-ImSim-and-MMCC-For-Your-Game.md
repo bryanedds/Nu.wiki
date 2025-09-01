@@ -26,6 +26,6 @@ As you my notice, there's another decision to be made when choosing a new projec
 
 However, if you just want to play around with and quickly learn either of the APIs with a potential throwaway project, you can choose an Empty template. Alternatively, you can also choose an Empty template if you want complete and full control of the Nu Game Engine as defined by your exact needs and / or desires.
 
-### In Summary
+# In Summary
 
 Ultimately, choosing between ImSim and MMCC is a choice between development trade-offs. With ImSim, you trade away some semantic instantaneity for lexical immediateness. with MMCC, you trade away some lexical immediateness for semantic instantaneity. Which is the best approach depends on your game's essential structure. Whereas ImSim is a little more 'sloppy' (doing more things in bigger functions with more temporal coupling), MMCC is a little more 'hoppy' (doing fewer things in a lot more functions with less temporal coupling). However, both approaches are significantly more rigorous than approaches offered by any other practical game engine.
