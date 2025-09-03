@@ -67,3 +67,5 @@ In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch
 Other than my research, here's a list of [the people whose work most inspired Nu Game Engine](https://github.com/bryanedds/Nu/wiki/People-Whose-Work-Most-Influenced-Nu-Game-Engine).
 
 DEV NOTE: Nu on Windows currently uses `SDL2-2.28.5-win32-x64`, `SDL2_image-2.8.2-win32-x64`, `SDL2_ttf-2.22.0-win32-x64`, and `SDL2_mixer-2.8.0-win32-x64`.
+
+_Simple techniques used expertly have much better results than complex techniques used mediocrely._
