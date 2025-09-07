@@ -56,12 +56,6 @@ However, when shipping your game, you can eliminate all of that runtime checking
 
 Keeping the mutable branch up to date has little cost on our end but has upsides that more than pay for it. This makes `mutable` Nu now an officially supported API! One thing to note, however, is that Nu currently only supports Undo and Redo in the editor when Imperative = false outside the `mutable` branch. At some point, we'd like to [implement imperative Undo / Redo](https://github.com/bryanedds/Nu/issues/716).
 
-### Nu's Value Systems
-
-In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
-
-![image](https://github.com/user-attachments/assets/fa5d2c9b-6004-4709-a8ae-13e2a7f9d098)
-
 ### Platform Support Matrix
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
@@ -76,6 +70,12 @@ Additional platforms that support OpenGL 4.6 can be tested as user needs arrive,
 Platforms that do not support OpenGL 4.6 are currently unsupported, including Apple platforms like iOS, iPadOS, macOS, tvOS and watchOS. This will change in the future as the renderers are being rewritten to be [based on Vulkan](https://github.com/bryanedds/Nu/issues/723) instead. Browsers are also currently unsupported, but a WebGL or WebGPU renderer is open to contributions.
 
 Note that for 3D games and editing 3D entities in the Gaia editor, a modern integrated GPU or a discrete GPU with >= 2GB of memory is recommended for Nu's physically-based 3D rendering. Various advanced rendering techniques can be toggled either in code or in our editor, Gaia.
+
+### Nu's Value Systems
+
+In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch?v=Xhx970_JKX4), some sample values were placed on the slides with some of them highlighted according to how a given platform prioritizes them. I thought it might be useful to do something similar for Nu -
+
+![image](https://github.com/user-attachments/assets/fa5d2c9b-6004-4709-a8ae-13e2a7f9d098)
 
 ### Research Inspiration
 
