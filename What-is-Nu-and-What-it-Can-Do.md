@@ -66,7 +66,7 @@ In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
 
-Operating system \ GPU vendor | AMD | NVIDIA | Intel
+Operating System \ GPU Vendor | AMD | NVIDIA | Intel
 :-----------------------------|:---:|:------:|:-----:
 Windows                       | ✅ |   ✅   |  ✅
 Linux                         | ✅ |   ✅   |  ✅
