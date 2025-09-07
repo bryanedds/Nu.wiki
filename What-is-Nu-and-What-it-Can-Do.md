@@ -62,7 +62,7 @@ In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch
 
 ![image](https://github.com/user-attachments/assets/fa5d2c9b-6004-4709-a8ae-13e2a7f9d098)
 
-### Supported Platforms
+### Current Platform Support Matrix
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
 
