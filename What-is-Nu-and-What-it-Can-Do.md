@@ -69,7 +69,7 @@ Additional platforms that support OpenGL 4.6 can be tested as user needs arrive,
 
 Platforms that do not support OpenGL 4.6 are currently unsupported, including Apple platforms like iOS, iPadOS, macOS, tvOS and watchOS. This will change in the future as the renderers are being rewritten to be [based on Vulkan](https://github.com/bryanedds/Nu/issues/723) instead. Browsers are also currently unsupported, but a WebGL or WebGPU renderer is open to contributions.
 
-Note that for 3D games and editing 3D entities in the Gaia editor, a modern integrated GPU or a discrete GPU with >= 2GB of memory is recommended for Nu's physically-based 3D rendering. Various advanced rendering techniques can be toggled either in code or in our editor, Gaia.
+Note that for 3D games and editing 3D entities in the Gaia editor, a modern integrated GPU or a discrete GPU with >= 2GB of memory is recommended for Nu's physically-based 3D rendering. Various advanced rendering techniques can be toggled either in code or in Gaia.
 
 ### Nu's Value Systems
 
