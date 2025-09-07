@@ -62,6 +62,18 @@ In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch
 
 ![image](https://github.com/user-attachments/assets/fa5d2c9b-6004-4709-a8ae-13e2a7f9d098)
 
+### Supported Platforms
+
+Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following platforms have been tested to work:
+- Windows
+- Linux
+
+Additional platforms that support OpenGL 4.6 can be tested as user needs arrive, for example Android, FreeBSD, OpenBSD, and consoles.
+
+Platforms that do not support OpenGL 4.6 are currently unsupported, including Apple platforms like iOS, iPadOS, macOS, tvOS and watchOS. This will change in the future as the renderers are being rewritten to be [based on Vulkan](https://github.com/bryanedds/Nu/issues/723) instead. Browsers are also currently unsupported, but a WebGL or WebGPU renderer is open to contributions.
+
+Note that for 3D games and editing 3D entities in the Gaia editor, a discrete GPU (not integrated graphics card) with enough memory is recommended to deploy modern 3D rendering techniques. An RTX 2060 or AMD equivalent will render 3D AAA scenes properly. Meanwhile, a potato graphics card like Intel UHD Graphics 630 can only run our Terra Firma sample at 8 frames per second even with shadows and screen-space rendering techniques disabled.
+
 ### Research Inspiration
 
 Other than my research, here's a list of [the people whose work most inspired Nu Game Engine](https://github.com/bryanedds/Nu/wiki/People-Whose-Work-Most-Influenced-Nu-Game-Engine).
