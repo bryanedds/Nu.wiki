@@ -64,9 +64,12 @@ In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch
 
 ### Supported Platforms
 
-Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following platforms have been tested to work:
-- Windows
-- Linux
+Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
+
+Operating system \ GPU vendor | AMD | NVIDIA | Intel
+------------------------------|-----|--------|------
+Windows                       | ✅ |   ✅   |  ✅
+Linux                         | ✅ |   ✅   |  ✅
 
 Additional platforms that support OpenGL 4.6 can be tested as user needs arrive, for example Android, FreeBSD, OpenBSD, and consoles.
 
