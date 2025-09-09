@@ -30,4 +30,10 @@ In the current `master` branch, you can make Nu run faster by simply enabling `I
 
 The `mutable` branch removes all these flag checks and uses the mutable collections from .NET rather than the T/UCollections to eliminate this overhead. The trade-off is that gameplay undo / redo is impossible in the `mutable` branch. Regular editor undo / redo will be possible, but it's not implemented yet without non-`Imperative` mode, which is totally absent in `mutable` branch. Someday we will implement mutable editor undo / redo, but it will always be missing gameplay undo / redo (unless we implement manual serialization snapshotting, which we might).
 
-Because of technocultural differences, large existing game studios might feel the need to use `mutable` as a way to avoid fully jumping into the functional approach. The `mutable` branch represent a cultural half-step into the functional world as well as an option to either stay there or go the rest of the way. We're just happy if we can make new game programming form factors like ImSim and MMCC available to more developers.
+Because of techno-cultural differences, large existing game studios might feel the need to use `mutable` as a way to avoid fully jumping into the functional approach. The `mutable` branch represent a cultural half-step into the functional world as well as an option to either stay there or go the rest of the way. We're just happy if we can make new game programming form factors like ImSim and MMCC available to more developers.
+
+## Why isn't Nu just a library / submodule?
+
+Like Unreal, Nu distributes itself as an extensible monolith. The reason is plain - no significant game ships without engine modifications. Further, many of those modifications are necessarily game-specific with little to no utility for upstreaming. A game engine inherently isn't a library, and even rather more than just a framework. Building a game from an existing game engine is more like 'game modding' than it is creating a generic .NET project and pulling in varying nuget packages. However, this does turn several things on their head, especially wrt pulling down and upstreaming engine changes.
+
+
