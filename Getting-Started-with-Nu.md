@@ -8,7 +8,7 @@
 
 4. Clone your fork of Nu via git's `clone` command to your local machine, or if you didn't fork in the previous step, clone Nu via [https://github.com/bryanedds/Nu.git](https://github.com/bryanedds/Nu.git)
 
-5. Create a git branch to work on, either something like `develop` or a branch named after your project. This is an important step before getting started with Nu because keeping your master branch free from project-specific changes makes its easy to submit upstream PRs to us directly from the either your master branch directly or from a feature branch off of the master branch.
+5. Create a git branch to work on, either named something general like `dev` or named after the game project you have in mind. This is an important step before getting started with Nu because keeping your master branch free from project-specific changes makes its easy to submit upstream PRs to us directly from the either your master branch directly or from a feature branch off of the master branch.
 
 6. Install an IDE such as Visual Studio 2022, Visual Studio Code, or JetBrains Rider. Make sure to opt-in to installing any components related to developing with F#. If you don't install Visual Studio and are on Windows, you will need to install latest vcredist such as from - https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170
 
