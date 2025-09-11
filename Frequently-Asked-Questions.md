@@ -1,9 +1,5 @@
 # Nu Game Engine FAQ (new!)
 
-## Do you have generated API documentation?
-
-We do [here](https://bryanedds.github.io/Nu/)!
-
 ## What are the scalability limitations of ImSim and MMCC?
 
 In practice, there should be none. Whether you pick ImSim or MMCC as your game's main API, you should just blithely use that API to declare everything in your game by default. Both APIs can scale to over 10,000 individually-managed entities. Note that this number is the number of entities individually declared by ImSim or MMCC. For example, the mansion in Project 5, as well as all the furniture and decor inside of it, is but a single RigidModelHierarchy entity from ImSim's perspective. This is because despite the subscene being composed of many thousands of child entities, there is only one root entity for ImSim to manage. The 10,000+ number is the number of individual entities that ImSim manages the lifetime of directly; that number doesn't include the children of the entity whose lifetime is managed by ImSim. So the likelihood of a game going above 10,000 of these at a time is extremely low. And if entities of a certain type ever surpass that threshold, you can just manually manage their particular lifetimes by falling back to the Classic Nu API via manual invocations of `World.createEntity` and `World.destroyEntity`. The engine itself scales to many millions of live entities (tho of course they can't all be visible on screen at the same).
@@ -41,3 +37,7 @@ A good approach to making your engine changes easy to upstream is to do only pro
 ## Why is Nu not maximally type-safe in this respect or that?
 
 The common and quite good advice that functional programmers carry - such as those who take an interest in Nu - is that of `making illegal states unrepresentable`. This is often done by making a program's types (both internal and external) as granular and strictly applied as possible. But in the practical context of game engineering, maximizing type safety is often less important than other engineering attributes such as simplicity, decoupling, and developer usability. What's more, one often has to choose from a subset of these engineering attributes as they sometimes conflict. Of all practical game engines, Nu is certainly by far the most type-safe. However, Nu's type safety has only ever been a niceity that naturally comes with our implementation language F#. Type safety is not at all the primary reason we chose F# or our general engineering approaches. Rather, we chose F# and our engineering approaches to achieve more domain-relevant engineering attributes such as simplicity, understandablity, and declarativeness. Type safety is definitely important if you can get it well at a reasonable price, but often not at the cost of higher priority engineering attributes.
+
+## Do you have generated API documentation?
+
+We do [here](https://bryanedds.github.io/Nu/)!
