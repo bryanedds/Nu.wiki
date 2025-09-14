@@ -419,7 +419,7 @@ Additionally, you can use wildcards and ellipsis to specify multiple event sourc
 
 `Click/Event/Game/MyScreen/...` - specify any click event from any entity in MyScreen.
 
-Note that you cannot use both the wildcard and the ellipsis together since that would have to large of a performance impact. Additionally, you cannot use wildcard or ellipses in property change events for the same reason.
+Note that you cannot use more than one wildcard or ellipsis together since that would have to large of a performance impact. Additionally, you cannot use wildcard or ellipses in property change events for the same reason.
 
 ### Illegal Address Names
 
