@@ -16,15 +16,15 @@ Below is a pretty arbitrary example of how you might use this system in a Nu-bas
 
 ```fsharp
 coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and continues while the given entity exists
-    do! sleep 10L // wait for 10 frames (in StaticFrameRate mode)
+    do! Coroutine.sleep 10L // wait for 10 frames (in StaticFrameRate mode)
     for i in 0 .. dec 30 do // do the following 30 times...
-        do! pass // once per frame...
+        do! Coroutine.pass // once per frame...
         if i % 2 = 0 then // on every other frame...
-            do! World.playSound 0.25f Assets.Default.Sound // play this default sound quietly.
-    do! sleep 10L // wait another 10 frames
-    do! fun _ -> Log.info "Wheee!" // execute an arbitrary effect (log info)
-    do! cancel // end the coroutine...
-    do! World.playSound 1.0f Assets.Default.Sound } // because we're already cancelled, this last line never happens!
+            World.playSound 0.25f Assets.Default.Sound world // play this default sound quietly.
+    do! Coroutine.sleep 10L // wait another 10 frames
+    Log.info "Wheee!" // execute an arbitrary effect (log info)
+    do! Coroutine.cancel // end the coroutine...
+    World.playSound 1.0f Assets.Default.Sound world } // because we're already cancelled, this last line never happens!
 ```
 
 ### Explanation
@@ -40,7 +40,7 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
 2. **Initial Delay:**
 
 ```fsharp
-    do! sleep 10L // wait for 10 frames (in StaticFrameRate mode)
+    do! Coroutine.sleep 10L // wait for 10 frames (in StaticFrameRate mode)
 ```
    
 - The coroutine first pauses for 10 frames using the `sleep` command. In a StaticFrameRate environment, `10L` corresponds to 10 full frames. This delay sets the stage, allowing any subsequent actions to occur after a controlled waiting period.
@@ -51,12 +51,12 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
     for i in 0 .. dec 30 do // do the following 30 times...
         do! pass // once per frame...
         if i % 2 = 0 then // on every other frame...
-            do! World.playSound 0.25f Assets.Default.Sound // play this default sound quietly.
+            World.playSound 0.25f Assets.Default.Sound world // play this default sound quietly.
 ```
    
 - The `for` loop iterates 30 times (with `dec 30` ensuring a proper count by decrementing 30 as needed).
 - **Frame Progression:**  
-     Each iteration begins with `do! pass`, which effectively delays the execution until the next frame. This construct enables per-frame processing.
+     Each iteration begins with `do! Coroutine.pass`, which effectively delays the execution until the next frame. This construct enables per-frame processing.
 - **Conditional Sound Playback:**  
      If the loop counter `i` is even (`if i % 2 = 0`), a quiet sound is played by calling `World.playSound` with a volume of `0.25f` and referencing the default sound asset. This setup shows how the coroutine can interleave condition-based side effects along with frame-by-frame progression.
 
@@ -64,7 +64,7 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
 
 ```fsharp
     do! sleep 10L // wait another 10 frames
-    do! fun _ -> Log.info "Wheee!" // execute an arbitrary effect (log info)
+    Log.info "Wheee!" // execute an arbitrary effect (log info)
 ```
    
 - After the loop, the coroutine pauses again for 10 frames, allowing a brief period of inactivity or synchronization.
@@ -73,8 +73,8 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
 5. **Cancellation and Unreachable Code:**
 
 ```fsharp
-    do! cancel // end the coroutine...
-    do! World.playSound 1.0f Assets.Default.Sound // because we're already cancelled, this last line never happens!
+    do! Coroutine.cancel // end the coroutine...
+    World.playSound 1.0f Assets.Default.Sound world // because we're already cancelled, this last line never happens!
 ```
    
 - The coroutine explicitly calls `cancel` to terminate its own execution. This cancellation is important, as it is intended to stop any further processing of actions in the sequence.
