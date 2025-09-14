@@ -49,7 +49,7 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
 
 ```fsharp
     for i in 0 .. dec 30 do // do the following 30 times...
-        do! pass // once per frame...
+        do! Coroutine.pass // once per frame...
         if i % 2 = 0 then // on every other frame...
             World.playSound 0.25f Assets.Default.Sound world // play this default sound quietly.
 ```
@@ -63,7 +63,7 @@ coroutine (world.LauncherWhile entity.GetExists) { // coroutine is launched and 
 4. **Additional Delay and Logging Action:**
 
 ```fsharp
-    do! sleep 10L // wait another 10 frames
+    do! Coroutine.sleep 10L // wait another 10 frames
     Log.info "Wheee!" // execute an arbitrary effect (log info)
 ```
    
