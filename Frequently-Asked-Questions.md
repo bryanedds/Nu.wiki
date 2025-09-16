@@ -16,6 +16,8 @@ A limitation that MMCC has (that ImSim doesn't) is that if you, say, bind a play
 
 That said, there are very careful ways to establish these sort of 'bidirectional' model data flows in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow, employing events from child to parent where necessary.
 
+However, even that can have significant performance sensitivities. If you have 1,000 children all publishing position change events per frame for their parent to handle, the parent will update its own model 1,000 times per frame, which will lead to each child subsequently have its model updated 1000 times per frame. This leads to an n^2 performance problem of 1,000,000 child model updates per frame! If your game requires this sort of bidirectionality, it might be better to consider using ImSim instead of MMCC.
+
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
 STOP. Don't do this. Nu is already abstract - it doesn't need additional layers of abstraction for general use!
