@@ -40,6 +40,14 @@ The common and quite good advice that functional programmers carry - such as tho
 
 More generally, type safety and memory safety are not as important in game development as they are in other domains. So tools and approaches that over-prioritize these concerns tend to be less applicable if not downright problematic. Fortunately, F# seems to strike just the right balance in our case.
 
+## Can I use two-way model binding / equalities in MMCC?
+
+You can, but it's not generally advised.
+
+A limitation that MMCC has (that ImSim doesn't) is that if you bind, say, a player's model from a portion of the gameplay's model, changing the player model directly inside the player dispatcher will cause the data to go out of sync. Generally, MMCC models are intended to be used unidirectionally with downward data flow from simulant parent to simulant children (IE, from Screen to Entity, but not from Entity to Screen).
+
+That said, there are very careful ways to establish bidirectional binding / equalities in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow.
+
 ## Do you have generated API documentation?
 
 We do [here](https://bryanedds.github.io/Nu/)!
