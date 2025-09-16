@@ -8,13 +8,13 @@ In practice, there should be none. Whether you pick ImSim or MMCC as your game's
 
 If you side-effect the world in a Message method in a way that changes the property of the model you're currently handling a message for, the model value returned from the Message will overwrite the property changes from the side-effect. This can sometimes be bothersome to debug. This is why you should use commands if the signal doesn't transform the model - this issue cannot arise in a Command method.
 
-## Can I use two-way model equalities in MMCC?
+## Can I change an entity's bound MMCC model inside its own dispatcher?
 
 You can, but it's not generally advised.
 
-A limitation that MMCC has (that ImSim doesn't) is that if you bind, say, a player's model from a portion of the gameplay's model, changing the player model directly inside the player dispatcher will cause the data to go out of sync. Generally, MMCC models are intended to be used unidirectionally with downward data flow from simulant parent to simulant children (IE, from Screen to Entity, but not from Entity to Screen).
+A limitation that MMCC has (that ImSim doesn't) is that if you bind, say, a player's model from a portion of the gameplay's model, changing the player model inside the player's dispatcher will cause the data to go out of sync. Generally, MMCC models are intended to be used unidirectionally with downward data flow (IE, from Screen to Entity, but not from Entity to Screen). Rather than changing the child's model inside of its own dispatcher, it's better to publish an event that the parent observes and then have the parent update the relevant part of its own model. In this way, unidirectional model data flow is preserved.
 
-That said, there are very careful ways to establish bidirectional bindings in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow.
+That said, there are very careful ways to establish these sort of 'bidirectional' model data flows in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow, employing events from child to parent where necessary.
 
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
