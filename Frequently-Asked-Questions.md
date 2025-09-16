@@ -8,6 +8,14 @@ In practice, there should be none. Whether you pick ImSim or MMCC as your game's
 
 If you side-effect the world in a Message method in a way that changes the property of the model you're currently handling a message for, the model value returned from the Message will overwrite the property changes from the side-effect. This can sometimes be bothersome to debug. This is why you should use commands if the signal doesn't transform the model - this issue cannot arise in a Command method.
 
+## Can I use two-way model binding / equalities in MMCC?
+
+You can, but it's not generally advised.
+
+A limitation that MMCC has (that ImSim doesn't) is that if you bind, say, a player's model from a portion of the gameplay's model, changing the player model directly inside the player dispatcher will cause the data to go out of sync. Generally, MMCC models are intended to be used unidirectionally with downward data flow from simulant parent to simulant children (IE, from Screen to Entity, but not from Entity to Screen).
+
+That said, there are very careful ways to establish bidirectional binding / equalities in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow.
+
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
 STOP. Don't do this. Nu is already abstract - it doesn't need additional layers of abstraction for general use!
@@ -39,14 +47,6 @@ A good approach to making your engine changes easy to upstream is to do only pro
 The common and quite good advice that functional programmers carry - such as those who take an interest in Nu - is that of `making illegal states unrepresentable`. This is often done by making a program's types (both internal and external) as granular and strictly applied as possible. But in the practical context of game engineering, maximizing type safety is often less important than other engineering attributes such as simplicity, decoupling, and developer usability. What's more, one often has to choose from a subset of these engineering attributes as they sometimes conflict. Of all practical game engines, Nu is certainly by far the most type-safe. However, Nu's type safety has only ever been a niceity that naturally comes with our implementation language F#. Type safety is not at all the primary reason we chose F# or our general engineering approaches. Rather, we chose F# and our engineering approaches to achieve more domain-relevant engineering attributes such as simplicity, understandablity, and declarativeness. Type safety is definitely important if you can get it well at a reasonable price, but often not at the cost of higher priority engineering attributes.
 
 More generally, type safety and memory safety are not as important in game development as they are in other domains. So tools and approaches that over-prioritize these concerns tend to be less applicable if not downright problematic. Fortunately, F# seems to strike just the right balance in our case.
-
-## Can I use two-way model binding / equalities in MMCC?
-
-You can, but it's not generally advised.
-
-A limitation that MMCC has (that ImSim doesn't) is that if you bind, say, a player's model from a portion of the gameplay's model, changing the player model directly inside the player dispatcher will cause the data to go out of sync. Generally, MMCC models are intended to be used unidirectionally with downward data flow from simulant parent to simulant children (IE, from Screen to Entity, but not from Entity to Screen).
-
-That said, there are very careful ways to establish bidirectional binding / equalities in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow.
 
 ## Do you have generated API documentation?
 
