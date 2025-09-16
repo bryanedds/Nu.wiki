@@ -8,13 +8,13 @@ In practice, there should be none. Whether you pick ImSim or MMCC as your game's
 
 If you side-effect the world in a Message method in a way that changes the property of the model you're currently handling a message for, the model value returned from the Message will overwrite the property changes from the side-effect. This can sometimes be bothersome to debug. This is why you should use commands if the signal doesn't transform the model - this issue cannot arise in a Command method.
 
-## Can I use two-way model binding / equalities in MMCC?
+## Can I use two-way model equalities in MMCC?
 
 You can, but it's not generally advised.
 
 A limitation that MMCC has (that ImSim doesn't) is that if you bind, say, a player's model from a portion of the gameplay's model, changing the player model directly inside the player dispatcher will cause the data to go out of sync. Generally, MMCC models are intended to be used unidirectionally with downward data flow from simulant parent to simulant children (IE, from Screen to Entity, but not from Entity to Screen).
 
-That said, there are very careful ways to establish bidirectional binding / equalities in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow.
+That said, there are very careful ways to establish bidirectional bindings in MMCC that work for specific cases, but these approaches are a lot more subtle and performance-sensitive. Because of that, it's generally recommended to stick with the unidirectional, downward model data flow.
 
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
