@@ -419,14 +419,12 @@ Additionally, you can use wildcards and ellipsis to specify multiple event sourc
 
 `Click/Event/Game/MyScreen/...` - specify any click event from any entity in MyScreen.
 
-Note that you cannot use more than one wildcard or ellipsis together since that would have to large of a performance impact. Additionally, you cannot use wildcard or ellipses in property change events for the same reason.
+Note that an address can only contain at most one wildcard or ellipsis since any more would impact performance. Ellipses are also required to be at the end of an address. Additionally, you cannot use wildcard or ellipses in property change events for the same reason.
 
-### Illegal Address Names
+`^` and `~` enable relative addresses. `^` is the parent symbol and `~` is the current symbol. An address starting with `^` or `~` is a relative address, otherwise it is an absolute address. When `^` is not at the front, it points to the parent of the previous name. When `~` is not at the front, it points to the current name, IE does nothing.
 
-Because of their use in relations, up carrot `^` and tilde `~` constitute invalid address names.
+Using relative addresses allow invariance with regards to dragging entity hierarchies around in the Gaia editor, avoiding breakages that would result from absolute addresses.
 
-### Relations
+For `Address.resolve`, when the input relation is absolute, it is returned. When the input relation is relative, it is applied on the input address.
 
-Relations are like a special type of address that enable pathing among addresses.
-
-TODO: more on relations and their usage.
+`Address.relate` can be used to get the relative address between two absolute addresses.
