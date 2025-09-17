@@ -429,4 +429,4 @@ For `Address.resolve`, when the input relation is absolute, it is returned. When
 
 `Address.relate` can be used to get the relative address between two absolute addresses.
 
-The empty address is `[]` which is the result of `/^`. Note that an empty name is valid, and `/` is the absolute address of two empty names. Meanwhile, `[]` cannot be used as a name, so `[]/Name` is invalid.
+The empty address is `[]` which is the result of `Game/^`. The parent of the empty address is itself, so `Game/^/^` is still `[]`. Note that an empty name is valid, so `` is the absolute address of an empty name, and `/` is the absolute address of two empty names. Meanwhile, `[]` cannot be used as a name, so `[]/Name` is invalid.
