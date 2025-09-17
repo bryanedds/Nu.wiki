@@ -64,18 +64,16 @@ Some games need to be developed privately outside of the public view, such as fo
 
 Here are the recommended steps -
 
-```
-1. Fork Nu as usual, keeping said fork public.
-2. Make a private clone of your fork. This is where you will actually work on your game.
-3. Add a git remote on your private clone to your public fork (EG, `git remote -add public-fork https://github.com/my-user-name/Nu.git`).
-4. Update Nu in your private clone as needed (EG, `git pull public-fork master`).
-5. If you need to upstream an engine change, you can either -
-  a. Make said change in your public fork, pull said branch into your private clone for testing, then submit a PR as usual.
-  b. Do the following in your private clone -
-    i. Make your engine change in a feature branch of your private clone.
-    ii. Once it's tested in game, push said feature branch to your public fork (EG, `git push -u public-fork my-feature:my-feature`).
-    iii. Submit a PR to Nu from that public branch as usual.
-```
+- Fork Nu as usual, keeping said fork public.
+- Make a private clone of your fork. This is where you will actually work on your game.
+- Add a git remote on your private clone to your public fork (EG, `git remote -add public-fork https://github.com/my-user-name/Nu.git`).
+- Update Nu in your private clone as needed (EG, `git pull public-fork master`).
+- If you need to upstream an engine change, you can either -
+  - Make said change in your public fork, pull said branch into your private clone for testing, then submit a PR as usual.
+  - Do the following in your private clone -
+    - Make your engine change in a feature branch of your private clone.
+    - Once it's tested in game, push said feature branch to your public fork (EG, `git push -u public-fork my-feature:my-feature`).
+    - Submit a PR to Nu from that public branch as usual.
 
 ## Do you have generated API documentation?
 
