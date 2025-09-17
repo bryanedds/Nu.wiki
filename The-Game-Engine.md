@@ -428,3 +428,5 @@ Using relative addresses allows invariance with regards to dragging entity hiera
 For `Address.resolve`, when the input relation is absolute, it is returned. When the input relation is relative, it is applied on the input address. For example, applying the relation `^/Entity2` on the address `Game/Screen/Group/Entity1` returns `Game/Screen/Group/Entity2`.
 
 `Address.relate` can be used to get the relative address between two absolute addresses.
+
+The empty address is `[]` which is the result of `/^`. Note that an empty name is valid, and `/` is the absolute address of two empty names. Meanwhile, `[]` cannot be used as a name, so `[]/Name` is invalid.
