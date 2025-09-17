@@ -71,7 +71,7 @@ Here are the recommended steps -
 - If you need to upstream an engine change, you can either -
   - Make the changes in your public fork, pull them into your private clone for testing, then submit a PR from your fork.
   - Do the following in your private clone -
-    - Make your engine change in a feature branch of your private clone.
+    - Make the engine changes in a feature branch of your private clone.
     - Push said feature branch to your public fork (EG, `git push -u public-fork my-feature:my-feature`).
     - Submit a PR to Nu from that public branch as usual.
 
