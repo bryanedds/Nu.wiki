@@ -58,6 +58,23 @@ The common and quite good advice that functional programmers carry - such as tho
 
 More generally, type safety and memory safety are not as important in game development as they are in other domains. So tools and approaches that over-prioritize these concerns tend to be less applicable if not downright problematic. Fortunately, F# seems to strike just the right balance in our case.
 
+## How do I work with Nu from a private repository?
+
+Some games need to be developed privately outside of the public view, such as for commercial reasons. This will require an augmented workflow of the typical github model -
+
+Here are the recommended steps -
+
+1) Fork Nu as usual, keeping said fork public.
+2) Make a private clone of your fork. This is where you will actually work on your game.
+3) Add a git remote on your private clone to your public fork with something like `git remote -add public-fork https://github.com/my-user-name/Nu.git`.
+4) Update Nu in your private clone as needed with something like `git pull public-fork master`.
+4) If you need to upstream an engine change, you can either -
+  a) Make said change in your public fork, pull said branch into your private clone for testing, then submit a PR as usual.
+  b) Do the following in your private clone -
+     i) Make your engine change in a feature branch of your private clone.
+     ii) Once it's tested in game, push said feature branch to your public fork with something like `git push -u public-fork my-feature:my-feature`.
+     iii) Submit a PR to Nu from that public branch as usual.
+
 ## Do you have generated API documentation?
 
 We do [here](https://bryanedds.github.io/Nu/)!
