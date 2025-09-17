@@ -425,6 +425,6 @@ Note that an address can only contain at most one wildcard or ellipsis since any
 
 Using relative addresses allow invariance with regards to dragging entity hierarchies around in the Gaia editor, avoiding breakages that would result from absolute addresses.
 
-For `Address.resolve`, when the input relation is absolute, it is returned. When the input relation is relative, it is applied on the input address.
+For `Address.resolve`, when the input relation is absolute, it is returned. When the input relation is relative, it is applied on the input address. For example, applying the relation `^/Entity2` on the address `Game/Screen/Group/Entity1` returns `Game/Screen/Group/Entity2`.
 
 `Address.relate` can be used to get the relative address between two absolute addresses.
