@@ -429,4 +429,4 @@ For `Address.resolve`, when the input relation is absolute, it is returned. When
 
 `Address.relate` can be used to get the relative address between two absolute addresses. For example, relating `Game/MyScreen/MyGroup1/MyEntity1` and `Game/MyScreen/MyGroup2/MyEntity2` gives `^/^/MyGroup2/MyEntity2`.
 
-The empty address is `[]` which is the result of `Game/^`. The parent of the empty address is itself, so `Game/^/^` is still `[]`. Note that an empty name is valid, so `` is the absolute address of an empty name, and `/` is the absolute address of two empty names. Meanwhile, `[]` cannot be used as a name, so `[]/Name` is invalid.
+The empty address is `[]` which is the result of `Game/^`. `[]` cannot be used as a name, so `[]/Name` is invalid. The parent of the empty address is itself, so `Game/^/^` is still `[]`. Note that an empty name is valid, so `‎​` is the absolute address of one empty name, and `/` is the absolute address of two empty names.
