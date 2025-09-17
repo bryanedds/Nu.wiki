@@ -66,7 +66,7 @@ Here are the recommended steps -
 
 - Fork Nu as usual, keeping said fork public.
 - Make a private clone of your fork. This is where you will actually work on your game.
-- On your clone, add a remote to your fork (EG, `git remote -add public-fork https://github.com/my-user-name/Nu.git`).
+- On your clone, add a remote to your fork (EG, `git remote add public-fork https://github.com/my-user-name/Nu.git`).
 - Update Nu in your private clone as needed (EG, `git pull public-fork master`).
 - If you need to upstream an engine change, you can either -
   - Make changes in your public fork, pull changes into your private clone for testing, then submit a PR from your fork.
