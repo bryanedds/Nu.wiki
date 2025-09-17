@@ -423,7 +423,7 @@ Note that an address can only contain at most one wildcard or ellipsis since any
 
 `^` and `~` enable relative addresses. `^` is the parent symbol and `~` is the current symbol. An address starting with `^` or `~` is a relative address, otherwise it is an absolute address. When `^` is not at the front, it points to the parent of the previous name. When `~` is not at the front, it points to the current name, IE does nothing.
 
-Using relative addresses allow invariance with regards to dragging entity hierarchies around in the Gaia editor, avoiding breakages that would result from absolute addresses.
+Using relative addresses allows invariance with regards to dragging entity hierarchies around in the Gaia editor, avoiding breakages that would result from absolute addresses.
 
 For `Address.resolve`, when the input relation is absolute, it is returned. When the input relation is relative, it is applied on the input address. For example, applying the relation `^/Entity2` on the address `Game/Screen/Group/Entity1` returns `Game/Screen/Group/Entity2`.
 
