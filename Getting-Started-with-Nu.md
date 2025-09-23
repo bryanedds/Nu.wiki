@@ -69,3 +69,9 @@ When you leave the Gameplay screen (or editor), the entities in that group will 
 To learn more about building a game in ImSim, check out `Jump Box`, `Breakout ImSim`, `Blaze Vector ImSim`, then `Terra Firma`. Read the ImSim tutorial here - https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim
 
 To learn more about how to actually start building a game in MMCC, please refer to the existing demo game project available in the solution, going from smallest to biggest, `Nelmish`, `Breakout MMCC`, `Blaze Vector MMCC`, then `Twenty 48`. Be sure to read the MMCC tutorial here first, tho - https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC
+
+# Choosing Between a Game Project and an Empty Project
+
+As you may notice, there's another decision to be made when choosing a new project type in Gaia; that is, whether to use a Game template or an Empty template. The Game templates include all the code and files for a Nu game with a fully articulated, multi-screen life-cycle. If you're ready to make a commercially releasable game title, it's recommended that you use a Game template to get you started quickly and provide good examples of how to make your own additional screens and screen flow.
+
+However, if you just want to play around with and quickly learn either of the APIs with a potential throwaway project, you can choose an Empty template. Alternatively, you can also choose an Empty template if you want complete control of the Nu Game Engine as defined by your exact needs and/or desires.
