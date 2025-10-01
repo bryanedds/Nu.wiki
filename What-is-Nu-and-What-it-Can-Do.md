@@ -45,6 +45,8 @@ Take a close look at the crispness of our rendering -
 
 Preserving rendering clarity over the pursuit of extreme photo-realism has been our implicit guiding philosophy. So far, people are really liking the results - even tho there remains much more work / features left to do! Given these good initial results, this philosophy will continue to guide our default rendering approach. We will consciously select for rendering techniques that preserve clarity as a priority over photo-realism-at-all-costs. That includes decisions around adopting rendering techniques from the ray-tracing space that, in many ways, are not yet practical for producing renders that preserve sufficient clarity on mid-tier and lower deployment targets. Simple techniques used expertly have much better results than complex techniques used mediocrely.
 
+So what all that means in practice when you get down to brass tacks is this - outside of our basic PBR pipeline, we don't even want to expose a post-process effect that becomes mandatory because compromises in other rendering techniques require it.
+
 ### Mutable Nu via the `mutable` Branch
 
 Additionally, we're now guaranteeing a policy of merging `master` to `mutable` branch at every release. The `mutable` branch is a purely imperative branch of Nu that we maintain for a couple of reasons -
