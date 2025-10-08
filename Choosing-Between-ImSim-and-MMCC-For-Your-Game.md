@@ -19,7 +19,7 @@ You can learn more about MMCC [here](https://github.com/bryanedds/Nu/wiki/Model-
 
 For all other types of games (or when the choice appears ambiguous), consider using `ImSim Game`. ImSim has the most flexible semantics that will work well with any type of game. You can learn more about ImSim [here](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim).
 
-ImSim works with the concept of `Simulants`, which can be one of these concepts:
+ImSim works directly with `Simulants`, which can be one of these following in Nu:
 - Game (the top-level world container)
 - Screen (only one screen can be active at any time; switching between screens can cue screen transitions)
 - Group (used to load Entities together, and for incremental loading of the world)
