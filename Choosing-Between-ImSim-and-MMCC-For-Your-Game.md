@@ -12,8 +12,6 @@ If you're building a turn-based game like -
 
 MMCC stands for "Model-Message-Command-Content" and it is inspired by the popular MVU model of the Elm architecture. 
 
-`Content` updates the logical model (the state transition graph) and `Command` updates the simulation model, which mutates the rendered world. Mixing these two (as in a straight equivalent of the MVU concept) would lead to coupling.
-
 MMCC will give you unparalleled precision and expressiveness in building these sorts of games. 
 You can learn more about MMCC [here](https://github.com/bryanedds/Nu/wiki/Model-View-Update-for-Games-via-MMCC).
 
