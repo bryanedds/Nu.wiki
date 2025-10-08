@@ -27,7 +27,7 @@ ImSim works directly with `Simulants`, which can be one of these following in Nu
 
 ### Forward compatible
 
-Technically, you can make any type of game with either approach, but some types of game will better utilize the affordances of one approach or the other. Also, it may simply come down to personal preference. If you're an extremely systematic coder and hold precision and program reasoning in the highest regard, you might prefer MMCC in more cases. 
+Technically, you can make any type of game with either approach, but some types of games will better utilize the affordances of one approach over the other. Also, it may simply come down to personal preference. If you're an extremely systematic coder and hold precision and program reasoning in the highest regard, you might prefer MMCC in more cases. 
 
 If you're an extremely pragmatic coder and just want to sling code as fast as possible or simply experiment, you might prefer ImSim.
 
