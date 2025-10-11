@@ -1,10 +1,6 @@
 # Tile Maps and Custom Properties in Nu Engine
 
-This guide explains how Nu Engine integrates with [Tiled Map Editor](https://www.mapeditor.org/) and how to use custom properties to control tile behavior.
-
-## Overview
-
-Nu Engine uses the **TiledSharp** library to load and render tile maps created in Tiled. Tile maps in Nu support various custom properties that allow you to define collision shapes, animations, elevation offsets, and custom metadata for individual tiles or layers.
+Nu uses the **TiledSharp** library to load and render tile maps created in Tiled. Tile maps in Nu support various custom properties that allow you to define collision shapes, animations, elevation offsets, and custom metadata for individual tiles or layers.
 
 ## Creating Tile Maps in Tiled
 
@@ -269,13 +265,3 @@ World.doTileMap "TileMap"
 - Example games using TileMaps:
   - **Blaze Vector** - Located in `Projects/Blaze Vector Mmcc/`
   - **OmniBlade** - Check the Nu repository's `omni-blade` branch for OmniBlade examples
-
-## Summary
-
-Nu's Tile Map system provides a powerful integration with Tiled Map Editor:
-
-- **Custom Properties**: `C` (Collision), `A` (Animation), `E` (Elevation), `I` (Info)
-- **Automatic Physics**: Collision shapes generated from tile properties
-- **Flexible Rendering**: Layer support, parallax, culling, and color tinting
-- **Two Facet Types**: Asset-based (TileMapFacet) or runtime (TmxMapFacet)
-- **Performance**: Adjacent tiles are optimized into strips
