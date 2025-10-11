@@ -54,6 +54,8 @@ The following material will help you get started making games with Nu -
 
 [Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
 
+[Tile Maps via Tiled](https://github.com/bryanedds/Nu/wiki/Tile-Maps-via-Tiled)
+
 [Updating User‐Created Projects on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Projects-on-Engine-Updates)
 
 [Defining MMCC Model Types Effectively](https://github.com/bryanedds/Nu/wiki/Defining-MMCC-Model-Types-Effectively)
