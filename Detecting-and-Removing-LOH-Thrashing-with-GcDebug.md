@@ -1,5 +1,3 @@
-# Detecting LOH Thrashing with GcDebug
-
 Most reasonable uses of .NET GC have acceptable latency costs. For the most part, as long as you use the .NET GC in a reasonable way, your game's performance won't be impacted. However, there is one exception and that is LOH thrashing, which is when you temporarily allocate arrays of equal to or greater than 85k every frame or so. This will result in LOH collections that _can_ have noticeable game latency impact. Therefore, we provide the `GcDebug` feature to help you detect and remove these unreasonable GC usage patterns.
 
 ## What is LOH Thrashing?
