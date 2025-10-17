@@ -54,9 +54,9 @@ The following material will help you get started making games with Nu -
 
 [Tile Maps via Tiled](https://github.com/bryanedds/Nu/wiki/Tile-Maps-via-Tiled)
 
-[Detecting and Removing LOH Thrashing with GcDebug](https://github.com/bryanedds/Nu/wiki/Detecting-and-Removing-LOH-Thrashing-with-GcDebug)
-
 [Updating User‐Created Projects on Engine Updates](https://github.com/bryanedds/Nu/wiki/Updating-User%E2%80%90Created-Projects-on-Engine-Updates)
+
+[Detecting and Removing LOH Thrashing with GcDebug](https://github.com/bryanedds/Nu/wiki/Detecting-and-Removing-LOH-Thrashing-with-GcDebug)
 
 [Defining MMCC Model Types Effectively](https://github.com/bryanedds/Nu/wiki/Defining-MMCC-Model-Types-Effectively)
 
