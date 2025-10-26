@@ -4,11 +4,7 @@ Sometimes people find custom operators to be a stumbling block when using new F#
 
 ```F#
     /// Specifies a static ImSim argument that DOESN'T reinitialize on code reload.
-    let
-#if !DEBUG
-        inline
-#endif
-        (|=) (lens : Lens<'a, 's>) (value : 'a) =
+    let (|=) (lens : Lens<'a, 's>) (value : 'a) =
         { ArgType = InitializingArg; ArgLens = lens; ArgValue = value } : 's ArgImSim
 ```
 
@@ -34,11 +30,7 @@ The `@=` operator will keep the property of a simulant synchronized with a chang
 
 ```F#
     /// Define a static property equality that doesn't reinitialize on code reload.
-    let
-#if !DEBUG
-        inline
-#endif
-        (!=) (lens : Lens<'a, 's>) (value : 'a) : 's DefinitionContent =
+    let (!=) (lens : Lens<'a, 's>) (value : 'a) : 's DefinitionContent =
         PropertyContent (PropertyContent.make InitializingProperty lens value)
 ```
 
