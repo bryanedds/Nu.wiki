@@ -3,11 +3,24 @@ Sometimes people find custom operators to be a stumbling block when using new F#
 ### Operators for ImSim
 
 ```F#
+    /// Specifies a static ImSim argument that DOESN'T reinitialize on code reload.
+    let
+#if !DEBUG
+        inline
+#endif
+        (|=) (lens : Lens<'a, 's>) (value : 'a) =
+        { ArgType = InitializingArg; ArgLens = lens; ArgValue = value } : 's ArgImSim
+```
+
+The `|=` operator will define the property of a simulant as some unchanging value in an ImSim context. Even on code reload, its value will not change.
+
+```F#
     /// Specifies a static ImSim argument.
     let (.=) (lens : Lens<'a, 's>) (value : 'a) =
         { ArgStatic = true; ArgLens = lens; ArgValue = value } : 's ArgImSim
 ```
-The `.=` operator will define the property of a simulant as some unchanging value in an ImSim context.
+
+The `.=` operator will define the property of a simulant as some unchanging value in an ImSim context, but it _will_ update once on code reload.
 
 ```F#
     /// Specifies a dynamic ImSim argument.
@@ -20,12 +33,24 @@ The `@=` operator will keep the property of a simulant synchronized with a chang
 ### Operators for MMCC
 
 ```F#
+    /// Define a static property equality that doesn't reinitialize on code reload.
+    let
+#if !DEBUG
+        inline
+#endif
+        (!=) (lens : Lens<'a, 's>) (value : 'a) : 's DefinitionContent =
+        PropertyContent (PropertyContent.make InitializingProperty lens value)
+```
+
+The `!=` operator will define the property of a simulant as some unchanging value in an MMCC context. Even on code reload, its value will not change.
+
+```F#
     /// Define a static property equality.
     let (==) (lens : Lens<'a, 's>) (value : 'a) : DefinitionContent =
         PropertyContent (PropertyContent.make true lens value)
 ```
 
-The `==` operator will define the property of a simulant as some unchanging value in an MMCC context.
+The `==` operator will define the property of a simulant as some unchanging value in an MMCC context, but it _will_ update once on code reload.
 
 ```F#
     /// Define a dynamic property equality.
