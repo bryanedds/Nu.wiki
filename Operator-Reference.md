@@ -81,7 +81,7 @@ The `=|>` operator will cause an event to produce a signal (either a Message or 
         static member (<--) (address : 'a Address, address2 : 'b Address) : 'b Address = Address.acatsf address address2
 ```
 
-These are the various operators used to conveniently compose new addresses. Generally, if you stick to the MMCC API, you won't have to compose address much yourself.
+These are the various operators used to conveniently compose new addresses. Generally, if you stick to the ImSim or MMCC APIs, you won't have to compose address much yourself.
 
 ```F#
     /// Concatenate an address with a simulant's address, forcing the type of first address.
