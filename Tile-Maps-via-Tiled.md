@@ -247,4 +247,4 @@ World.doTileMap "TileMap"
 - [Nu Engine Documentation](https://github.com/bryanedds/Nu)
 - Example games using TileMaps:
   - **Blaze Vector** - Located in `Projects/Blaze Vector Mmcc/`
-  - **OmniBlade** - Check the Nu repository's `omni-blade` branch for OmniBlade examples
+  - **Omni Blade** - Check the Nu repository's `omni-blade` branch for Omni Blade examples
