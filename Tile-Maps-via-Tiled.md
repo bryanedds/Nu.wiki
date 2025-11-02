@@ -241,23 +241,6 @@ World.doTileMap "TileMap"
 4. **Custom Info**: Use the `I` property consistently across your project for custom tile metadata
 5. **Compression**: See the note below about TiledSharp performance issues with compression
 
-## Known Issues
-
-### ⚠️ TiledSharp Compression Performance Bug (Issue #582)
-
-**Problem**: TiledSharp's base64 + zlib decompression can be extremely slow on some machines (particularly newer hardware) when loading large maps.
-
-**Symptoms**: Long load times when opening maps with base64/zlib compression.
-
-**Workaround**: Disable compression in Tiled when exporting large maps:
-
-1. In Tiled, go to **Map → Map Properties**
-2. Set **Tile Layer Format** to **Base64 (uncompressed)** instead of **Base64 (zlib compressed)**
-
-![Tiled compression setting](https://github.com/bryanedds/Nu/assets/1625560/8e75de61-47bb-4bf8-a847-f9689ce3357c)
-
-**Status**: This is a known issue with the TiledSharp library. See [Issue #582](https://github.com/bryanedds/Nu/issues/582) for details.
-
 ## Additional Resources
 
 - [Tiled Map Editor Documentation](https://doc.mapeditor.org/)
