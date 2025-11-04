@@ -43,7 +43,7 @@ Take a close look at the crispness of our rendering -
 
 ![image](https://github.com/user-attachments/assets/fa88a1a5-e793-44cb-8113-4a6bf8468d4c)
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3f55e785-6b3b-499a-a91f-5fae96fc28fd" />
+![image](https://github.com/user-attachments/assets/3f55e785-6b3b-499a-a91f-5fae96fc28fd)
 
 Preserving rendering clarity over the pursuit of extreme photo-realism has been our implicit guiding philosophy. So far, people are really liking the results - even tho there remains much more work / features left to do! Given these good initial results, this philosophy will continue to guide our default rendering approach. We will consciously select for rendering techniques that preserve clarity as a priority over photo-realism-at-all-costs. That includes decisions around adopting rendering techniques from the ray-tracing space that, in many ways, are not yet practical for producing renders that preserve sufficient clarity on mid-tier and lower deployment targets. Simple techniques used expertly have much better results than complex techniques used mediocrely.
 
