@@ -14,7 +14,7 @@
 
 7. If you're on Linux, install the OS-level dependencies by running the `Configure.Linux.Development.sh` shell script found in Nu's root folder.
 
-8. Open up `Nu.sln` from the cloned repo with your chosen editor. In Visual Studio 2022, you'll see a view similar to this -
+8. Open up `Nu.sln` from the cloned repo with your chosen editor. In Visual Studio 2026, you'll see a view similar to this -
 
 ![image](https://github.com/bryanedds/Nu/assets/1625560/e3e431c7-d64a-4166-9e19-3230cfd3f72a)
 
