@@ -4,7 +4,7 @@ Nu has a special system for efficiently and conveniently handling assets called 
 
 The first thing you might notice about assets in Nu is that they are not built like normal assets via Visual Studio. The Visual Studio projects themselves need to have no knowledge of a game’s assets. Instead, assets are built by a program called Nu.Pipe.exe. Nu.Pipe knows what assets to build by itself consulting the AssetGraph.nuag file. During the build process of a given Nu game project, Nu.Pipe is invoked from the build command line like so –
 
-`dotnet "$(MSBuildProjectDirectory)/../../Nu/Nu.Pipe/bin/$(Configuration)/net9.0/Nu.Pipe.dll" "$(MSBuildProjectDirectory)/" "$(MSBuildProjectDirectory)/bin/$(Configuration)/net9.0/" "$(MSBuildProjectDirectory)/refinement/" "False"`
+`dotnet "$(MSBuildProjectDirectory)/../../Nu/Nu.Pipe/bin/$(Configuration)/net10.0/Nu.Pipe.dll" "$(MSBuildProjectDirectory)/" "$(MSBuildProjectDirectory)/bin/$(Configuration)/net10.0/" "$(MSBuildProjectDirectory)/refinement/" "False"`
 
 Nu.Pipe constructs an AssetGraph object from the project's AssetGraph.nuag file, then uses its API to copy all asset files the nuag file directs it to discover to the project's output directory (depending on the build mode). Additional processing can occur during copy, such as with the `ConvertToDds` specifier. Note that for speed, Nu.Pipe copies only missing or recently altered assets based on their file time stamps.
 
@@ -12,26 +12,29 @@ Let’s study the structure of the data found inside a new game project’s Asse
 
 ```
 [[Default
-  [[Assets Assets/Default [bmp png psd ttf] [PsdToPng] [Render2d]]
+  [[Assets Assets/Default [bmp png psd ttf skel json] [PsdToPng] [Render2d]]
    [Assets Assets/Default [jpg jpeg tga tif tiff dds] [ConvertToDds] [Render3d]]
-   [Assets Assets/Default [cbm fbx dae obj mtl glsl raw] [] [Render3d]]
+   [Assets Assets/Default [cbm fbx gltf glb dae obj mtl raw] [] [Render3d]]
    [Assets Assets/Default [wav ogg mp3] [] [Audio]]
+   [Assets Assets/Default [cur] [] [Cursor]]
    [Assets Assets/Default [nueffect nuscript csv] [] [Symbol]]
-   [Assets Assets/Default [nuentity nugroup tsx tmx] [] []]]]
+   [Assets Assets/Default [nuentity nugroup tsx tmx atlas nav nbrd glsl bin] [] []]]]
  [Gui
-  [[Assets Assets/Gui [bmp png psd ttf] [PsdToPng] [Render2d]]
+  [[Assets Assets/Gui [bmp png psd ttf skel json] [PsdToPng] [Render2d]]
    [Assets Assets/Gui [jpg jpeg tga tif tiff dds] [ConvertToDds] [Render3d]]
-   [Assets Assets/Gui [cbm fbx dae obj mtl glsl raw] [] [Render3d]]
+   [Assets Assets/Gui [cbm fbx gltf glb dae obj mtl raw] [] [Render3d]]
    [Assets Assets/Gui [wav ogg mp3] [] [Audio]]
+   [Assets Assets/Gui [cur] [] [Cursor]]
    [Assets Assets/Gui [nueffect nuscript csv] [] [Symbol]]
-   [Assets Assets/Gui [nuentity nugroup tsx tmx] [] []]]]
+   [Assets Assets/Gui [nuentity nugroup tsx tmx atlas nav nbrd glsl bin] [] []]]]
  [Gameplay
-  [[Assets Assets/Gameplay [bmp png psd ttf] [PsdToPng] [Render2d]]
+  [[Assets Assets/Gameplay [bmp png psd ttf skel json] [PsdToPng] [Render2d]]
    [Assets Assets/Gameplay [jpg jpeg tga tif tiff dds] [ConvertToDds] [Render3d]]
-   [Assets Assets/Gameplay [cbm fbx dae obj mtl glsl raw] [] [Render3d]]
+   [Assets Assets/Gameplay [cbm fbx gltf glb dae obj mtl raw] [] [Render3d]]
    [Assets Assets/Gameplay [wav ogg mp3] [] [Audio]]
+   [Assets Assets/Gameplay [cur] [] [Cursor]]
    [Assets Assets/Gameplay [nueffect nuscript csv] [] [Symbol]]
-   [Assets Assets/Gameplay [nuentity nugroup tsx tmx] [] []]]]]
+   [Assets Assets/Gameplay [nuentity nugroup tsx tmx atlas nav nbrd glsl bin] [] []]]]]
 ```
 
 This file uses Nu’s s-expression syntax. Why s-expression syntax? Because - https://vsynchronicity.com/2020/03/01/s-expression-the-ultimate-format/
