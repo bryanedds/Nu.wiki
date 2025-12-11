@@ -41,7 +41,7 @@ We provide a high-level API called `ImSim` that provides a immediate-mode style 
 
 Take a close look at the crispness of our real-time 3D rendering -
 
-![image](https://github.com/user-attachments/assets/fa88a1a5-e793-44cb-8113-4a6bf8468d4c)
+![image](https://github.com/user-attachments/assets/3f55e785-6b3b-499a-a91f-5fae96fc28fd)
 
 ![image](https://github.com/user-attachments/assets/3f55e785-6b3b-499a-a91f-5fae96fc28fd)
 
