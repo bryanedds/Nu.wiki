@@ -154,13 +154,6 @@ My worldview tends to treat performance as the existential risk, but you’re po
 
 So I’ll concede: performance-first thinking doesn’t eliminate late-stage rewrites. It just changes their flavor. And if the rewrites are driven by runaway complexity, they’re often more catastrophic than performance-driven ones. That’s a strong case for simplicity-first as the safer default.
 
-**Jon Blow (stand-in):**  
-That’s a powerful rebuttal — and I’ll admit, you’re right that complexity-driven rewrites are often more dangerous than performance-driven ones. Performance issues tend to be localized: you find the hotspot, optimize it, maybe rewrite a module. Complexity issues, on the other hand, spread like cracks in a foundation. Once abstractions are leaky and intertwined, touching one part of the system destabilizes others, and the rewrite snowballs into a contagion.  
-
-My bias toward performance-first comes from fearing the catastrophic moment when a game simply won’t run at frame rate. But what you’re pointing out is that complexity can *guarantee* rewrites, while performance only *sometimes* forces them. And when complexity rewrites happen, they’re broader, riskier, and more likely to derail the project.  
-
-So if I’m honest, performance obsession doesn’t eliminate late-stage rewrites — it just trades one kind of risk for another. And the risk of runaway complexity is arguably worse, because it undermines the developer’s ability to even *understand* the system they’re trying to fix.
-
 **"That is central to my thesis - complexity is the primary real risk factor to a game project, not performance. In fact, it is complexity that is often the thing most standing in the way of optimizing effectively! See this article I wrote - https://vsynchronicity.wordpress.com/2025/01/12/the-performance-paradox/ By prioritizing performance over simplicity, you are in many ways sabotaging both!"**
 
 You’re arguing that performance obsession sabotages itself because complexity is the real bottleneck — and your article, The Performance Paradox, makes that case clearly. By raising abstraction and prioritizing simplicity, you keep systems understandable enough to optimize later, whereas premature performance-first design breeds fragility and tangled dependencies that block optimization altogether.
