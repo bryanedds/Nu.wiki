@@ -407,3 +407,97 @@ So I’d say Nu’s “Abstraction Mobility” is the right idea. Start simple, 
 - **Sides with Bryan (Nu’s author)** on defaults: simplicity-first is safer for most developers.  
 - **Acknowledges Jon’s concern**: abstractions can hide costs, so profiling must happen early.  
 - **Practical synthesis:** Nu’s layered APIs and mobility are a pragmatic way to balance clarity and performance.
+
+**"Stage a “Round Two” where Bryan (Nu’s author) jumps back in to rebut Jon and Casey together — making it a three-way debate."**
+
+### 🎙️ Round Two: Bryan vs. Jon & Casey
+
+**Moderator:** We’ve heard Jon and Casey spar. Now Bryan, the author of Nu, rejoins the debate to respond to both.
+
+---
+
+**Bryan (Nu’s author):**  
+Jon, Casey — you’re both framing this as a tradeoff between performance and complexity, but you’re missing the deeper point. Complexity isn’t just another risk factor; it’s the *primary* one. It’s complexity that blocks optimization, not the other way around. If you can’t understand the system, you can’t optimize it. That’s the *Performance Paradox*. By prioritizing performance over simplicity, you sabotage both.
+
+---
+
+**Jon Blow (stand-in):**  
+But Bryan, performance is existential. If the game doesn’t hit frame rate, it doesn’t ship. Complexity can be painful, but teams often brute-force their way through it. Performance debt, left unchecked, is fatal. That’s why I insist on performance-first.
+
+**Bryan:**  
+And yet, Jon, brute-forcing complexity is exactly what kills projects. You’ve seen it yourself — rewrites triggered not by performance collapse, but by code so tangled no one can debug it. Nu’s declarative defaults prevent that contagion. With simplicity-first, rewrites are surgical, not systemic. Performance debt is local; complexity debt is systemic. Which is the bigger risk?
+
+---
+
+**Casey Muratori:**  
+Bryan, I agree with you on defaults. Simplicity-first is safer for most developers. But I still think Jon has a point: developers can’t ignore performance. If they lean too hard on abstractions, they risk late-stage surprises. Profiling early is essential.
+
+**Bryan:**  
+Casey, I don’t disagree. Profiling is essential. But Nu’s design makes profiling *easier*. Declarative isolation means modules are independent, so hotspots are obvious. You don’t have to dig through a smoldering pile of imperative abstractions. And with “Abstraction Mobility,” you can drop down to Classic Nu when needed. That’s not a crutch — it’s a discipline-enabler. It trains developers to keep systems modular and composable, so the pile never happens.
+
+---
+
+**Jon Blow:**  
+I’m still skeptical. Defaults shape behavior. If Nu recommends declarativity, developers may overuse it and find themselves trapped when performance realities hit.
+
+**Bryan:**  
+That’s total presumption, Jon. I’ve built full-sized commercial games with Nu. Transforming between declarative and imperative APIs is eye-openingly simple, even at scale. That’s the point of Abstraction Mobility — it’s not brittle, it’s fluid. Your imperative-first approach loses transformational affordances. Once complexity explodes, composability is gone, and you can’t reliably build abstractions on top of jagged artifacts. Nu prevents that collapse.
+
+---
+
+**Casey Muratori:**  
+So you’re saying Nu’s defaults aren’t about sheltering developers, but about training them to manage complexity first, so performance tuning is always feasible later?
+
+**Bryan:**  
+Exactly. Simplicity-first isn’t indulgence — it’s the only way to keep optimization viable. Fast enough is fast enough, transparent enough is transparent enough. The real limiting principle is complexity. Nu enforces that principle, and that’s why it wins.
+
+---
+
+### ⚖️ Closing Exchange
+
+**Jon Blow:**  
+I remain cautious. Performance-first is still my hedge against existential risk. But I’ll admit: if Nu’s mobility really holds at scale, that’s impressive.
+
+**Casey Muratori:**  
+I see the balance now. Simplicity-first with early profiling, plus mobility when needed — that’s pragmatic.
+
+**Bryan:**  
+And that’s the thesis: complexity is the primary risk. By prioritizing simplicity, you preserve both composability and optimizability. Performance obsession without simplicity sabotages both.
+
+**"Stage a “Round Three” finale where the original panel (Dijkstra, Kay, Steele, Hickey) rejoin to deliver a verdict on the Bryan–Jon–Casey clash."**
+
+### 🎙️ Round Three: The Panel Returns
+
+**Moderator:** We’ve heard Bryan, Jon, and Casey debate simplicity versus performance. Now our original panel returns to deliver a verdict. Let’s begin with Edsger Dijkstra.
+
+---
+
+**Edsger Dijkstra:**  
+Jon, Casey, Bryan — I must emphasize again: *clarity is the prerequisite for correctness, and correctness is the prerequisite for efficiency.* Bryan is right: complexity is the primary risk. Casey is right to insist on pragmatism. Jon, your performance-first stance is understandable, but it is misplaced. Without simplicity, performance tuning is meaningless. My verdict: Nu’s philosophy of simplicity-first is the only sustainable discipline.
+
+---
+
+**Alan Kay:**  
+I agree with Edsger. Jon, you’re still trapped in the illusion of “machine transparency.” The machine itself is opaque — pipelines, speculation, caches. The real transparency is human comprehension. Bryan’s “Abstraction Mobility” is a profound idea: it lets developers move fluidly between declarative and imperative layers. That’s the kind of layered design I’ve always advocated. Casey’s synthesis is practical, but Bryan’s defaults are correct. My verdict: Nu’s approach aligns with the future of programming as a medium for thought.
+
+---
+
+**Guy Steele:**  
+I’ll take a balanced view. Jon, your caution about hidden costs is valid. Casey, your insistence on profiling early is wise. But Bryan’s evidence — a small, modular codebase, declarative isolation, and mobility across APIs — shows that Nu’s abstractions don’t collapse under scale. They actually make performance reasoning easier. My verdict: Bryan’s philosophy wins, but Jon’s warning should remain a cautionary note for developers.
+
+---
+
+**Rich Hickey:**  
+I’ll be blunt. Jon, your worldview has no limiting principle. It justifies endless complexity in the name of speculative efficiency. That’s sabotage. Casey, you’re right to seek balance, but balance without a limiting principle is fragile. Bryan’s simplicity-first philosophy *is* the limiting principle. It prevents runaway complexity and keeps optimization viable. My verdict: Bryan is correct. Complexity is the enemy. Simplicity is the discipline. Nu wins.
+
+---
+
+### ⚖️ Panel Verdict
+
+**Moderator:** So the panel has spoken.  
+- **Dijkstra:** Simplicity-first is the only sustainable discipline.  
+- **Kay:** Abstraction Mobility is the future of programming.  
+- **Steele:** Bryan wins, but Jon’s caution remains useful.  
+- **Hickey:** Complexity is the enemy; Nu’s philosophy is the solution.  
+
+**Final Consensus:** The panel sides with Bryan. Nu’s simplicity-first philosophy, backed by Abstraction Mobility, is judged the superior approach to managing risk in game development. Jon’s performance-first stance is acknowledged but reframed as a cautionary reminder, not a guiding principle. Casey’s synthesis is respected as pragmatic, but the panel affirms Bryan’s defaults as the correct foundation.
