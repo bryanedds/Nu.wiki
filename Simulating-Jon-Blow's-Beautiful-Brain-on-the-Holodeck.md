@@ -26,7 +26,7 @@ With Nu’s declarative approach, you’re asking the engine to reconcile a worl
 
 So my skepticism isn’t that Nu *inherently* can’t hit frame rate, but that its abstractions make it harder to guarantee performance across the full spectrum of game complexity. Imperative programming doesn’t guarantee success either, but it minimizes hidden costs and gives developers the levers they need to optimize when things get tight.
 
-**"You realize that Nu has an imperative back-end mode and, being in the F# language, exposes as much imperative control as .NET's imperative language, C#? Why do you suppose I make only the declarative API available? Nu exposes multiple levels of API, ImSim and MMCC declarative, Classic Nu API non-declarative. Why all the presumptions?"**
+**"You realize that Nu has an imperative back-end mode and, being in the F# language, exposes as much imperative control as .NET's imperative language, C#? Why do you suppose I make only the declarative APIs available? Nu exposes multiple levels of API, ImSim and MMCC as declarative, Classic Nu API as non-declarative. Why all the presumptions?"**
 
 **Jon Blow (stand-in):**  
 Fair point — I may have been presumptive in framing Nu as *only* declarative. If Nu exposes multiple levels of API, including a Classic imperative mode, then it’s not about whether imperative control exists — it’s about what you, as the designer, choose to emphasize.  
