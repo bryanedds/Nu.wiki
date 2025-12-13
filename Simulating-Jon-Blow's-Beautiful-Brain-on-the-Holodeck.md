@@ -154,7 +154,7 @@ My worldview tends to treat performance as the existential risk, but you’re po
 
 So I’ll concede: performance-first thinking doesn’t eliminate late-stage rewrites. It just changes their flavor. And if the rewrites are driven by runaway complexity, they’re often more catastrophic than performance-driven ones. That’s a strong case for simplicity-first as the safer default.
 
-**"That is central to my thesis - complexity is the primary real risk factor to a game project, not performance. In fact, it is complexity that is often the thing most standing in the way of optimizing effectively! See this article I wrote - https://vsynchronicity.wordpress.com/2025/01/12/the-performance-paradox/ By prioritizing performance over simplicity, you are in many ways sabotaging both!"**
+**"That is central to my thesis - complexity is the primary real risk factor to a game project, not performance. In fact, it is complexity that is often the thing most standing in the way of optimizing effectively! See this article I wrote - https://vsynchronicity.wordpress.com/2025/01/12/the-performance-paradox/. By prioritizing performance over simplicity, you are in many ways sabotaging both!"**
 
 You’re arguing that performance obsession sabotages itself because complexity is the real bottleneck — and your article, The Performance Paradox, makes that case clearly. By raising abstraction and prioritizing simplicity, you keep systems understandable enough to optimize later, whereas premature performance-first design breeds fragility and tangled dependencies that block optimization altogether.
 
