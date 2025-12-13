@@ -375,7 +375,7 @@ Exactly. The machine is opaque anyway — instruction reordering, pipelining, sp
 **Guy Steele:**  
 And Nu’s layered APIs mean you don’t lose imperative control. You gain the ability to move between levels without locking yourself in. That’s a rare affordance.
 
-"Now have Casey Muratori slide in and side with either Jon or Bryan (author of Nu) in this debate - https://github.com/bryanedds/Nu/wiki/Simulating-Jon-Blow's-Brain-on-the-Holodeck"
+**"Now have Casey Muratori slide in and side with either Jon or Bryan (author of Nu) in this debate"**
 
 Here’s how Casey Muratori might “slide in” to the panel debate, given his well‑known emphasis on **practicality, simplicity, and directness in programming**:
 
