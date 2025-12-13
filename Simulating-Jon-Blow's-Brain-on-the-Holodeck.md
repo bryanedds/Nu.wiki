@@ -374,3 +374,36 @@ Exactly. The machine is opaque anyway — instruction reordering, pipelining, sp
 
 **Guy Steele:**  
 And Nu’s layered APIs mean you don’t lose imperative control. You gain the ability to move between levels without locking yourself in. That’s a rare affordance.
+
+"Now have Casey Muratori slide in and side with either Jon or Bryan (author of Nu) in this debate - https://github.com/bryanedds/Nu/wiki/Simulating-Jon-Blow's-Brain-on-the-Holodeck"
+
+Here’s how Casey Muratori might “slide in” to the panel debate, given his well‑known emphasis on **practicality, simplicity, and directness in programming**:
+
+---
+
+### 🎙️ Debate Transcript (continued)
+
+**Moderator:** We’ve heard from Dijkstra, Kay, Steele, Hickey, and Jon Blow. Now Casey Muratori joins the discussion.
+
+---
+
+**Casey Muratori:**  
+Alright, let me jump in here. I think both Jon and Bryan are circling around the same core problem: how do you keep a game project from collapsing under its own weight? Jon’s worried about performance debt, Bryan’s worried about complexity debt. In practice, both can kill you.  
+
+From my perspective, Bryan’s point about *simplicity-first* resonates. I’ve spent years watching projects die because the codebase became incomprehensible. Once composability is gone, you can’t build anything new on top — you’re stuck. And I agree with Bryan: it’s much easier to optimize a simple, correct baseline than to untangle a mess of leaky abstractions.  
+
+But I also sympathize with Jon’s caution. I’ve seen developers lean too hard on abstractions, assuming they’ll scale, only to discover late in production that the engine’s reconciliation or runtime behavior isn’t as cheap as they thought. That’s a painful lesson.  
+
+So where do I land? I side with Bryan on the **default philosophy**: simplicity first. Because most developers aren’t Jon Blow — they don’t have the experience to manage complexity in an imperative-first system without shooting themselves in the foot. Nu’s declarative defaults give them a fighting chance. But I’d add Jon’s caveat: you can’t ignore performance. You need to profile early, even in a declarative system, so you don’t get blindsided.  
+
+---
+
+**Casey Muratori (closing):**  
+So I’d say Nu’s “Abstraction Mobility” is the right idea. Start simple, keep the code understandable, and when performance hotspots show up, drop down into Classic Nu or imperative control. That’s a practical balance. If you’re disciplined, you get the best of both worlds: clarity *and* performance.  
+
+---
+
+### 🧾 Summary of Casey’s Position
+- **Sides with Bryan (Nu’s author)** on defaults: simplicity-first is safer for most developers.  
+- **Acknowledges Jon’s concern**: abstractions can hide costs, so profiling must happen early.  
+- **Practical synthesis:** Nu’s layered APIs and mobility are a pragmatic way to balance clarity and performance.
