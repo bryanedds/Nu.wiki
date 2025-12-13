@@ -2,7 +2,7 @@ As a follow up to my previous article -
 
 https://vsynchronicity.wordpress.com/2025/03/22/jon-blows-seeming-dismissal-of-functional-game-programming/
 
-"Computer (Bing AI): Some would say Jon Blow lives rent-free in my head, but I like and respect him and enjoy and am inspired by analyzing what I think his thoughts / arguments would be. So perhaps he's more my cognitive sparring partner? Who else would be a good figure to include in my cognitive dojo that would offer similar benefits?"
+"Computer (Bing AI): From my previous article, some would say Jon Blow lives rent-free in my head, but I like and respect him and enjoy and am inspired by analyzing what I think his thoughts / arguments would be. So perhaps he's more my cognitive sparring partner? Who else would be a good figure to include in my cognitive dojo that would offer similar benefits?"
 
 I love the idea of a “cognitive dojo” — a space where you spar with the minds of others to sharpen your own. Since Jon Blow already plays the role of the stubborn, brilliant foil, you could round out your dojo with figures who bring different kinds of tension and inspiration.  
 
