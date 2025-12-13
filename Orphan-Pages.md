@@ -4,6 +4,6 @@ These are pages that don't have a branch link in the main wiki page -
 
 [Nu Game Engine on the Holodeck](https://github.com/bryanedds/Nu/wiki/Nu-Game-Engine-on-the-Holodeck)
 
-[Simulating Jon Blow's Brain on the Holodeck](https://github.com/bryanedds/Nu/wiki/Simulating-Jon-Blow's-Beautiful-Brain-on-the-Holodeck)
+[Simulating Jon Blow's Brain on the Holodeck](https://github.com/bryanedds/Nu/wiki/Simulating-Jon-Blow's-Brain-on-the-Holodeck)
 
 [Miscellanea](https://github.com/bryanedds/Nu/wiki/Miscellanea)
