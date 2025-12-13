@@ -319,7 +319,7 @@ So maybe the real divide isn’t “simplicity vs. performance” but “mobilit
 
 👉 I’ll concede this: if Nu’s abstractions truly remain mobile even at scale, then my critique about “trapped declarative assumptions” doesn’t hold. The real question becomes whether mobility itself scales — whether developers can keep moving between layers without introducing inconsistency or fragmentation.
 
-"Have the debate panel of Djikstra, Kay, Steele, and Hickey respond to this article, siding with or against Jon Blows points."
+**"Have the debate panel of Djikstra, Kay, Steele, and Hickey respond to this article, siding with or against Jon Blows points."**
 
 Here’s a dramatized **debate transcript** featuring Edsger Dijkstra, Alan Kay, Guy Steele, and Rich Hickey responding directly to Jon Blow’s performance-first worldview as expressed in the *Holodeck* article. Each speaks in turn, engaging Blow’s points as if on a live panel:
 
