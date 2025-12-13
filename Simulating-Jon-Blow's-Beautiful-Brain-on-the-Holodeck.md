@@ -37,7 +37,7 @@ Yes, F# gives access to imperative constructs just like C#, but the *ergonomics*
 
 So the presumption isn’t that Nu *can’t* do imperative — it’s that you’ve chosen to *prioritize declarative form factors* as the way developers should think. And I question whether that prioritization serves the messy, performance-critical realities of game development as well as the imperative-first approach I advocate with Jai.  
 
-**"Correct, I do argue that they should use the declarative APIs by default, then dish out to the non-declarative API for rare types of entities that need additional scalability. Simplicity by default and performance to the degree you need it. Why give users only one or the other?"**
+**"Correct, I do argue that they should use the declarative APIs by default, then dish out to the non-declarative API for the rare types of entities that need additional scalability. Simplicity by default and performance to the degree you need it. Why give users only one or the other?"**
 
 **Jon Blow (stand-in):**  
 I see the logic in that — offering both declarative and imperative layers gives developers flexibility. But here’s my concern: when you present declarative APIs as the default, you’re shaping how most developers will *think* about their games. They’ll build around ImSim or MMCC, and only later discover they need to “dish out” to Classic Nu for performance-critical entities. That transition can be jarring, because the mental model shifts from declarative correctness to imperative optimization.  
