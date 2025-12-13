@@ -70,4 +70,4 @@ The following material will help you get started making games with Nu -
 
 [Creating a new Facet](https://github.com/bryanedds/Nu/wiki/Creating-a-new-Facet-for-Your-Game)
 
-[Leaf Pages](https://github.com/bryanedds/Nu/wiki/Leaf-Pages)
+[Orphan Pages](https://github.com/bryanedds/Nu/wiki/Orphan-Pages)
