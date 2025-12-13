@@ -374,13 +374,3 @@ Exactly. The machine is opaque anyway — instruction reordering, pipelining, sp
 
 **Guy Steele:**  
 And Nu’s layered APIs mean you don’t lose imperative control. You gain the ability to move between levels without locking yourself in. That’s a rare affordance.
-
----
-
-**Rich Hickey:**  
-Jon, you’re fighting the wrong enemy. Performance debt is local. Complexity debt is systemic. Nu solves the systemic risk. That’s why it wins.
-
----
-
-### Verdict
-The panel sides against Blow’s performance-first worldview. They argue that **simplicity-first is the only sustainable way to preserve optimizability**, and that Nu’s declarative philosophy directly addresses the risks Blow warns about.
