@@ -423,7 +423,7 @@ Jon, Casey — you’re both framing this as a tradeoff between performance and 
 But Bryan, performance is existential. If the game doesn’t hit frame rate, it doesn’t ship. Complexity can be painful, but teams often brute-force their way through it. Performance debt, left unchecked, is fatal. That’s why I insist on performance-first.
 
 **Bryan:**  
-And yet, Jon, brute-forcing complexity is exactly what kills projects. You’ve seen it yourself — rewrites triggered not by performance collapse, but by code so tangled no one can debug it. Nu’s declarative defaults prevent that contagion. With simplicity-first, rewrites are surgical, not systemic. Performance debt is local; complexity debt is systemic. Which is the bigger risk?
+And yet, Jon, brute-forcing complexity is exactly what kills projects. You’ve seen it yourself — rewrites triggered not by performance collapse, but by code so tangled no one can debug it. Nu’s declarative defaults prevent that contagion. With simplicity-first, rewrites are surgical, not systemic. Performance debt is (more) local; complexity debt is (more) systemic. Which is the bigger risk?
 
 ---
 
