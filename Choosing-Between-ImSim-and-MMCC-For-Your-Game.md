@@ -17,7 +17,7 @@ You can learn more about MMCC [here](https://github.com/bryanedds/Nu/wiki/Model-
 
 # When To Consider ImSim
 
-For all other types of games (or when the choice appears ambiguous), consider using `ImSim Game`. ImSim has the most flexible semantics that will work well with any type of game. You can learn more about ImSim [here](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim).
+For all other types of games (or when the choice appears ambiguous), consider using `ImSim`. ImSim has the most flexible semantics that will work well with any type of game. You can learn more about ImSim [here](https://github.com/bryanedds/Nu/wiki/Immediate-Mode-for-Games-via-ImSim).
 
 ImSim works directly with `Simulants`, which can be one of these following in Nu:
 - Game (the top-level world container)
