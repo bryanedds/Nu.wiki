@@ -7,3 +7,5 @@ Going forward, we will replace the use of the MIT license with a new license tha
 By creating this licensing approach, we hope to ensure the sustainability of Nu's development beyond what we could hope for with our current free open source model. By building new engine features such as the Block Editor (announcement soon!) under this new licensing regimen, we will be able seed the sort of engineering equity required to make our project investable and thus sustainable in the long run.
 
 _* Live support includes voice and/or video correspondence via discord with a developer within 12 business hours (US East) of the request._
+
+**NOTE: we haven't switched forward to the new license model yet. This wiki page will be updated when we do.**
