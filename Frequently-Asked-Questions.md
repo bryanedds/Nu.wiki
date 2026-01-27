@@ -75,10 +75,10 @@ Here are the recommended steps -
     - Push said feature branch to your public fork (EG, `git push -u public-fork my-feature:my-feature`).
     - Submit a PR to Nu from that public branch as usual.
 
-## Do you have generated API documentation?
-
-We do [here](https://bryanedds.github.io/Nu/)!
-
 ## Is world-streaming supported? If not, is it planned?
 
 Nu supports very large, high-fidelity scenes with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
+
+## Do you have generated API documentation?
+
+We do [here](https://bryanedds.github.io/Nu/)!
