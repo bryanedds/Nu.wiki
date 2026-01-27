@@ -81,4 +81,4 @@ We do [here](https://bryanedds.github.io/Nu/)!
 
 ## Is world-streaming supported? If not, is it planned?
 
-No, and here's why - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
+Nu supports very large, high-fidelity scenes with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
