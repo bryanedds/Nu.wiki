@@ -78,3 +78,7 @@ Here are the recommended steps -
 ## Do you have generated API documentation?
 
 We do [here](https://bryanedds.github.io/Nu/)!
+
+## Is world-streaming supported? If not, is it planned?
+
+No, and here's why - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
