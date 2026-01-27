@@ -1,3 +1,5 @@
+**NOTE: we haven't switched forward to the new license model yet. This wiki page will be updated when we do.**
+
 After [450 official releases](https://github.com/bryanedds/Nu/releases/tag/v19.12.0) at version 19.12.0 with over 16,350 commits, Nu's original mission of proving the viability and efficacy of functional and declarative game programming is more than accomplished!
 
 Our next mission is entering into the commercial game engine space. For us, it's not enough to prove out our engineering approaches; we also need to start influencing the direction of commercial game development by taking a share of the game engine market. To accomplish this while preserving Nu's open source value proposition, we've decided to start building real engineering equity with the adoption of a dual-licensing model for Nu!
@@ -7,5 +9,3 @@ Going forward, we will replace the use of the MIT license with a new license tha
 By creating this licensing approach, we hope to ensure the sustainability of Nu's development beyond what we could hope for with our current free open source model. By building new engine features such as the Block Editor (announcement soon!) under this new licensing regimen, we will be able seed the sort of engineering equity required to make our project investable and thus sustainable in the long run.
 
 _* Live support includes voice and/or video correspondence via discord with a developer within 12 business hours (US East) of the request._
-
-**NOTE: we haven't switched forward to the new license model yet. This wiki page will be updated when we do.**
