@@ -77,7 +77,7 @@ Here are the recommended steps -
 
 ## Is world-streaming supported? If not, is it planned?
 
-Nu supports very large, high-fidelity scenes with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
+Nu supports very large, high-fidelity scenes (mega-zones) with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
 
 ## Do you have generated API documentation?
 
