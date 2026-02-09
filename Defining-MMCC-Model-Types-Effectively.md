@@ -35,7 +35,7 @@ additional serialization support, you can write your own TypeConverter subclass 
 1. add a conversion for an existing type by writing your own type converter subclass and use the `assignTypeConverter` function to plug it into the runtime, or
 2. decorate your own type with the `[<TypeConverter (...)>]` attribute.
 
-If it's a common type you think others will needed, however, please file an issue requesting that the type become serializable out of the box.
+If it's a common type you think others will need, however, please file an issue requesting that the type become serializable out of the box.
 
 # Efficient MMCC Model Equality Checks
 
