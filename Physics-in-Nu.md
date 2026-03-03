@@ -19,8 +19,8 @@ bryanedds — 7:53 PM
 @fswadling - have you tried using `ManualMotion`?
 `ManualMotion` allows you to manually handle body transform events from the physics engine. You can then apply that
 directly to the pure data representation from which you can bind the player entity dynamically via ImSim or MMCC.
-Gameplay movement of said player entity can then be done with corresponding calls to `World.setBodyLinearVelocity` or
-`World.setBodyCenter`.
+Gameplay movement of said player entity can then be done with corresponding calls to `World.setBodyLinearVelocity`
+or `World.setBodyCenter`.
 Omni Blade's AvatarDispatcher uses this sort of approach to preserve unidirectionality.
 In fact, preserving unidirectionality is the exact reason `ManualMotion` was created.
 Without it, physics-driven entities force the sort of bidirectionality on MMCC that it can't handle well.
