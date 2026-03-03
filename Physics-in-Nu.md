@@ -10,7 +10,7 @@ TODO: more detail.
 
 ### Synchronized or Manual Physics Motion
 
-You can set the `PhysicsMotion` property of a physics-based entity to `ManualMotion` to prevent changes to the entity's transformation properties from being automatically synchronized with the physics backend. However, enabling `ManualMotion` also means that whenever you need to change the physical transformation of such an entity, you must do so via a function call such as `World.setBodyLinearVelocity` or `World.setBodyCenter`. Changing an entity's transformation via its transform property will have no effect on its physical representation when in ManualMotion.
+You can set the `PhysicsMotion` property of a physics-based entity to `ManualMotion` to prevent changes to the entity's transformation properties from being automatically synchronized with the physics backend. However, enabling `ManualMotion` also means that whenever you need to change the physical transformation of such an entity, you must do so via a function call such as `World.setBodyLinearVelocity` or `World.setBodyCenter`. Changing an entity's transformation via its transform properties will have no effect on its physical representation when in `ManualMotion`.
 
 More detail from a discord exchange -
 
