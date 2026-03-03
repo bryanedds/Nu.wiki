@@ -34,6 +34,6 @@ Applying movement velocity on input -
 https://github.com/bryanedds/Nu/blob/8992688a72bf5e69e24e4a8d661bfc441a5c4533/Projects/Omni%20Blade/Field/FieldDispatcher.fs?plain=1#L720C1-L725C99
 Warping character such as through a portal -
 https://github.com/bryanedds/Nu/blob/8992688a72bf5e69e24e4a8d661bfc441a5c4533/Projects/Omni%20Blade/Field/FieldDispatcher.fs?plain=1#L772C1-L774C106
-The important thing to understand is that the solution this sort of issue is to remove the bidirectionality like
+The important thing to understand is that the solution to this sort of issue is to remove the bidirectionality like
 `ManualMotion` does rather than trying to 'fix it up' via hacks and such.
 ```
