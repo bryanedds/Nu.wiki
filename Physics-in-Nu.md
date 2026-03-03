@@ -1,6 +1,6 @@
 TODO: basic content.
 
-Nu has two physics engines, AetherPhysics for 2D and Jolt Physics for 3D.
+Nu has two default physics engines, Box2D.NET Physics for 2D and Jolt Physics for 3D. It also has the legacy Aether Physics for 2D that you can opt-into via your NuPlugin.
 
 ### Fast Imperative Physics Behind a Purely Functional API?
 
