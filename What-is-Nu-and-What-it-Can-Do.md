@@ -18,7 +18,7 @@ Let's expand on each of those terms –
 
 Nu is mature and exposes multiple levels of programmability depending on your performance needs. For high-level programming, there’s the ImGui-inspired declarative ImSim API. Alternatively, there's the MVU-like declarative MMCC programming API. Below that, there's the classic Nu API where everything is done with manual world and entity transformations, with fine-grained render calls exposed directly.
 
-There is a 2D tile map system that utilizes `Tiled#`, a 3D terrain system, 2D physics via `Aether Physics`, and 3D physics via `Jolt`. 2D and deferred physically-based 3D rendering are done with cross-platform `OpenGL 4.6`. Audio and other IO systems are handled in a cross-platform way with `SDL2`. There is also an asset management system via `AssetGraph` to make sure your game can run on memory-constrained devices such as mobile. There is a declarative special effects system called, appropriately enough, `EffectSystem`, as well as an efficient `ParticleSystem`, and a threaded 3D model animation system. On top of everything, there is a built-in WYSIWYG editor with live content and hot code reloading called Gaia which can undo and redo gameplay for advanced development and debugging scenarios.
+There is a 2D tile map system that utilizes `Tiled#`, a 3D terrain system, 2D physics via `Aether Physics`, and 3D physics via `Jolt`. 2D and deferred physically-based 3D rendering are done with cross-platform `OpenGL 4.6`. Audio and other IO systems are handled in a cross-platform way with `SDL3`. There is also an asset management system via `AssetGraph` to make sure your game can run on memory-constrained devices such as mobile. There is a declarative special effects system called, appropriately enough, `EffectSystem`, as well as an efficient `ParticleSystem`, and a threaded 3D model animation system. On top of everything, there is a built-in WYSIWYG editor with live content and hot code reloading called Gaia which can undo and redo gameplay for advanced development and debugging scenarios.
 
 `Functional (w/ Imperative Configuration)`
 
@@ -84,5 +84,3 @@ In this talk, [Platform as a Reflection of Values](https://www.youtube.com/watch
 ### Research Inspiration
 
 Other than my research, here's a list of [the people whose work most inspired Nu Game Engine](https://github.com/bryanedds/Nu/wiki/People-Whose-Work-Most-Influenced-Nu-Game-Engine).
-
-DEV NOTE: Nu on Windows currently uses `SDL2-2.28.5-win32-x64`, `SDL2_image-2.8.2-win32-x64`, `SDL2_ttf-2.22.0-win32-x64`, and `SDL2_mixer-2.8.0-win32-x64`.
