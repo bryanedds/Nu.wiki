@@ -1,0 +1,1 @@
+TODO: add metadata (version, build params) for the native DLL/SO/DYLIB's in `./Nu/Nu`.
