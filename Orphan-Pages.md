@@ -6,4 +6,6 @@ These are pages that don't have a branch link in the main wiki page -
 
 [Simulating Jon Blow's Brain on the Holodeck](https://github.com/bryanedds/Nu/wiki/Simulating-Jon-Blow's-Brain-on-the-Holodeck)
 
+[Native Dependency Metadata](https://github.com/bryanedds/Nu/wiki/Native-Dependency-Metadata)
+
 [Miscellanea](https://github.com/bryanedds/Nu/wiki/Miscellanea)
