@@ -16,6 +16,6 @@ ShaderC for Android (`./Nu/Nu.Dependencies/ShaderC/android`) originated from a b
 Twizzle.ImGui-Bundle for Android (`./Nu/Nu.Dependencies/Twizzle.ImGui-Bundle`) w/ ImGui v1.91.5 originated from here (I think) -
 https://github.com/JoeTwizzle/ImGui.NET-nativebuild
 ...using a custom build script from here -
-https://github.com/yCatDev/ImGui.NET-nativebuild/tree/uimgui-vr
+https://github.com/yCatDev/ImGui.NET-nativebuild/blob/uimgui-vr/build_android.sh
 
 TODO: add metadata (source, revision, build params, whatever) for the native DLL/SO/DYLIB's in `./Nu/Nu` or `./Nu/Nu.Dependencies`.
