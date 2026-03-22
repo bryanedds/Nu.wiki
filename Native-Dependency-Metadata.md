@@ -11,6 +11,11 @@ https://github.com/stride3d/stride/blob/f16ec522a5430f67672e7a23b9da42bb19de55cd
 Zlib1 (`zlib1.dll`) seems to originate from here or earlier -
 https://github.com/assimp/assimp/tree/fcb1702162c044976d01e74162cb4fadb3f335de/contrib/zlib
 
-ShaderC for Android (`Nu/Nu.Dependencies/ShaderC/android`) originated from a build from source of Android NDK 28.2.13676358 (aka r28c).
+ShaderC for Android (`./Nu/Nu.Dependencies/ShaderC/android`) originated from a build from source of Android NDK 28.2.13676358 (aka r28c).
+
+Twizzle.ImGui-Bundle for Android (`./Nu/Nu.Dependencies/Twizzle.ImGui-Bundle`) w/ ImGui v1.91.5 originated from here -
+https://github.com/JoeTwizzle/ImGui.NET-nativebuild
+...using a custom build script from here -
+https://github.com/yCatDev/ImGui.NET-nativebuild/tree/uimgui-vr
 
 TODO: add metadata (source, revision, build params, whatever) for the native DLL/SO/DYLIB's in `./Nu/Nu` or `./Nu/Nu.Dependencies`.
