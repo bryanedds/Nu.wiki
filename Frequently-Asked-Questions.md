@@ -26,6 +26,10 @@ If you have 1,000 children all publishing events per frame for their parent to h
 
 3) If you feel the first two workarounds cause too much friction in your specific type of game, consider converting the game to ImSim instead. ImSim seems to be better suited to physics-based, action-style games.
 
+## Where are the camera properties in Nu? I've searched for 'camera' and can't find anything!
+
+What most engines usually call a 'camera' we call an 'eye'. In short, look for properties like 'Eye(2d/3d)Position' and 'Eye3dFieldOfView'. Because we try to be more precise than legacy engines, what we consider as 'camera' to be is a bit different. Instead we consider a 'camera' to be a user-defined entity that indirectly controls these properties. Note that we don't provide a camera-like entity out of the box since each game's camera can be quite unique. A camera is more than just the eye values, it's also potentially exposure, tone mapping, and other properties that can affect the view.
+
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
 STOP. Don't do this. Nu is already abstract - it doesn't need additional layers of abstraction for general use!
