@@ -13,9 +13,6 @@ https://github.com/assimp/assimp/tree/fcb1702162c044976d01e74162cb4fadb3f335de/c
 
 ShaderC for Android (`./Nu/Nu.Dependencies/ShaderC/android`) originated from a build from source of Android NDK 28.2.13676358 (aka r28c).
 
-Twizzle.ImGui-Bundle for Android (`./Nu/Nu.Dependencies/Twizzle.ImGui-Bundle`) w/ ImGui v1.91.5 originated from here (I think) -
-https://github.com/JoeTwizzle/ImGui.NET-nativebuild
-...using a custom build script from here -
-https://github.com/yCatDev/ImGui.NET-nativebuild/blob/uimgui-vr/build_android.sh
+Twizzle.ImGui-Bundle for Android (`./Nu/Nu.Dependencies/ImGui/android`) w/ ImGui v1.91.5 originated from https://github.com/JoeTwizzle/ImGui.NET-nativebuild with `cimgui` checked out to tag `1.91.5dock` and `cimgui/imgui` checked out to tag `v1.91.5-docking` using `./Nu/Nu.Dependencies/ImGui/android/build-android.sh`
 
 TODO: add metadata (source, revision, build params, whatever) for the native DLL/SO/DYLIB's in `./Nu/Nu` or `./Nu/Nu.Dependencies`.
