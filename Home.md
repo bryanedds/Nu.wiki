@@ -22,8 +22,6 @@ The following material will help you get started making games with Nu -
 
 [Integrated Coordinate and Transform Systems](https://github.com/bryanedds/Nu/wiki/Integrated-Coordinate-and-Transform-Systems)
 
-[Display Resolution and Window Resizing](https://github.com/bryanedds/Nu/wiki/Display-Resolution-and-Window-Resizing)
-
 [Operator Reference](https://github.com/bryanedds/Nu/wiki/Operator-Reference)
 
 [The Game Engine](https://github.com/bryanedds/Nu/wiki/The-Game-Engine)
