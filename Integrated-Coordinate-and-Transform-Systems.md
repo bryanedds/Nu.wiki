@@ -1,4 +1,4 @@
-# Integrated Coordinate System & 2D/3D Transform Model**
+# **Integrated Coordinate System & 2D/3D Transform Model**
 
 ## **Overview**
 Nu Game Engine uses a unified transform system for both 2D and 3D entities. Unlike engines such as Unity or Godot—which maintain separate transform types for 2D and 3D—Nu intentionally avoids this separation to simplify the engine’s architecture and maintain a consistent entity pipeline across the entire stack.
@@ -50,8 +50,8 @@ Using a Vector3 everywhere keeps the engine’s transform pipeline uniform and a
 
 # **2D Coordinate System**
 
-## **Virtual Resolution**
-Nu’s 2D coordinate system does **not** map 1:1 to real pixels or physics meters. Instead, it uses a **virtual resolution**, which is then integer scaled by Constants.Render.DisplayScalar.
+## **2D Virtual Resolution**
+Nu’s 2D coordinate system does **not** map 1:1 to real pixels or physics meters. Instead, it uses said **virtual resolution**, which is then integer scaled by Constants.Render.DisplayScalar.
 
 - Default virtual resolution: **640 × 360**
 - This acts as a common denominator for most landscape screens
