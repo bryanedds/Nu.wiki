@@ -5,7 +5,7 @@ Assimp (`assimp.dll`, `libassimp.so`, `libassimp.dylib`) versions appear to be A
 Bullet for Windows and Linux (`libbulletc.dll`, `libbulletc.so`) seem to originate from and built with instructions from here -
 https://github.com/AndresTraks/BulletSharpPInvoke/commit/22261cff5dff618a6e012a6995be321ed595d2f1
 
-Bullet for Mac (`libbulletc.dylib`) originated from -
+Bullet for x64 Mac (`libbulletc.dylib`) originated from -
 https://github.com/stride3d/stride/blob/f16ec522a5430f67672e7a23b9da42bb19de55cd/deps/BulletPhysics/dotnet/osx-x64/libbulletc.dylib
 
 Zlib1 (`zlib1.dll`) seems to originate from here or earlier -
