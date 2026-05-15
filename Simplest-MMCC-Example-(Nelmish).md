@@ -158,16 +158,16 @@ The `Content` function declares that the above hierarchy is instantiated at run-
                 [Content.button "Decrement"
                     [Entity.Position == v3 -88.0f 64.0f 0.0f
                      Entity.Text == "-"
-                     Entity.ClickEvent ==> Decrement]
+                     Entity.ClickEvent => Decrement]
 ```
 
-Here we have the `Decrement` button’s `Text` property defined as “-”, its `Position` translated up and to the left, and its `ClickEvent` producing the `Decrement` message that was handled above.
+Here we have the `Decrement` button’s `Text` property defined as “-”, its `Position` translated up and to the left, and its `ClickEvent` producing the `Decrement` message that was handled above. The `==` operator is called the Static Equality Operator and it only sets the initial value of a property. If you need a property whose value changes over time, you'll use the `:=` Dynamic Equality Operator that we talk about later. The `=>` is the Event Signal Operator that turns events into user-defined siganals for processing by either the respective Message or Content functions.
 
 ```F#
                  Content.button "Increment"
                     [Entity.Position == v3 88.0f 64.0f 0.0f
                      Entity.Text == "+"
-                     Entity.ClickEvent ==> Increment]
+                     Entity.ClickEvent => Increment]
 ```
 
 Here is the `Increment` button, which produces the `Increment` message.
