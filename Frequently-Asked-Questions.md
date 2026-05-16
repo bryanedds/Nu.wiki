@@ -26,6 +26,21 @@ If you have 1,000 children all publishing events per frame for their parent to h
 
 3) If you feel the first two workarounds cause too much friction in your specific type of game, consider converting the game to ImSim instead. ImSim seems to be better suited to physics-based, action-style games.
 
+## Coming from Unity / Unreal / Godot, I'm expecting more documentation.
+
+We provide both a human-authored wiki (where you found this FAQ!), a Devin AI-generated wiki (https://deepwiki.com/bryanedds/Nu) that you can ask Nu-related questions in real-time, an auto-doc'd API doc (https://bryanedds.github.io/Nu/), and live one-on-one support on [Discord](https://discord.gg/BN79RxYAjD). Additionally, we are looking for someone to investigate existing and in-development AI-generation tools that will allow us to expand the human-authored wiki far beyond what it is today (let us know at our discord if you're interested!)
+
+But having said all that...
+
+Documenting a game engine in the way that users coming from large corporate game engines expect requires hand-authoring and maintaining hundreds to thousands of pages of documentation. Instead of spending our limited bandwidth on such an effort, we've shifted the engine learning paradigm to make such efforts less necessary to begin with. Instead of writing endless reams of comprehensive documentation rather than developing the engine, we place unprecedented emphasis on a providing a compact, accessible, and legible functional codebase in addition to ou. Our code is mostly written in a style that is very close to literate programming style, but in a way that is more practical for both reading and authoring.
+
+One example is our pervasive use of `Intention Block` coding style in both the library, engine, and tutorial project code. An ‘intention block’ is where multiple lines of code that achieve a single coherent intent are grouped together by a lack of whitespace between them and are began with a comment that summarizes their collective intent (article here - https://vsynchronicity.wordpress.com/2023/06/22/intention-blocks-a-programming-style/). The comment above the grouped code lines of code is the icing on the cake, and does two things -
+1) surfaces any intent that might not be made explicit in the code itself
+2) allows the reader to read just the comment instead of the code until he wants to delve deeper into detail.
+Intention block style turns reading code from O(n) time to O(log n) time. Code isn't always easier to _write_ in intention block style, but we go out of way to do so because it makes it _dramatically_ easier for users to **use the codebase itself as one of their learning tools**.
+
+Because the engine's code is open, succinct, and written in this near-literate style, we ask users to change their expectations and reformulate their learning approach from what they're used to. Engines like Unity, Unreal, and Godot force users to lean almost entirely on massive amounts of human-authored docs as a way to make up for their engine's code being either unavailable or practically illegible. Nu's code is authored to avoid this being an insurmountable problem in the first place. Yes, Nu needs docs. Nu always need more docs. But by changing learning dynamic itself, users find that a change in their learning approach to take advantage of Nu's particular strengths, they've got a ton more agency than what first appears.
+
 ## Where are the camera properties in Nu? I've searched for 'camera' and can't find anything!
 
 What most engines usually call a 'camera' we call an 'eye'. In short, look for properties like 'Eye(2d/3d)Position' and 'Eye3dFieldOfView'. Because we try to be more precise than legacy engines, what we consider as 'camera' to be is a bit different. Instead we consider a 'camera' to be a user-defined entity that indirectly controls these properties. Note that we don't provide a camera-like entity out of the box since each game's camera can be quite unique. A camera is more than just the eye values, it's also potentially exposure, tone mapping, and other properties that can affect the view.
@@ -82,7 +97,3 @@ Here are the recommended steps -
 ## Is world-streaming supported? If not, is it planned?
 
 Nu supports very large, high-fidelity scenes (mega-zones) with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
-
-## Do you have generated API documentation?
-
-We do [here](https://bryanedds.github.io/Nu/)!
