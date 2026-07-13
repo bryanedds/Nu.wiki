@@ -41,3 +41,19 @@ https://www.youtube.com/watch?v=F25_c-Q0_Qw
 A bit of advice when implementing your own newtonian physics -
 
 https://youtu.be/yGhfUcPjXuE?t=770
+
+### Educational Resources and References
+
+General resources on standardizing PBR representations - https://arxiv.org/pdf/2512.23696
+
+Really nice tutorial on PBR physics principles - https://imadrahmoune.com/pbr/
+
+Nice doc on PBR - https://dassaultsystemes-technology.github.io/EnterprisePBRShadingModel/spec-2025x.md.html
+
+Shader catalog - https://framedsc.com/ReshadeGuides/shaderscatalogue.htm#graphics-improvements
+
+Unreal Substrate - https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine
+
+OpenPBR BSDF - https://github.com/adobe/openpbr-bsdf
+
+PBR theory by way of the Filament project - https://google.github.io/filament/Filament.md.html
