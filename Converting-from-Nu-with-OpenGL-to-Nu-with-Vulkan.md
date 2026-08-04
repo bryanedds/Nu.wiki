@@ -1,6 +1,6 @@
 We have rewritten all of our renderers from OpenGL to Vulkan. Currently this change exists on the `vulkan` branch and will be merged into `master`. Due to the number of changes involved, there will be some effort required on behalf of users to make existing projects work with the Vulkan update for Nu. Primarily, this falls into up to 4 tasks -
 
-1) Run the appropriate PropagateDefaultAssets script in the repository's root folder to update your default assets to those required for use by Vulkan.
+1) Run the appropriate `PropagateDefaultAssets` script in the repository's root folder to update your default assets to those required for use by Vulkan.
 
 2) The Nu.sln file has been replaced with the new Nu.slnx file, which has a quite different format. When you created your project with Gaia, it automatically inserted the project details into your Nu.sln file. So upon upgrading to Nu with Vulkan, you will need to re-add your project to the new Nu.slnx file.
 
