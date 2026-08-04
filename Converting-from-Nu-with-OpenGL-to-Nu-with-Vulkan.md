@@ -15,7 +15,7 @@ We have rewritten all of our renderers from OpenGL to Vulkan. Currently this cha
    [Assets Assets/Default [cur] [] [Cursor]]
    [Assets Assets/Default [nueffect nuscript csv] [] [Symbol]]
    [Assets Assets/Default [nuentity nugroup tsx tmx nav nbrd frag vert bin] [] []]]]
- ...]
+ ...
 ```
 
 Optionally, you can remove the `glsl` file type as shown above as well since it's no longer used.
