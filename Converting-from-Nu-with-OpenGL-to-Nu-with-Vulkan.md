@@ -14,7 +14,7 @@ We have rewritten all of our renderers from OpenGL to Vulkan. Currently this cha
    [Assets Assets/Default [wav ogg mp3] [] [Audio]]
    [Assets Assets/Default [cur] [] [Cursor]]
    [Assets Assets/Default [nueffect nuscript csv] [] [Symbol]]
-   [Assets Assets/Default [nuentity nugroup tsx tmx nav nbrd frag vert bin] [] []]]]
+   [Assets Assets/Default [nuentity nugroup tsx tmx nav nbrd vert frag bin] [] []]]]
  ...
 ```
 
