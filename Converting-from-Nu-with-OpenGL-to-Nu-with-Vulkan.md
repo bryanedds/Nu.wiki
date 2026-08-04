@@ -20,4 +20,4 @@ We have rewritten all of our renderers from OpenGL to Vulkan. Currently this cha
 
 Optionally, you can remove the `glsl` file type as shown above as well since it's no longer used.
 
-4) If you have a LightingConfig3dDispatcher in any of your scene files, they will be missing some values upon loading. You can either delete the dispatcher and restart the scene and create a new one (which will have all its values defaulted) or find the missing values that are zero'd out instead of being the default value and change them to either the default value or tune them to your liking.
+4) If you have a `LightingConfig3dDispatcher` in any of your scene files, they will be missing some values upon loading. You can either delete the dispatcher and restart the scene and create a new one (which will have all its values defaulted) or find the missing values that are zero'd out instead of being the default value and change them to either the default value or tune them to your liking.
