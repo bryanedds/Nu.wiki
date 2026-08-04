@@ -15,7 +15,7 @@ While Nu doesn't (currently) provide extensibility by way of a highty granular p
 
 ### Engine Modification as a User Story
 
-One of Nu's strengths is how its simplicity and truly open source nature makes engine modification a valid and preferred approach for certain types of user scenarios.
+One of Nu's strengths is how its simplicity and truly open nature makes engine modification a valid and preferred approach for certain types of user scenarios.
 
 Here's how the lack of this strength affected Unity's multiple render pipeline difficulties -
 
