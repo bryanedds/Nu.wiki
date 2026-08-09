@@ -68,7 +68,7 @@ Operating System (GPU Vendor)  |Support
 :-----------------------------:|:-----:
 Windows x64 (AMD, NVIDIA, Intel)   |  ✅  
 Linux x64 (AMD, NVIDIA, Intel)     |  ✅  
-MacOS arm64                         |  ✅  
+macOS arm64                         |  ✅  
 iOS arm64, iPadOS arm64                    |  ✅  
 Android x64, Android arm64                       |  ✅ _testing still in progress_
 
