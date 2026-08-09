@@ -18,7 +18,7 @@ Let's expand on each of those terms –
 
 Nu is mature and exposes multiple levels of programmability depending on your performance needs. For high-level programming, there’s the ImGui-inspired declarative ImSim API. Alternatively, there's the MVU-like declarative MMCC programming API. Below that, there's the classic Nu API where everything is done with manual world and entity transformations, with fine-grained render calls exposed directly.
 
-There is a 2D tile map system that utilizes `Tiled#`, a 3D terrain system, 2D physics via `Aether Physics`, and 3D physics via `Jolt`. 2D and deferred physically-based 3D rendering are done with cross-platform `OpenGL 4.6`. Audio and other IO systems are handled in a cross-platform way with `SDL3`. There is also an asset management system via `AssetGraph` to make sure your game can run on memory-constrained devices such as mobile. There is a declarative special effects system called, appropriately enough, `EffectSystem`, as well as an efficient `ParticleSystem`, and a threaded 3D model animation system. On top of everything, there is a built-in WYSIWYG editor with live content and hot code reloading called Gaia which can undo and redo gameplay for advanced development and debugging scenarios.
+There is a 2D tile map system that utilizes `Tiled#`, a 3D terrain system, 2D physics via `Aether Physics`, and 3D physics via `Jolt`. 2D and deferred physically-based 3D rendering are done with cross-platform `Vulkan 1.3`. Audio and other IO systems are handled in a cross-platform way with `SDL3`. There is also an asset management system via `AssetGraph` to make sure your game can run on memory-constrained devices such as mobile. There is a declarative special effects system called, appropriately enough, `EffectSystem`, as well as an efficient `ParticleSystem`, and a threaded 3D model animation system. On top of everything, there is a built-in WYSIWYG editor with live content and hot code reloading called Gaia which can undo and redo gameplay for advanced development and debugging scenarios.
 
 `Functional (w/ Imperative Configuration)`
 
@@ -64,14 +64,16 @@ Keeping the mutable branch up to date has little cost on our end but has upsides
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
 
-Operating System \ GPU Vendor | AMD | NVIDIA | Intel
-:-----------------------------|:---:|:------:|:-----:
-Windows                       | ✅ |   ✅   |  ✅
-Linux                         | ✅ |   ✅   |  ✅
+Operating System \ GPU Vendor  | Avail.
+:-----------------------------:|:-----:
+Windows (AMD, NVIDIA, Intel)   |  ✅  
+Linux (AMD, NVIDIA, Intel)     |  ✅  
+MacOS                          |  ✅  
+iOS, iPadOS, tvOS              |  ✅  
+Android                        |  ✅*
+_* = testing still in progress_
 
-Additional platforms that support OpenGL 4.6 can be tested as user needs arrive, for example Android, FreeBSD, OpenBSD, and consoles.
-
-Platforms that do not support OpenGL 4.6 are currently unsupported, including Apple platforms like iOS, iPadOS, macOS, tvOS and watchOS. This will change in the future as the renderers are being rewritten to be [based on Vulkan](https://github.com/bryanedds/Nu/issues/723) instead. Browsers are also currently unsupported, but a WebGL or WebGPU renderer is open to contributions.
+Additional platforms that support Vulkan can be tested as user needs arrive, for example FreeBSD, OpenBSD, and consoles.
 
 Note that for 3D games and editing 3D entities in the Gaia editor, a modern integrated GPU or a discrete GPU with >= 2GB of memory is recommended for Nu's physically-based 3D rendering. Various advanced rendering techniques can be toggled either in code or in Gaia.
 
