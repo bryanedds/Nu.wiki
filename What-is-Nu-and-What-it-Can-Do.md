@@ -62,7 +62,7 @@ Keeping the mutable branch up to date has little cost on our end but has upsides
 
 ### Platform Support Matrix
 
-Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
+Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested and are officially supported:
 
 Operating System \ GPU Vendor  |Support
 :-----------------------------:|:-----:
