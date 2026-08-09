@@ -64,14 +64,14 @@ Keeping the mutable branch up to date has little cost on our end but has upsides
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested and are officially supported:
 
-Operating System \ GPU Vendor  |Support
+Operating System (GPU Vendor)  |Support
 :-----------------------------:|:-----:
-Windows (AMD, NVIDIA, Intel)   |  ✅  
-Linux (AMD, NVIDIA, Intel)     |  ✅  
-MacOS                          |  ✅  
-iOS, iPadOS                    |  ✅  
-Android                        |  ✅*
-_* = testing still in progress_
+Windows x64 (AMD, NVIDIA, Intel)   |  ✅  
+Linux x64 (AMD, NVIDIA, Intel)     |  ✅  
+MacOS arm64                         |  ✅  
+iOS arm64, iPadOS arm64                    |  ✅  
+Android x64, Android arm64                       |  ✅ _testing still in progress_
+
 
 Additional platforms that support Vulkan can be tested as user needs arrive, for example FreeBSD, OpenBSD, and consoles.
 
