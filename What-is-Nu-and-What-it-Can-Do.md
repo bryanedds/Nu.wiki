@@ -64,7 +64,7 @@ Keeping the mutable branch up to date has little cost on our end but has upsides
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested to work:
 
-Operating System \ GPU Vendor  | Avail.
+Operating System \ GPU Vendor  |Support
 :-----------------------------:|:-----:
 Windows (AMD, NVIDIA, Intel)   |  ✅  
 Linux (AMD, NVIDIA, Intel)     |  ✅  
