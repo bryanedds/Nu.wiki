@@ -134,7 +134,7 @@ Nu supports both: Code-first workflows and editor-first workflows through its Ga
 
 9. Modern Open Source Stack
 
-Nu combines its novel architecture with established technology: SDL3, OpenGL, Jolt Physics (3D), Aether/Box2D-style 2D physics systems. This is important because it demonstrates that functional programming ideas can be applied without sacrificing access to proven real-time game technologies.
+Nu combines its novel architecture with established technology: SDL3, Vulkan, Jolt Physics (3D), Aether/Box2D-style 2D physics systems. This is important because it demonstrates that functional programming ideas can be applied without sacrificing access to proven real-time game technologies.
 
 The most important practical innovations of Nu are:
 
