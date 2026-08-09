@@ -69,7 +69,7 @@ Operating System \ GPU Vendor  | Avail.
 Windows (AMD, NVIDIA, Intel)   |  ✅  
 Linux (AMD, NVIDIA, Intel)     |  ✅  
 MacOS                          |  ✅  
-iOS, iPadOS, tvOS              |  ✅  
+iOS, iPadOS                    |  ✅  
 Android                        |  ✅*
 _* = testing still in progress_
 
