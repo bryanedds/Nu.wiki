@@ -4,7 +4,7 @@ We have rewritten all of our renderers from OpenGL to Vulkan. Due to the number 
 
 2) The `Nu.sln` file has been replaced with the new `Nu.slnx` file, which has a quite different format. When you created your project with Gaia, it automatically inserted the project details into your Nu.sln file. So upon upgrading to Nu with Vulkan, you will need to re-add your project to the new `Nu.slnx` file.
 
-3) You projects' `AssetGraph.nuag` file will need to have some of content's file types updated, specifically to include `vert` and `frag` files like so -
+3) You projects' `AssetGraph.nuag` file will need to have some of its file types changed, specifically to include `vert` and `frag` files like so -
 
 ```
 [[Default
