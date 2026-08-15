@@ -1,6 +1,6 @@
 # Nu Game Engine FAQ (new!)
 
-## Why do you think a modern, statically-typed functional language like F# is appropriate for modern games?
+## Why do you think a statically-typed functional language like F# is appropriate for modern games?
 
 I'll start by saying that I don't necessarily believe that games - or software in general - should be abstraction-maxxing. For every additional level of abstraction you add to a program, you may lose directness, diagnosability, and performance. The costs of abstraction in programming are understood relatively well nowadays.
 
