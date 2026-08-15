@@ -4,7 +4,7 @@
 
 I'll start by saying that I don't necessarily believe that games - or software in general - should be abstraction-maxxing. For every additional level of abstraction you add to a program, you may lose directness, diagnosability, and performance. The costs of abstraction in programming are understood relatively well nowadays.
 
-However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a commercial video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
+Yet, I think there is a floor to how much engineering integrity a non-trivial piece of software such as a commercial video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
 
 1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation or to experiment quickly with design changes.
 
