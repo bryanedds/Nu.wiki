@@ -6,7 +6,7 @@ I'll start by saying that I don't necessarily believe that games - or software i
 
 However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a modern video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
 
-1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation and / or experiment quickly with design changes.
+1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation or to experiment quickly with design changes.
 
 2) Reflection is needed for automatic serialization to / from s-exprs (or your IR of choice). It's too difficult and error-prone to have to manually serialize game objects / simulants / etc.
 
