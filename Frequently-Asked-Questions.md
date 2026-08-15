@@ -106,9 +106,9 @@ However, I think there is yet a floor to how much engineering integrity a non-tr
 
 2) (Static or dynamic) reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
 
-3) Functional value semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two functional values are equal by checking whether they are the same reference, which directly enables...
+3) Functional value semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two functional sim properties are equal by checking whether they are the same reference, which directly enables...
 
-4) Some sort of form factor such as ImSim or MMCC for declarative sim programming. Without it, game code complexity reliably explodes in a way that "simple" languages like C won't help you.
+4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
 While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for pretty much every modern game. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on any modern game.
 
