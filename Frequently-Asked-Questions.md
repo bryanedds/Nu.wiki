@@ -96,6 +96,22 @@ Here are the recommended steps -
 
 Nu supports very large, high-fidelity scenes (mega-zones) with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
 
+## Why do you think a modern, statically-typed functional language like F# is appropriate for modern games?
+
+I'll start by saying that I don't necessarily believe that games - or software in general - should be abstraction-maxxing. For every additional level of abstraction you add to a program, you may lose directness, diagnosability, and performance. The costs of abstraction in programming are understood relatively well nowadays.
+
+However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a modern video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
+
+1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design and / or experiment quickly with design changes.
+
+2) (Static or dynamic) reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
+
+3) Functional value semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two functional values are equal by checking whether they are the same reference, which directly enables...
+
+4) Some sort of form factor such as ImSim or MMCC for declarative sim programming. Without it, game code complexity reliably explodes in a way that "simple" languages like C won't help you.
+
+While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for pretty much every modern game. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on any modern game.
+
 ## What are the practical technological innovations of the Nu Game Engine?
 
 The Nu Game Engine focuses on making game development simpler, more reliable, and more maintainable through functional programming concepts, while still being practical enough for real game production.
