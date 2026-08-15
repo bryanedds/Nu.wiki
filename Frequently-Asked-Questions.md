@@ -10,7 +10,7 @@ However, I think there is yet a floor to how much engineering integrity a non-tr
 
 2) Reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
 
-3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two sim properties are equal by checking whether they are the same reference, which directly enables...
+3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two sim properties are equal by checking whether they are the same reference such as Entity.FacetNames, which is a `string Set`. This is because modifying a functional value like `string Set` in F# always produces a new reference.
 
 4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
