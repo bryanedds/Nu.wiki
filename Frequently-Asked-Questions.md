@@ -1,5 +1,21 @@
 # Nu Game Engine FAQ (new!)
 
+## Why do you think a modern, statically-typed functional language like F# is appropriate for modern games?
+
+I'll start by saying that I don't necessarily believe that games - or software in general - should be abstraction-maxxing. For every additional level of abstraction you add to a program, you may lose directness, diagnosability, and performance. The costs of abstraction in programming are understood relatively well nowadays.
+
+However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a modern video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
+
+1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation and / or experiment quickly with design changes.
+
+2) (Static or dynamic) reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
+
+3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two sim properties are equal by checking whether they are the same reference, which directly enables...
+
+4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
+
+While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for pretty much every modern game. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on any modern game.
+
 ## What are the scalability limitations of ImSim and MMCC?
 
 In practice, there should be none. Whether you pick ImSim or MMCC as your game's main API, you should just blithely use that API to declare everything in your game by default. Both APIs can scale to over 10,000 individually-managed entities. Note that this number is the number of entities individually declared by ImSim or MMCC. For example, the mansion in Project 5, as well as all the furniture and decor inside of it, is but a single RigidModelHierarchy entity from ImSim's perspective. This is because despite the subscene being composed of many thousands of child entities, there is only one root entity for ImSim to manage. The 10,000+ number is the number of individual entities that ImSim manages the lifetime of directly; that number doesn't include the children of the entity whose lifetime is managed by ImSim. So the likelihood of a game going above 10,000 of these at a time is extremely low. And if entities of a certain type ever surpass that threshold, you can just manually manage their particular lifetimes by falling back to the Classic Nu API via manual invocations of `World.createEntity` and `World.destroyEntity`. The engine itself scales to many millions of live entities (tho of course they can't all be visible on screen at the same).
@@ -95,22 +111,6 @@ Here are the recommended steps -
 ## Is world-streaming supported? If not, is it planned?
 
 Nu supports very large, high-fidelity scenes (mega-zones) with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
-
-## Why do you think a modern, statically-typed functional language like F# is appropriate for modern games?
-
-I'll start by saying that I don't necessarily believe that games - or software in general - should be abstraction-maxxing. For every additional level of abstraction you add to a program, you may lose directness, diagnosability, and performance. The costs of abstraction in programming are understood relatively well nowadays.
-
-However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a modern video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
-
-1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation and / or experiment quickly with design changes.
-
-2) (Static or dynamic) reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
-
-3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two sim properties are equal by checking whether they are the same reference, which directly enables...
-
-4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
-
-While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for pretty much every modern game. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on any modern game.
 
 ## What are the practical technological innovations of the Nu Game Engine?
 
