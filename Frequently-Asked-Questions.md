@@ -8,9 +8,9 @@ However, I think there is yet a floor to how much engineering integrity a non-tr
 
 1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation and / or experiment quickly with design changes.
 
-2) Reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
+2) Reflection is needed for serialization to / from s-exprs (or your IR of choice). It's too difficult and error-prone to have to manually serialize game objects / simulants / etc.
 
-3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two sim properties are equal by checking whether they are the same reference such as Entity.FacetNames, which is a `string Set`. This is because modifying a functional value like `string Set` in F# always produces a new reference.
+3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's too unreliable and inefficient to manually do sim change tracking and handling manually. For example, you can quickly tell whether previous and current sim properties are equal by checking whether they are the same reference. The reason this works is because modifying a functional value like `string Set` in F# always produces a new reference. This optimization that is unique to functional values makes simulant change detection and propagation reliable and efficient in ways not possible with mutable values.
 
 4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
