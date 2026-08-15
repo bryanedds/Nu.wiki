@@ -8,7 +8,7 @@ Yet, I think there is a floor to how much engineering integrity a non-trivial pi
 
 1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation or to experiment quickly with design changes.
 
-2) Reflection is needed for automatic serialization to / from s-exprs (or your IR of choice). It's too difficult and error-prone to have to manually serialize game objects / simulants / etc.
+2) Reflection is needed for automatic serialization to / from s-exprs (or your IR of choice). It's too difficult and error-prone to manually serialize every game object / simulant / etc that ends up needing it.
 
 3) Functional property semantics are needed for efficient sim change detection. Like above, manually tracking sim changes where needed is too difficult and error-prone. As an example, you can efficiently tell whether previous and current sim properties are equal by checking whether they are the same reference. The reason this works is because modifying a functional value like `string Set` in F# always produces a new reference. This optimization - that is unique to functional values - makes simulant change detection efficient and reliable in ways that aren't possible with mutable values.
 
