@@ -1,10 +1,10 @@
 # Nu Game Engine FAQ (new!)
 
-## Why do you think a statically-typed functional language like F# is appropriate for modern games?
+## Why do you think a statically-typed functional language like F# is appropriate for commercial games?
 
 I'll start by saying that I don't necessarily believe that games - or software in general - should be abstraction-maxxing. For every additional level of abstraction you add to a program, you may lose directness, diagnosability, and performance. The costs of abstraction in programming are understood relatively well nowadays.
 
-However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a modern video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
+However, I think there is yet a floor to how much engineering integrity a non-trivial piece of software such as a commercial video game is going to need. The reason I believe in such an abstraction floor is that every game I've ever worked on has needed an economical solution to several common engineering problems.
 
 1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation or to experiment quickly with design changes.
 
@@ -14,7 +14,7 @@ However, I think there is yet a floor to how much engineering integrity a non-tr
 
 4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
-While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for pretty much every commercial game. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on any modern game.
+While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for any game that anyone here is likely to work on. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on pretty much any commercial game.
 
 ## What are the scalability limitations of ImSim and MMCC?
 
