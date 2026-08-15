@@ -8,7 +8,7 @@ However, I think there is yet a floor to how much engineering integrity a non-tr
 
 1) I think that algebraic data types are needed for effective game software modeling. Otherwise, it's insufficiently economical to keep a game aligned with its design documentation and / or experiment quickly with design changes.
 
-2) (Static or dynamic) reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
+2) Reflection is needed for serialization to / from s-exprs (or your IR of choice). Otherwise, it's insufficiently economical and error-prone to manually serialize game objects / simulants / etc.
 
 3) Functional property semantics are needed for efficient simulation change detection. Otherwise, it's insufficiently economical (in terms of effort, complexity, and perf) to do sim change tracking manually. For example, you can quickly tell whether two sim properties are equal by checking whether they are the same reference, which directly enables...
 
