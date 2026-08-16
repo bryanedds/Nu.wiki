@@ -10,7 +10,7 @@ Yet, I think there is a floor to how much engineering integrity a non-trivial pi
 
 2) Reflection is needed for automatic serialization to / from s-exprs (or your IR of choice). It's too difficult and error-prone to manually serialize every game object / simulant / etc that ends up needing it.
 
-3) Functional property semantics are needed for efficient sim change detection. Manually tracking sim changes wherever needed is too difficult and error-prone. As an example, you can efficiently tell whether previous and current sim properties are equal by checking whether they are the same reference. The reason this works is because modifying a functional value like `string Set` in F# always produces a new reference. This optimization - that is unique to functional values - makes simulant change detection efficient and reliable in ways that aren't possible with mutable values.
+3) Functional property semantics are needed for efficient sim change detection. Manually tracking sim changes wherever needed is too inefficient and unreliable. As an example, you can efficiently tell whether previous and current sim properties are equal by checking whether they are the same reference. The reason this works is because modifying a functional value like `string Set` in F# always produces a new reference. This optimization - that is unique to functional values - makes simulant change detection efficient and reliable in ways that aren't possible with mutable values.
 
 4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
