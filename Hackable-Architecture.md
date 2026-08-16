@@ -17,10 +17,6 @@ While Nu doesn't (currently) provide extensibility by way of a highty granular p
 
 One of Nu's strengths is how its simplicity and truly open nature makes engine modification a valid and preferred approach for certain types of user scenarios.
 
-Here's how the lack of this strength affected Unity's multiple render pipeline difficulties -
-
-https://youtu.be/ioMKDonZcgg?t=2896
-
 When you make a system hyper-extensible with tons of hooks or even an uber-pluggable model, you also significantly increase the complexity of that system, ironically sometimes to the point of making it significantly harder to modify and extend. Providing additional hooks and even a powerfully scriptable API can work in some situations, but at least as often as not, just makes the system overly complex. In these cases, it's often better to just expose the source, keep the system as simple as possible, and use that simplicity as leverage for end-users to modify the system to their heart's desires. Best of all, in a surprising number of cases, much if not all of those users' local changes can be upstreamed back into the engine by leveraging the engineering understanding surfaced by the user's implementation process either as an additional feature path in the engine or as an augmentation of the existing semantics.
 
 The primary means by which we keep Nu as modifiable as possible is by keeping it as small, simple, and lightweight as possible. As of 2026, we could have started implementing features like integrated networking, world-streaming, a user-customizable render graph, and some form of dynamic global illumination, but we didn't because -
