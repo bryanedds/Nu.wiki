@@ -14,7 +14,7 @@ Yet, I think there is a floor to how much engineering integrity a non-trivial pi
 
 4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
-While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for any game that most people are likely to work on. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on pretty most any game.
+While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for any game that most people are likely to work on. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on most any game.
 
 ## What are the scalability limitations of ImSim and MMCC?
 
