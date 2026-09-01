@@ -25,3 +25,7 @@ b) neither we nor any of our users needed any of that for the games we're actual
 Instead, we've chosen to make Nu as modifiable as possible in cases users want to implement these or any number of other capabilities we can't necessarily anticipate.
 
 By keeping the engine smaller, simpler, and lighter-weight than the typical general-purpose game engine, it can be much more tailorable than otherwise.
+
+### Practical hacking with MVEBs -
+
+Nu provides official engine extensions and encourages community submissions of these extensions via MVEBs, which you can read more about here - https://github.com/bryanedds/Nu/wiki/Minimum-Viable-Extension-Branches-(MVEBs)
