@@ -48,6 +48,8 @@ The following material will help you get started making games with Nu -
 
 [Hackable Architecture](https://github.com/bryanedds/Nu/wiki/Hackable-Architecture)
 
+[Minimum Viable Extension Branches (MVEBs)](https://github.com/bryanedds/Nu/wiki/Minimum-Viable-Extension-Branches-(MVEBs))
+
 [GameTime and its Polymorphic Nature](https://github.com/bryanedds/Nu/wiki/GameTime-and-its-Polymorphic-Nature)
 
 [Physics In Nu](https://github.com/bryanedds/Nu/wiki/Physics-in-Nu)
