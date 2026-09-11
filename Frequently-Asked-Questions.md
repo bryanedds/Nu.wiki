@@ -61,7 +61,7 @@ Because the engine's code is open, succinct, and written in this literate-like s
 
 ## Where are the camera properties in Nu? I've searched for 'camera' and can't find anything!
 
-What most engines usually call a 'camera' we call an 'eye'. In short, look for properties like 'Eye(2d/3d)Position' and 'Eye3dFieldOfView'. Because we try to be more precise than legacy engines, what we consider as 'camera' to be is a bit different. Instead we consider a 'camera' to be a user-defined entity that indirectly controls these properties. Note that we don't provide a camera-like entity out of the box since each game's camera can be quite unique. A camera is more than just the eye values, it's also potentially exposure, tone mapping, and other properties that can affect the view.
+What most engines usually call a 'camera' we call an 'eye'. In short, look for properties like 'Eye(2d/3d)Position' and 'Eye3dFieldOfView'. Because we try to be more precise than legacy engines, what we consider as 'camera' to be is a bit different. Instead we consider a 'camera' to be a user-defined entity that indirectly _controls_ the eye properties. Also note that we don't provide a camera-like entity out of the box since each game's camera can be quite unique. A camera is more than just the eye values, it's also potentially exposure, tone mapping, and other properties that can affect the view.
 
 ## Look at all these cool abstractive facilities I have with F#! I bet I could build a cool new game-specific abstraction on top of Nu!
 
