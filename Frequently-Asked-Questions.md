@@ -148,7 +148,7 @@ The functional architecture makes game logic substantially easier to test than i
 
 Nu supports both: Code-first workflows and editor-first workflows through its Gaia visual editor and WYSIWYG tooling. Practical benefit: Appeals to both programmers and designers. Enables traditional game development practices while retaining functional concepts.
 
-9. Modern Open Source Stack
+9. Modern Source-Available Stack
 
 Nu combines its novel architecture with established technology: SDL3, Vulkan, Jolt Physics (3D), Aether/Box2D-style 2D physics systems. This is important because it demonstrates that functional programming ideas can be applied without sacrificing access to proven real-time game technologies.
 
