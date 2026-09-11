@@ -112,10 +112,6 @@ Here are the recommended steps -
     - Push said feature branch to your public fork (EG, `git push -u public-fork my-feature:my-feature`).
     - Submit a PR to Nu from that public branch as usual.
 
-## Is world-streaming supported? If not, is it planned?
-
-Nu supports very large, high-fidelity scenes (mega-zones) with user-defined portals instead of open worlds / world streaming - https://github.com/bryanedds/Nu/discussions/1270#discussioncomment-15621282
-
 ## What are the practical technological innovations of the Nu Game Engine?
 
 The Nu Game Engine focuses on making game development simpler, more reliable, and more maintainable through functional programming concepts, while still being practical enough for real game production.
