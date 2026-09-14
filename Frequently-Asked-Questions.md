@@ -20,6 +20,20 @@ While many abstractions are useful only in certain games, there exists a small s
 
 Like Casey Muratori’s ethos of ‘performance-aware programming’ encourages programmers to get significant, well-understood performance improvements at marginal cost, our corresponding ethos of ‘simplicity-aware programming’ encourages programmers to get the same type of improvement wrt simplicity. Both of these sorts of improvements are sitting within reach of every curious programmer if they only just take it. However, just like some people tune out Casey’s message because they think their unanalyzed code’s performance “is good enough, who cares”, some people are apt to do the same in regard to simplicity. We think that both forms of indifference are wrongheaded. We think that performance-unaware and simplicity-unaware software is both inexcusably slow and inexcusably complex, and to not to try to do better on both accounts is neglectful. Our work is a demonstration of the viability and surprising effectiveness of attempting both.
 
+## Are there ways to get GC issues in Nu, such as long pauses / frame drops during gameplay?
+
+The modern .NET GC is not strictly real-time, but given its deeply threaded nature, it turns out to be 'real-time' enough for games. There should only be a couple ways to get GC issues in Nu -
+
+1) If you thrash the LOH heap by constantly creating and destroying objects >= 80kb in size. you should never do this in .NET generally nor ever have a need to do this in Nu.
+
+2) If you load a large scene in the middle of live gameplay instead of loading it during transitions (either the built-in screen transitions or your own).
+
+For the first issue, you can find the places where you might accidentally do this in the middle of gameplay by enabling GcDebug in your App.config file. This will help you find and remove them manually, such as by using the Segmented Collections from Prime.
+
+For the second issue, if you want to pretty much never have any stalls during gameplay, do a full GC.Collect before transitioning into gameplay.
+
+For a large 3D game, you may also want to ship in Imperative mode or with the `mutable` branch to significantly reduce the amount of total GC pressure. The total number of entities doesn't seem to cause issues. We've tested a million live entities with no GC issues. So following this basic approach, you shouldn't generally run into GC issues during actual gameplay with Nu. We do our best to avoid any excess GC pressure in the engine itself, so that should leave you with as much headroom for GC pressure from your own code as possible.
+
 ## What are the scalability limitations of ImSim and MMCC?
 
 In practice, there should be none. Whether you pick ImSim or MMCC as your game's main API, you should just blithely use that API to declare everything in your game by default. Both APIs can scale to over 10,000 individually-managed entities. Note that this number is the number of entities individually declared by ImSim or MMCC. For example, the mansion in Project 5, as well as all the furniture and decor inside of it, is but a single RigidModelHierarchy entity from ImSim's perspective. This is because despite the subscene being composed of many thousands of child entities, there is only one root entity for ImSim to manage. The 10,000+ number is the number of individual entities that ImSim manages the lifetime of directly; that number doesn't include the children of the entity whose lifetime is managed by ImSim. So the likelihood of a game going above 10,000 of these at a time is extremely low. And if entities of a certain type ever surpass that threshold, you can just manually manage their particular lifetimes by falling back to the Classic Nu API via manual invocations of `World.createEntity` and `World.destroyEntity`. The engine itself scales to many millions of live entities (tho of course they can't all be visible on screen at the same).
