@@ -22,7 +22,7 @@ Like Casey Muratori’s ethos of ‘performance-aware programming’ encourages 
 
 ## Are there ways to get GC issues in Nu, such as long pauses / frame drops during gameplay?
 
-The modern .NET GC is not strictly real-time, but given its deeply threaded nature, it turns out to be 'real-time' enough for games. There should only be a couple ways to get GC issues in Nu -
+The modern .NET GC is not strictly real-time, but given its deeply threaded nature, it turns out to be 'real-time' enough for games. There should be only a couple ways to get GC issues in Nu -
 
 1) If you thrash the LOH heap by constantly creating and destroying objects >= 80kb in size. you should never do this in .NET generally nor ever have a need to do this in Nu.
 
