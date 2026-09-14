@@ -28,9 +28,9 @@ The modern .NET GC is not strictly real-time, but given its deeply threaded natu
 
 2) If you load a large scene in the middle of live gameplay instead of loading it during transitions (either the built-in screen transitions or your own).
 
-For the first issue, you can find the places where you might accidentally do this in the middle of gameplay by enabling GcDebug in your App.config file. This will help you find and remove them manually, such as by using the Segmented Collections from Prime.
+For the first issue, you can find the places where you might accidentally do this in the middle of gameplay by enabling `GcDebug` in your App.config file. This will help you find and remove them manually, such as by using the Segmented Collections from Prime (included with Nu).
 
-For the second issue, if you want to pretty much never have any stalls during gameplay, do a full GC.Collect before transitioning into gameplay.
+For the second issue, if you want to pretty much never have any stalls during gameplay, do a full `GC.Collect` before transitioning into gameplay.
 
 For a large 3D game, you may also want to ship in Imperative mode or with the `mutable` branch to significantly reduce the amount of total GC pressure. The total number of entities doesn't seem to cause issues. We've tested a million live entities with no GC issues. So following this basic approach, you shouldn't generally run into GC issues during actual gameplay with Nu. We do our best to avoid any excess GC pressure in the engine itself, so that should leave you with as much headroom for GC pressure from your own code as possible.
 
