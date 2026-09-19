@@ -32,7 +32,7 @@ For the first issue, you can find the places where you might accidentally do thi
 
 For the second issue, if you want to ensure you never have any GC stalls in a large 3D scene, load all the large scene group at once during screen transition and do a full `GC.Collect` before transitioning into it.
 
-For a large 3D game, you may also want to ship in Imperative mode or with the `mutable` branch to significantly reduce the amount of total GC pressure. The total number of entities doesn't seem to cause issues. We've tested a million live entities with no GC issues. So following this basic approach, you shouldn't generally run into GC issues during actual gameplay with Nu. We do our best to avoid any excess GC pressure in the engine itself, so that should leave you with as much headroom for GC pressure from your own code as possible.
+For a large 3D game, you may also want to ship in Imperative mode or with the `mutable` branch to significantly reduce the amount of total GC pressure. The total number of entities doesn't seem to cause issues. We've tested a million live entities with no GC issues. So following this basic approach, you shouldn't generally run into GC issues during actual gameplay with Nu. We do our best to avoid any excess GC pressure in the engine itself, so that should leave you with as much headroom for GC pressure from your actual gameplay code as possible.
 
 ## What are the scalability limitations of ImSim and MMCC?
 
