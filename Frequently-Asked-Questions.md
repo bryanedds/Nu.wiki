@@ -24,7 +24,7 @@ Like Casey Muratori’s ethos of ‘performance-aware programming’ encourages 
 
 The modern .NET GC is not strictly real-time, but given its deeply threaded nature, it turns out to be 'real-time' enough for games. There should be only a couple ways to get GC issues in Nu -
 
-1) If you thrash the LOH heap by constantly creating and destroying objects >= 80kb in size. you should never do this in .NET generally nor ever have a need to do this in Nu.
+1) If you thrash the LOH heap by constantly creating and destroying objects >= 80kb in size. You should not do this in .NET generally nor ever have a need to do this in Nu.
 
 2) If you load a large scene in the middle of live gameplay instead of loading it during transitions (either the built-in screen transitions or your own).
 
