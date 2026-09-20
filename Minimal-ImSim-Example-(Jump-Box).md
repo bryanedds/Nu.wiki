@@ -96,8 +96,10 @@ Here, collision event information is placed in the `results` binding. We then do
 Within the same group, we then declare a little user interface inside of a panel that automatically positions its children with a downward flow algorithm. It contains a text entity the shows the number of collisions, a button that when clicked applies a linear impulse to the box, a fill bar that fills based on the number of collisions (up to 10), and some text that displays "Full!" when the fill bar is full. Here we see the use of the other ImSim dynamic equality operator, `@=`. I call it the plug operator because it plugs the value into the given property for the lifetime of the simulant rather than just when initializing like the `.=` operator.
 
 ```F#
-        // finish declaring the control panel, group, and screen
+        // finish declaring the control panel
         World.endPanel world
+
+        // finish declaring the group and screen
         World.endGroup world
         World.endScreen world
 ```
