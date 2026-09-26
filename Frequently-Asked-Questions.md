@@ -103,6 +103,17 @@ Like Unreal, Nu distributes itself as an extensible monolith. The reason is plai
 
 A good approach to making your engine changes easy to upstream is to do only project-specific changes in a branch. That way, all the changes you make in your master branch can be upstreamed without publicly leaking any project details. Even better would be to create your generalized engine modifications in a feature branch off of the master branch then submit PR's from those!
 
+## Why do you use so many native dependencies? Don't you want to .NET-all-the-things?
+
+Just because I'm on .NET doesn't mean I want all my dependencies written in a .NET language. If anything, I want the opposite since the bulk of the overall program's tight loops and memory footprint tends to be in the native dependency's instruction and memory spaces. Keeping that out of .NET's memory and instruction space is usually a very good performance trade-off. While I wouldn't consider .NET a scripting layer, I do think of it as more like a glue layer in terms of composing native dependencies under a higher-level programming surface. So using .NET-based dependencies where as good or better native dependencies exist doesn't make much sense. For example, there needs to be some really compelling reasons to take a dependency on a .NET rewrite rather than the original native lib. In most cases, there really aren't any.
+
+That said, we make one and only one exception - we do use Box2D.NET instead of a native Box2D wrapper for a few reasons -
+1) mostly as an accident of history since it was choses before developing this policy,
+2) 2D physics aren't nearly as computationally- or memory-intense as 3D anyways, and
+3) because the other 2D physics engine in Nu (Aether Physics) is .NET-only.
+
+In all other regards, you'll find our policy of strongly preferring native dependencies to be consistent now and into the future.
+
 ## Why is Nu not maximally type-safe in this respect or that?
 
 The common and quite good advice that functional programmers carry - such as those who take an interest in Nu - is that of `making illegal states unrepresentable`. This is often done by making a program's types (both internal and external) as granular and strictly applied as possible. But in the practical context of game engineering, maximizing type safety is often less important than other engineering attributes such as simplicity, decoupling, and developer usability. What's more, one often has to choose from a subset of these engineering attributes as they sometimes conflict. Of all practical game engines, Nu is certainly by far the most type-safe. However, Nu's type safety has only ever been a niceity that naturally comes with our implementation language F#. Type safety is not at all the primary reason we chose F# or our general engineering approaches. Rather, we chose F# and our engineering approaches to achieve more domain-relevant engineering attributes such as simplicity, understandablity, and declarativeness. Type safety is definitely important if you can get it well at a reasonable price, but often not at the cost of higher priority engineering attributes.
