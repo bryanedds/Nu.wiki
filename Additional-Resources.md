@@ -38,6 +38,10 @@ Importing Mixamo character and multiple animations using Blender (ignore part ab
 
 https://www.youtube.com/watch?v=F25_c-Q0_Qw
 
+AI Vulkan graphics debugging with RenderDoc -
+
+https://docs.vulkan.org/tutorial/latest/AI_Assisted_Vulkan/06_debugging/03_renderdoc_ai_integration.html
+
 A bit of advice when implementing your own newtonian physics -
 
 https://youtu.be/yGhfUcPjXuE?t=770
