@@ -56,6 +56,8 @@ Nice doc on PBR - https://dassaultsystemes-technology.github.io/EnterprisePBRSha
 
 Shader catalog - https://framedsc.com/ReshadeGuides/shaderscatalogue.htm#graphics-improvements
 
+Modern Vulkan - https://howtovulkan.com/
+
 Unreal Substrate - https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine
 
 OpenPBR BSDF - https://github.com/adobe/openpbr-bsdf
