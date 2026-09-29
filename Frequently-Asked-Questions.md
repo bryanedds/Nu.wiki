@@ -12,7 +12,7 @@ Yet, I think there is a floor to how much engineering integrity a non-trivial pi
 
 3) Functional property semantics are needed for efficient sim change detection. Manually tracking sim changes wherever needed is too inefficient and unreliable. As an example, you can efficiently tell whether previous and current sim properties are equal by checking whether they are the same reference. The reason this works is because modifying a functional value like `string Set` in F# always produces a new reference. This optimization - that is unique to functional values - makes simulant change detection efficient and reliable in ways that aren't possible with mutable values.
 
-4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, game code complexity reliably explodes in ways that "simple" languages like C won't help you with.
+4) Some sort of form factor such as ImSim or MMCC for declarative simulation programming. Without it, gameplay code complexity reliably explodes in ways that "simple" languages like C won't help you with.
 
 While many abstractions are useful only in certain games, there exists a small set of abstractions are immensely beneficial for any game that most people are likely to work on. As long as only the minimal number of these abstractions are used _and_ each abstraction is made as lightweight as practicable, they will form a reasonable floor upon to starting work on almost any game.
 
