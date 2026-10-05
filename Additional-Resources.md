@@ -34,6 +34,10 @@ https://github.com/pfandzelter/ColorExchange/tree/master/build
 
 ### Informational Resources
 
+PBR intro -
+
+https://www.youtube.com/watch?v=KkOkx0FiHDA
+
 Importing Mixamo character and multiple animations using Blender (ignore part about Mixamo Plugin, which isn't used) -
 
 https://www.youtube.com/watch?v=F25_c-Q0_Qw
