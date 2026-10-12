@@ -113,3 +113,7 @@ Now it's time to close the group and screen scope using their respective `end` f
 ```
 
 We then handle exiting by detecting Alt+F4 while outside of the editor (world.Unaccompanied).
+
+That's it! You now understand the beauty and simplicity of ImSim!
+
+For a more realistic and involved example, read over the Breakout ImSim demo project here - https://github.com/bryanedds/Nu/tree/master/Projects/Breakout%20ImSim
