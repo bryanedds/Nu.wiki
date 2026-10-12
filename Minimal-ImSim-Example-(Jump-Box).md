@@ -116,4 +116,4 @@ We then handle exiting by detecting Alt+F4 while outside of the editor (world.Un
 
 That's it! You probably now understand the simplicity and power of ImSim!
 
-For a more realistic and involved example, read over the Breakout ImSim demo project here - https://github.com/bryanedds/Nu/tree/master/Projects/Breakout%20ImSim
+For a more realistic and involved example, read over the Breakout ImSim demo project, staring here - https://github.com/bryanedds/Nu/blob/master/Projects/Breakout%20ImSim/Gameplay.fs
