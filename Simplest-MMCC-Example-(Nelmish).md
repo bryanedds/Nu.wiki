@@ -190,3 +190,5 @@ Here we see first use of the `:=` operator. This tells the Text property to sets
 ```
 
 And lastly, here we have a button that exists only while the outer if expression evaluates to `true`. So, as long as the model value is non-zero, the button entity will exist. Otherwise, it will not. The engine takes care of creating and destroying the button entity accordingly.
+
+For a more realistic and involved example, watch our video of how to construct a minimal Breakout clone in MMCC here - https://github.com/bryanedds/Nu/wiki/Writing-a-Breakout-Game-from-Scratch-with-Nu-and-MMCC
