@@ -69,9 +69,7 @@ Here is a 2D block declaration where we see how an equality operator is used to 
             | _ -> ()
 ```
 
-Here we declare a box that can be propelled off of the block. A box is a dynamic rigid body whereas a block is a static rigid body. Here we use a special static equality `|=` operator that skips synchronization on code reload. Use this operator for properties that you don't want to be reset on code reload, like player position and rotation.
-
-Here, collision event information is placed in the `results` binding. We then do a fold over the `results` to see if its body has penetrated anything since the last frame and, if so, increment the `Collisions` count in the model.
+Here we declare a box that can be propelled off of the block. A box is a dynamic rigid body whereas a block is a static rigid body. Here we use a special static equality `|=` operator that skips synchronization on code reload. Use this operator for properties that you don't want to be reset on code reload, like player position and rotation. Collision event information is placed in the `results` binding. We then do a fold over the `results` to see if its body has penetrated anything since the last frame and, if so, increment the `Collisions` count in the model.
 
 ```F#
         // declare a control panel with a flow layout
