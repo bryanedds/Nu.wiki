@@ -20,7 +20,7 @@ module JumpBoxExtensions =
         member this.Collisions = lens (nameof Game.Collisions) this this.GetCollisions this.SetCollisions
 ```
 
-Here we expose a property lens called `Collisions` which will count the number of rigid body collisions we're interested in. Notice that other than when defining our game behavior, we're just using the Classic Nu API as such.
+Here we expose a property lens called `Collisions` which will count the number of rigid body collisions we're interested in.
 
 ```F#
 // this is the dispatcher that customizes the top-level behavior of our game.
