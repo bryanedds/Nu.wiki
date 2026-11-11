@@ -73,3 +73,5 @@ PBR theory by way of the Filament project - https://google.github.io/filament/Fi
 Nice article on blurs in general - https://aras-p.info/blog/2026/10/01/Fast-blur-with-animated-radius/
 
 Primer on importance sampling - https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html
+
+Demystifying Spherical Harmonics - https://andrew-helmer.github.io/demystifying-spherical-harmonics/
