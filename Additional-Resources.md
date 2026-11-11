@@ -65,3 +65,5 @@ Unreal Substrate - https://dev.epicgames.com/documentation/en-us/unreal-engine/o
 OpenPBR BSDF - https://github.com/adobe/openpbr-bsdf
 
 PBR theory by way of the Filament project - https://google.github.io/filament/Filament.md.html
+
+Nice article on blurs in general - https://aras-p.info/blog/2026/10/01/Fast-blur-with-animated-radius/
