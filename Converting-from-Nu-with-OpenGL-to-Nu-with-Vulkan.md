@@ -28,7 +28,7 @@ Additionally, you can remove the `skel`, `json`, and `atlas` file types as they 
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
     <Import Project="../../Nu/Nu.targets" />
