@@ -67,3 +67,5 @@ OpenPBR BSDF - https://github.com/adobe/openpbr-bsdf
 PBR theory by way of the Filament project - https://google.github.io/filament/Filament.md.html
 
 Nice article on blurs in general - https://aras-p.info/blog/2026/10/01/Fast-blur-with-animated-radius/
+
+Primer on importance sampling - https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html
