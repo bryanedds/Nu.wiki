@@ -32,6 +32,10 @@ Color channel swapping in Paint.NET (place .dll in the Effects folder) -
 
 https://github.com/pfandzelter/ColorExchange/tree/master/build
 
+glTF 2.0 versions of commonly used graphics research scenes, with conversion metadata and documented limitations -
+
+https://github.com/ErfanMo77/gltf-research-scenes?v=2
+
 ### Informational Resources
 
 Importing Mixamo character and multiple animations using Blender (ignore part about Mixamo Plugin, which isn't used) -
