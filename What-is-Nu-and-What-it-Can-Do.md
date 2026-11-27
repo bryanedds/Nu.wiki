@@ -49,17 +49,6 @@ Preserving rendering clarity over the pursuit of extreme photo-realism has been 
 
 So when you get down to brass tacks, what all that means is this - outside of our basic PBR pipeline, we don't ever want to expose a heavy-handed post-processing effect that becomes mandatory because fidelity compromises in other rendering techniques require it.
 
-### Mutable Nu via the `mutable` Branch
-
-Additionally, we're now guaranteeing a policy of merging `master` to `mutable` branch at every release. The `mutable` branch is a purely imperative branch of Nu that we maintain for a couple of reasons -
-
-1) Risk Mitigation - even in 2025, we're still waiting for the games industry to start widely adopting functional programming. I guessed that this would start happening 5-10 years ago, but of all industries, the game industry remains a particularly stubborn holdout. If it remains as such, we still have a path toward relevancy with this branch.
-
-2) Marginal Performance Increase over Nu in Imperative Mode - you don't need to use the `mutable` branch to get nearly all its performance benefits! Instead, you can just flip Nu's existing Imperative switch to true, and Nu's will internally (albeit dynamically via `if` expressions) utilize imperative semantics! 
-However, when shipping your game, you can eliminate all of that runtime checking by shipping with the `mutable` branch.
-
-Keeping the mutable branch up to date has little cost on our end but has upsides that more than pay for it. This makes `mutable` Nu now an officially supported API! One thing to note, however, is that Nu currently only supports Undo and Redo in the editor when Imperative = false outside the `mutable` branch. At some point, we'd like to [implement imperative Undo / Redo](https://github.com/bryanedds/Nu/issues/716).
-
 ### Platform Support Matrix
 
 Nu is designed to be platform agnostic, running anywhere .NET can, even for the Gaia editor which is itself built on Nu. The following have been tested and are officially supported:
@@ -68,9 +57,9 @@ Operating System (GPU Vendor)  |Support
 :-----------------------------:|:-----:
 Windows x64 (AMD, NVIDIA, Intel)   |  ✅  
 Linux x64 (AMD, NVIDIA, Intel)     |  ✅  
-macOS arm64                         |  ✅  
-iOS arm64, iPadOS arm64                    |  ✅  
-Android x64, Android arm64                       |  ✅ _testing still in progress_
+macOS arm64                        |  ✅  
+iOS arm64, iPadOS arm64            |  ✅  
+Android x64, Android arm64         |  ✅ _testing still in progress_
 
 
 Additional platforms that support Vulkan can be tested as user needs arrive, for example FreeBSD, OpenBSD, and consoles.
