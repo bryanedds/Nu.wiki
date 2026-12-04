@@ -60,6 +60,8 @@ Really nice tutorial on PBR physics principles - https://imadrahmoune.com/pbr/
 
 Nice doc on PBR - https://dassaultsystemes-technology.github.io/EnterprisePBRShadingModel/spec-2025x.md.html
 
+Intro video to GI - https://www.youtube.com/live/BeXxdS_rTI4
+
 Shader catalog - https://framedsc.com/ReshadeGuides/shaderscatalogue.htm#graphics-improvements
 
 Modern Vulkan - https://howtovulkan.com/
